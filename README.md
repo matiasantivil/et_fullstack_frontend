@@ -57,7 +57,7 @@ npm test
 
 Karma ejecuta las pruebas `*.spec.js(x)` en Chrome headless (si no hay Chrome, usa el de Playwright o define `CHROME_BIN`). Se prueban renderizado, renderizado condicional, props, estado y eventos con `@testing-library/react`, y los servicios se simulan con `spyOn` de Jasmine.
 
-Resultado actual: **127 pruebas, 0 fallas**. Cobertura: 98,29 % sentencias, 91,3 % ramas, 97,72 % funciones, 98,86 % líneas. El reporte HTML queda en `coverage/html/index.html` y el resumen en [`docs/pruebas/`](docs/pruebas).
+Resultado actual: **130 pruebas, 0 fallas**. Cobertura: 98,19 % sentencias, 91,48 % ramas, 97,74 % funciones, 98,72 % líneas. El reporte HTML queda en `coverage/html/index.html` y el resumen en [`docs/pruebas/`](docs/pruebas).
 
 ## Flujo de trabajo en Git
 

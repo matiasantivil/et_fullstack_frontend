@@ -34,3 +34,5 @@ Documentación de entrega de la Evaluación Final Transversal, ordenada según l
 | 3.3 | Autenticación JWT, sesión y roles | [`src/context/AuthContext.jsx`](../src/context/AuthContext.jsx), [`src/components/RutaProtegida.jsx`](../src/components/RutaProtegida.jsx); backend `security` | [JWT](verificacion/v44-jwt.png), [matriz de roles](verificacion/v43-matriz-roles.png), [sesión tras recargar](verificacion/v17-sesion-tras-recarga.png), [vendedor bloqueado](verificacion/v32-vendedor-bloqueado.png) |
 
 Las capturas completas están en [`verificacion/`](verificacion) y el detalle requisito por requisito en el documento 06.
+
+Las capturas de la versión actual del diseño (tienda, panel como administrador y vendedor, Swagger y cobertura, en escritorio y móvil) están en [`capturas/`](capturas) y su índice en [`capturas/README.md`](capturas/README.md). Son las que usan los documentos 02 a 05.
