@@ -17,7 +17,7 @@ export default function LayoutAdmin() {
         <div className="container-fluid">
             <div className="row">
                 <aside className="col-md-3 col-xl-2 admin-lateral p-3">
-                    <h2 className="h6 text-uppercase text-body-secondary">Panel {rol === "VENDEDOR" ? "vendedor" : "administrador"}</h2>
+                    <p className="h6 text-uppercase text-body-secondary">Panel {rol === "VENDEDOR" ? "vendedor" : "administrador"}</p>
                     <nav aria-label="Menú del panel">
                         <ul className="nav flex-md-column gap-1">
                             {MENU_ADMIN.filter((m) => m.roles.includes(rol)).map((m) => (

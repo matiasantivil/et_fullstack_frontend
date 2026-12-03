@@ -1,19 +1,63 @@
 /* Ajustes de marca sobre Bootstrap 5 (tema oscuro). */
 :root,
 [data-bs-theme="dark"] {
-    --bs-body-bg: #0f1220;
-    --bs-body-color: #e8eaf6;
-    --bs-secondary-color: #a3a9c7;
-    --bs-tertiary-bg: #181c2f;
-    --bs-border-color: #2e3454;
-    --bs-primary: #7c3aed;
-    --bs-primary-rgb: 124, 58, 237;
-    --bs-link-color: #22d3ee;
-    --bs-link-color-rgb: 34, 211, 238;
-    --bs-link-hover-color: #67e8f9;
-    --pz-acento: #22d3ee;
+    /* Paleta de PixelZone: todos los colores del sitio salen de aquí. */
+    --pz-fondo: #0f1220;
     --pz-superficie: #181c2f;
+    --pz-superficie-activa: #20253d;
+    --pz-borde: #2e3454;
+    --pz-borde-control: #5a6188;
+    --pz-texto: #e8eaf6;
+    --pz-texto-suave: #a3a9c7;
+    --pz-violeta: #7c3aed;
+    --pz-violeta-hover: #6d28d9;
+    --pz-violeta-activo: #5b21b6;
+    --pz-violeta-deshabilitado: #4c3a75;
+    --pz-acento: #22d3ee;
+    --pz-acento-rgb: 34, 211, 238;
+    --pz-alerta: #f59e0b;
+    --pz-peligro: #f87171;
+
+    /* Variables de Bootstrap apuntando a la paleta (las *-rgb las usan las clases bg-* y text-*). */
+    --bs-body-bg: var(--pz-fondo);
+    --bs-body-bg-rgb: 15, 18, 32;
+    --bs-body-color: var(--pz-texto);
+    --bs-body-color-rgb: 232, 234, 246;
+    --bs-secondary-color: var(--pz-texto-suave);
+    --bs-tertiary-bg: var(--pz-superficie);
+    --bs-tertiary-bg-rgb: 24, 28, 47;
+    --bs-border-color: var(--pz-borde);
+    --bs-primary: var(--pz-violeta);
+    --bs-primary-rgb: 124, 58, 237;
+    --bs-link-color: var(--pz-acento);
+    --bs-link-color-rgb: var(--pz-acento-rgb);
+    --bs-link-hover-color: #67e8f9;
+    --bs-focus-ring-color: rgba(var(--pz-acento-rgb), 0.5);
 }
+
+::selection { background: var(--pz-violeta); color: #fff; }
+
+/*
+ * Foco visible para teclado (WCAG 2.4.7): contorno cian de 2px, con contraste
+ * mayor a 3:1 sobre todos los fondos del sitio, en vez del halo azul tenue de Bootstrap.
+ */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible,
+.navbar-toggler:focus-visible,
+.btn-close:focus-visible {
+    outline: 2px solid var(--pz-acento);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--pz-acento);
+    box-shadow: 0 0 0 0.2rem rgba(var(--pz-acento-rgb), 0.35);
+}
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus { box-shadow: 0 0 0 0.2rem rgba(var(--bs-danger-rgb), 0.4); }
 
 body {
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -26,13 +70,38 @@ body {
 main { flex: 1; }
 
 .btn-primary {
-    --bs-btn-bg: #7c3aed;
-    --bs-btn-border-color: #7c3aed;
-    --bs-btn-hover-bg: #6d28d9;
-    --bs-btn-hover-border-color: #6d28d9;
-    --bs-btn-active-bg: #5b21b6;
-    --bs-btn-disabled-bg: #4c3a75;
-    --bs-btn-disabled-border-color: #4c3a75;
+    --bs-btn-bg: var(--pz-violeta);
+    --bs-btn-border-color: var(--pz-violeta);
+    --bs-btn-hover-bg: var(--pz-violeta-hover);
+    --bs-btn-hover-border-color: var(--pz-violeta-hover);
+    --bs-btn-active-bg: var(--pz-violeta-activo);
+    --bs-btn-active-border-color: var(--pz-violeta-activo);
+    --bs-btn-disabled-bg: var(--pz-violeta-deshabilitado);
+    --bs-btn-disabled-border-color: var(--pz-violeta-deshabilitado);
+}
+
+/*
+ * Los botones con borde gris de Bootstrap usan #6c757d, que sobre el fondo oscuro
+ * queda entre 2,8:1 y 4:1. Se aclaran para superar 4,5:1 (WCAG 1.4.3).
+ */
+.btn-outline-secondary {
+    --bs-btn-color: var(--pz-texto-suave);
+    --bs-btn-border-color: var(--pz-borde-control);
+    --bs-btn-hover-color: var(--pz-texto);
+    --bs-btn-hover-bg: var(--pz-superficie-activa);
+    --bs-btn-hover-border-color: var(--pz-texto-suave);
+    --bs-btn-active-color: var(--pz-texto);
+    --bs-btn-active-bg: var(--pz-borde);
+    --bs-btn-active-border-color: var(--pz-texto-suave);
+    --bs-btn-disabled-color: var(--pz-texto-suave);
+    --bs-btn-disabled-border-color: var(--pz-borde);
+}
+.btn-outline-danger {
+    --bs-btn-color: var(--pz-peligro);
+    --bs-btn-border-color: var(--pz-peligro);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #dc2626;
+    --bs-btn-hover-border-color: #dc2626;
 }
 
 .navbar-brand img { width: 40px; height: 40px; }
@@ -59,10 +128,10 @@ main { flex: 1; }
 .admin-lateral { background: var(--pz-superficie); border-right: 1px solid var(--bs-border-color); min-height: 100%; }
 .admin-lateral .nav-link { color: var(--bs-secondary-color); border-radius: 0.5rem; }
 .admin-lateral .nav-link.active,
-.admin-lateral .nav-link:hover { background: #20253d; color: var(--bs-body-color); }
+.admin-lateral .nav-link:hover { background: var(--pz-superficie-activa); color: var(--bs-body-color); }
 
 .indicador strong { font-size: 2rem; color: var(--pz-acento); display: block; }
-.indicador.alerta strong { color: #f59e0b; }
+.indicador.alerta strong { color: var(--pz-alerta); }
 .fila-critica > td { background: rgba(245, 158, 11, 0.1) !important; }
 
 footer.pie { border-top: 1px solid var(--bs-border-color); background: var(--pz-superficie); }
