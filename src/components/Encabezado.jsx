@@ -1,0 +1,69 @@
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
+import { useCarrito } from "../context/CarritoContext.jsx";
+
+const ENLACES = [
+    { a: "/", texto: "Inicio", fin: true },
+    { a: "/productos", texto: "Productos" },
+    { a: "/categorias", texto: "Categorías" },
+    { a: "/ofertas", texto: "Ofertas" },
+    { a: "/nosotros", texto: "Nosotros" },
+    { a: "/blog", texto: "Blog" },
+    { a: "/contacto", texto: "Contacto" },
+];
+
+export default function Encabezado() {
+    const { usuario, rol, logout } = useAuth();
+    const { cantidad } = useCarrito();
+    const navegar = useNavigate();
+
+    const salir = () => {
+        logout();
+        navegar("/");
+    };
+
+    return (
+        <header>
+            <nav className="navbar navbar-expand-lg border-bottom bg-body-tertiary" aria-label="Menú principal">
+                <div className="container">
+                    <Link className="navbar-brand d-flex align-items-center gap-2" to="/">
+                        <img src="/img/logo.svg" alt="" />
+                        <span className="marca-texto">Pixel<span>Zone</span></span>
+                    </Link>
+                    <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                        <span className="navbar-toggler-icon" />
+                    </button>
+                    <div className="collapse navbar-collapse" id="menu">
+                        <ul className="navbar-nav me-auto">
+                            {ENLACES.map((e) => (
+                                <li className="nav-item" key={e.a}>
+                                    <NavLink className="nav-link" to={e.a} end={e.fin}>{e.texto}</NavLink>
+                                </li>
+                            ))}
+                        </ul>
+                        <div className="d-flex flex-wrap align-items-center gap-2">
+                            {usuario ? (
+                                <>
+                                    <span className="text-body-secondary">Hola, {usuario.nombre}</span>
+                                    {rol !== "CLIENTE"
+                                        ? <Link className="btn btn-sm btn-outline-info" to="/admin">Panel</Link>
+                                        : <Link className="btn btn-sm btn-outline-info" to="/mis-compras">Mis compras</Link>}
+                                    <button type="button" className="btn btn-sm btn-outline-secondary" onClick={salir}>Cerrar sesión</button>
+                                </>
+                            ) : (
+                                <>
+                                    <Link className="btn btn-sm btn-outline-secondary" to="/login">Iniciar sesión</Link>
+                                    <Link className="btn btn-sm btn-outline-secondary" to="/registro">Registrarse</Link>
+                                </>
+                            )}
+                            <Link className="btn btn-sm btn-primary" to="/carrito" aria-label={`Carrito, ${cantidad} productos`}>
+                                🛒 Carrito <span className="badge text-bg-light" data-testid="contador-carrito">{cantidad}</span>
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+    );
+}

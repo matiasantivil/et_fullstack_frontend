@@ -1,0 +1,75 @@
+/* Ajustes de marca sobre Bootstrap 5 (tema oscuro). */
+:root,
+[data-bs-theme="dark"] {
+    --bs-body-bg: #0f1220;
+    --bs-body-color: #e8eaf6;
+    --bs-secondary-color: #a3a9c7;
+    --bs-tertiary-bg: #181c2f;
+    --bs-border-color: #2e3454;
+    --bs-primary: #7c3aed;
+    --bs-primary-rgb: 124, 58, 237;
+    --bs-link-color: #22d3ee;
+    --bs-link-color-rgb: 34, 211, 238;
+    --bs-link-hover-color: #67e8f9;
+    --pz-acento: #22d3ee;
+    --pz-superficie: #181c2f;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#root { display: flex; flex-direction: column; flex: 1; }
+main { flex: 1; }
+
+.btn-primary {
+    --bs-btn-bg: #7c3aed;
+    --bs-btn-border-color: #7c3aed;
+    --bs-btn-hover-bg: #6d28d9;
+    --bs-btn-hover-border-color: #6d28d9;
+    --bs-btn-active-bg: #5b21b6;
+    --bs-btn-disabled-bg: #4c3a75;
+    --bs-btn-disabled-border-color: #4c3a75;
+}
+
+.navbar-brand img { width: 40px; height: 40px; }
+.marca-texto { font-weight: 800; letter-spacing: 0.02em; }
+.marca-texto span { color: var(--pz-acento); }
+
+.hero {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(34, 211, 238, 0.12)), var(--pz-superficie);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1rem;
+}
+
+.card { background: var(--pz-superficie); border-color: var(--bs-border-color); }
+.card-producto img { aspect-ratio: 4 / 3; object-fit: cover; }
+.card-producto .card-title a { color: inherit; text-decoration: none; }
+.card-producto .card-title a:hover { color: var(--pz-acento); }
+
+.precio { color: var(--pz-acento); font-weight: 700; font-size: 1.25rem; }
+.precio-antes { text-decoration: line-through; color: var(--bs-secondary-color); }
+
+.miniatura { width: 56px; border-radius: 6px; }
+.detalle-imagen { border-radius: 1rem; border: 1px solid var(--bs-border-color); }
+
+.admin-lateral { background: var(--pz-superficie); border-right: 1px solid var(--bs-border-color); min-height: 100%; }
+.admin-lateral .nav-link { color: var(--bs-secondary-color); border-radius: 0.5rem; }
+.admin-lateral .nav-link.active,
+.admin-lateral .nav-link:hover { background: #20253d; color: var(--bs-body-color); }
+
+.indicador strong { font-size: 2rem; color: var(--pz-acento); display: block; }
+.indicador.alerta strong { color: #f59e0b; }
+.fila-critica > td { background: rgba(245, 158, 11, 0.1) !important; }
+
+footer.pie { border-top: 1px solid var(--bs-border-color); background: var(--pz-superficie); }
+
+@media (min-width: 768px) {
+    .admin-lateral { min-height: calc(100vh - 56px); }
+}
+.contenedor-angosto { max-width: 480px; }
+.contenedor-medio { max-width: 820px; }
+.vista-previa { width: 160px; border-radius: 8px; border: 1px solid var(--bs-border-color); }
