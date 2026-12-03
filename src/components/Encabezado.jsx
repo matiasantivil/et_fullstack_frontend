@@ -45,7 +45,7 @@ export default function Encabezado() {
                         <div className="d-flex flex-wrap align-items-center gap-2">
                             {usuario ? (
                                 <>
-                                    <span className="text-body-secondary">Hola, {usuario.nombre}</span>
+                                    <span className="text-body-secondary d-lg-none d-xxl-inline">Hola, {usuario.nombre}</span>
                                     {rol !== "CLIENTE"
                                         ? <Link className="btn btn-sm btn-outline-info" to="/admin">Panel</Link>
                                         : <Link className="btn btn-sm btn-outline-info" to="/mis-compras">Mis compras</Link>}
