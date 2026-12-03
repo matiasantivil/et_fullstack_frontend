@@ -3,9 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import Cargando from "../../components/Cargando.jsx";
 import Alerta from "../../components/Alerta.jsx";
 import { ordenesApi, mensajeDeError } from "../../services/api.js";
-import { formatearFecha, formatearPrecio } from "../../utils/formato.js";
+import { COLOR_ESTADO, formatearFecha, formatearPrecio } from "../../utils/formato.js";
 import { useCarga } from "../../hooks.js";
-import { COLOR_ESTADO } from "./AdminOrdenes.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 
 export default function DetalleOrden() {

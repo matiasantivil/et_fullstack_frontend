@@ -2,10 +2,8 @@ import { Link } from "react-router-dom";
 import Cargando from "../../components/Cargando.jsx";
 import Alerta from "../../components/Alerta.jsx";
 import { ordenesApi } from "../../services/api.js";
-import { formatearFecha, formatearPrecio } from "../../utils/formato.js";
+import { COLOR_ESTADO, formatearFecha, formatearPrecio } from "../../utils/formato.js";
 import { useCarga } from "../../hooks.js";
-
-export const COLOR_ESTADO = { PAGADA: "success", ENVIADA: "info", RECHAZADA: "danger" };
 
 export default function AdminOrdenes() {
     const { datos, cargando, error } = useCarga(() => ordenesApi.listar());

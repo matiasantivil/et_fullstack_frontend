@@ -170,6 +170,14 @@ describe("flujo de compra", () => {
         await esperar();
         expect(screen.getByText(/Orden N° 7/)).toBeTruthy();
     });
+
+    it("pinta el estado de cada compra con el mismo color que el panel", async () => {
+        ordenesApi.mias.and.resolveTo([{ ...ORDEN, id: 8, estado: "RECHAZADA" }, ORDEN]);
+        montar(<MisCompras />);
+        await esperar();
+        expect(screen.getByText("RECHAZADA").classList).toContain("text-bg-danger");
+        expect(screen.getByText("PAGADA").classList).toContain("text-bg-success");
+    });
 });
 
 describe("registro", () => {
