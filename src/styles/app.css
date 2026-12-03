@@ -67,7 +67,12 @@ body {
 }
 
 #root { display: flex; flex-direction: column; flex: 1; }
-main { flex: 1; }
+main { flex: 1; padding-bottom: 3rem; }
+
+/* El panel llena el alto disponible para que el menú lateral llegue hasta el pie. */
+main:has(> .layout-admin) { display: flex; flex-direction: column; padding-bottom: 0; }
+.layout-admin { flex: 1; display: flex; flex-direction: column; }
+.layout-admin > .row { flex: 1; }
 
 .btn-primary {
     --bs-btn-bg: var(--pz-violeta);
@@ -136,8 +141,64 @@ main { flex: 1; }
 
 footer.pie { border-top: 1px solid var(--bs-border-color); background: var(--pz-superficie); }
 
-@media (min-width: 768px) {
-    .admin-lateral { min-height: calc(100vh - 56px); }
+/* En móvil el menú del panel es una fila deslizable en vez de una lista que empuja el contenido. */
+@media (max-width: 767.98px) {
+    .admin-lateral { border-right: 0; border-bottom: 1px solid var(--bs-border-color); }
+    .layout-admin > .row { align-content: flex-start; }
+    .menu-panel { overflow-x: auto; scrollbar-width: thin; padding-bottom: 0.25rem; }
+    .menu-panel .nav-link { white-space: nowrap; }
+}
+
+/*
+ * Tablas apiladas: bajo 768px cada fila se dibuja como una tarjeta con la etiqueta
+ * de cada dato (atributo data-label), así no hay scroll horizontal y las acciones
+ * quedan siempre a la vista. En escritorio la tabla no cambia.
+ */
+@media (max-width: 767.98px) {
+    .tabla-apilada thead {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    .tabla-apilada, .tabla-apilada tbody { display: block; }
+    .tabla-apilada tr {
+        display: flex; flex-direction: column;
+        background: var(--pz-superficie);
+        border: 1px solid var(--bs-border-color);
+        border-radius: 0.75rem;
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.75rem;
+    }
+    .tabla-apilada > :not(caption) > * > td {
+        display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+        padding: 0.35rem 0; border: 0; background: transparent; box-shadow: none;
+        text-align: end;
+    }
+    .tabla-apilada td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color);
+        font-size: 0.875rem;
+        text-align: start;
+    }
+    .tabla-apilada > :not(caption) > * > td.celda-titulo {
+        order: -1; justify-content: flex-start; text-align: start;
+        font-weight: 600; font-size: 1.05rem;
+        padding-bottom: 0.6rem; margin-bottom: 0.25rem;
+        border-bottom: 1px solid var(--bs-border-color);
+    }
+    .tabla-apilada > :not(caption) > * > td.celda-texto { display: block; text-align: start; }
+    .tabla-apilada > :not(caption) > * > td.celda-acciones { justify-content: flex-end; gap: 0.5rem; padding-top: 0.6rem; }
+    .tabla-apilada td.celda-imagen { display: none; }
+    .tabla-apilada tr.fila-critica { border-color: var(--pz-alerta); background: rgba(245, 158, 11, 0.08); }
+    .tabla-apilada tr.fila-critica > td { background: transparent !important; }
+}
+
+/* Pantallas táctiles: controles de al menos 44px de alto (recomendación WCAG 2.5.5). */
+@media (pointer: coarse) {
+    .btn, .form-control, .form-select, .navbar-toggler { min-height: 44px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; }
+    .btn-group > .btn { min-width: 44px; }
+    .navbar-nav .nav-link, .admin-lateral .nav-link { padding-block: 0.65rem; }
+    footer.pie nav a { display: inline-block; padding-block: 0.7rem; }
 }
 .contenedor-angosto { max-width: 480px; }
 .contenedor-medio { max-width: 820px; }

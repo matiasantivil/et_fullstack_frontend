@@ -25,24 +25,24 @@ export default function Reportes() {
             <Alerta tipo="danger">{criticos.error}</Alerta>
             {criticos.datos?.length === 0 && <p>No hay productos con stock crítico.</p>}
             {criticos.datos?.length > 0 && (
-                <table className="table mb-5">
+                <div className="table-responsive mb-5"><table className="table mb-0">
                     <thead><tr><th>Código</th><th>Nombre</th><th>Stock</th><th>Stock crítico</th><th>Precio</th></tr></thead>
                     <tbody>
                         {criticos.datos.map((p) => (
                             <tr key={p.id} className="fila-critica"><td>{p.codigo}</td><td>{p.nombre}</td><td>{p.stock}</td><td>{p.stockCritico}</td><td>{formatearPrecio(p.precio)}</td></tr>
                         ))}
                     </tbody>
-                </table>
+                </table></div>
             )}
             <h2 className="h4">Productos más vendidos</h2>
             {ordenes.cargando && <Cargando />}
             {ordenes.datos && (
-                <table className="table">
+                <div className="table-responsive"><table className="table">
                     <thead><tr><th>Producto</th><th>Unidades vendidas</th></tr></thead>
                     <tbody>
                         {masVendidos(ordenes.datos).map((f) => <tr key={f.nombre}><td>{f.nombre}</td><td>{f.unidades}</td></tr>)}
                     </tbody>
-                </table>
+                </table></div>
             )}
         </>
     );

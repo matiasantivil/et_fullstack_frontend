@@ -36,21 +36,21 @@ export default function AdminProductos() {
             <Alerta tipo="danger">{error}</Alerta>
             {datos && (
                 <div className="table-responsive">
-                    <table className="table table-hover align-middle">
+                    <table className="table table-hover align-middle tabla-apilada">
                         <thead>
                             <tr><th>Imagen</th><th>Código</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Oferta</th><th>Stock</th><th>Acciones</th></tr>
                         </thead>
                         <tbody>
                             {datos.map((p) => (
                                 <tr key={p.id} className={p.alertaStock ? "fila-critica" : ""}>
-                                    <td><img src={p.imagen || "/img/logo.svg"} alt="" className="miniatura" /></td>
-                                    <td>{p.codigo}</td>
-                                    <td>{p.nombre}</td>
-                                    <td>{p.categoria?.nombre}</td>
-                                    <td>{formatearPrecio(p.precio)}</td>
-                                    <td>{p.precioOferta != null ? formatearPrecio(p.precioOferta) : "—"}</td>
-                                    <td>{p.stock}{p.alertaStock && <span className="badge text-bg-warning ms-2">Crítico</span>}</td>
-                                    <td className="text-nowrap">
+                                    <td className="celda-imagen"><img src={p.imagen || "/img/logo.svg"} alt="" className="miniatura" /></td>
+                                    <td data-label="Código">{p.codigo}</td>
+                                    <td className="celda-titulo">{p.nombre}</td>
+                                    <td data-label="Categoría">{p.categoria?.nombre}</td>
+                                    <td data-label="Precio">{formatearPrecio(p.precio)}</td>
+                                    <td data-label="Oferta">{p.precioOferta != null ? formatearPrecio(p.precioOferta) : "—"}</td>
+                                    <td data-label="Stock"><span>{p.stock}{p.alertaStock && <span className="badge text-bg-warning ms-2">Crítico</span>}</span></td>
+                                    <td className="text-nowrap celda-acciones">
                                         <Link to={`/productos/${p.id}`} className="btn btn-sm btn-outline-secondary me-1">Ver detalle</Link>
                                         {puedeEditar && (
                                             <>

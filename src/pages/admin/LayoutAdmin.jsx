@@ -14,12 +14,12 @@ export const MENU_ADMIN = [
 export default function LayoutAdmin() {
     const { usuario, rol } = useAuth();
     return (
-        <div className="container-fluid">
+        <div className="container-fluid layout-admin">
             <div className="row">
-                <aside className="col-md-3 col-xl-2 admin-lateral p-3">
+                <aside className="col-md-3 col-xl-2 admin-lateral py-2 px-3 p-md-3">
                     <p className="h6 text-uppercase text-body-secondary">Panel {rol === "VENDEDOR" ? "vendedor" : "administrador"}</p>
                     <nav aria-label="Menú del panel">
-                        <ul className="nav flex-md-column gap-1">
+                        <ul className="nav flex-nowrap flex-md-column gap-1 menu-panel">
                             {MENU_ADMIN.filter((m) => m.roles.includes(rol)).map((m) => (
                                 <li className="nav-item" key={m.a}>
                                     <NavLink to={m.a} end={m.fin} className="nav-link">{m.texto}</NavLink>
@@ -27,7 +27,7 @@ export default function LayoutAdmin() {
                             ))}
                         </ul>
                     </nav>
-                    <p className="small text-body-secondary mt-4 mb-0">Conectado como<br /><strong>{usuario?.nombre} {usuario?.apellidos}</strong><br />{rol}</p>
+                    <p className="small text-body-secondary mt-4 mb-0 d-none d-md-block">Conectado como<br /><strong>{usuario?.nombre} {usuario?.apellidos}</strong><br />{rol}</p>
                 </aside>
                 <section className="col-md-9 col-xl-10 p-4">
                     <Outlet />

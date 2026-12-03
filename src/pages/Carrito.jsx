@@ -13,21 +13,21 @@ export default function Carrito() {
                 <p data-testid="carrito-vacio">Tu carrito está vacío. <Link to="/productos">Ver productos</Link></p>
             ) : (
                 <div className="table-responsive">
-                    <table className="table align-middle">
+                    <table className="table align-middle tabla-apilada">
                         <thead>
                             <tr><th scope="col">Producto</th><th scope="col">Precio</th><th scope="col">Cantidad</th><th scope="col">Subtotal</th><th scope="col"><span className="visually-hidden">Acciones</span></th></tr>
                         </thead>
                         <tbody>
                             {lineas.map((l) => (
                                 <tr key={l.id}>
-                                    <td>
+                                    <td className="celda-titulo">
                                         <div className="d-flex align-items-center gap-2">
                                             <img src={l.imagen || "/img/logo.svg"} alt="" className="miniatura" />
                                             <Link to={`/productos/${l.id}`}>{l.nombre}</Link>
                                         </div>
                                     </td>
-                                    <td>{formatearPrecio(l.precio)}</td>
-                                    <td>
+                                    <td data-label="Precio">{formatearPrecio(l.precio)}</td>
+                                    <td data-label="Cantidad">
                                         <div className="btn-group" role="group" aria-label={`Cantidad de ${l.nombre}`}>
                                             <button type="button" className="btn btn-outline-secondary btn-sm" aria-label={`Quitar una unidad de ${l.nombre}`}
                                                 onClick={() => (l.cantidad === 1 ? quitar(l.id) : cambiarCantidad(l.id, l.cantidad - 1))}>−</button>
@@ -36,8 +36,8 @@ export default function Carrito() {
                                                 onClick={() => cambiarCantidad(l.id, l.cantidad + 1)}>+</button>
                                         </div>
                                     </td>
-                                    <td>{formatearPrecio(l.precio * l.cantidad)}</td>
-                                    <td><button type="button" className="btn btn-sm btn-outline-danger" onClick={() => quitar(l.id)}>Eliminar</button></td>
+                                    <td data-label="Subtotal">{formatearPrecio(l.precio * l.cantidad)}</td>
+                                    <td className="celda-acciones"><button type="button" className="btn btn-sm btn-outline-danger" onClick={() => quitar(l.id)}>Eliminar</button></td>
                                 </tr>
                             ))}
                         </tbody>
