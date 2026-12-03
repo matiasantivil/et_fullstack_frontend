@@ -16,7 +16,7 @@ Documentación de entrega de la Evaluación Final Transversal, ordenada según l
 | 5 | Documento ERS | [01-ERS-PixelZone.docx](eft/01-ERS-PixelZone.docx) |
 | 6 | Manual de usuario | [02-Manual-de-usuario-PixelZone.docx](eft/02-Manual-de-usuario-PixelZone.docx) |
 | 7 | Documento de cobertura del testing | [03-Cobertura-del-testing-PixelZone.docx](eft/03-Cobertura-del-testing-PixelZone.docx) |
-| 8 | Documentación de APIs | [04-Documentacion-de-APIs-PixelZone.docx](eft/04-Documentacion-de-APIs-PixelZone.docx) |
+| 8 | Documentación de APIs (plantilla Excel del Anexo 3) | [04-Documentacion-de-APIs-PixelZone.xlsx](eft/04-Documentacion-de-APIs-PixelZone.xlsx); complemento con capturas de Swagger y reglas de los campos: [04-Documentacion-de-APIs-PixelZone.docx](eft/04-Documentacion-de-APIs-PixelZone.docx) |
 | 9 | Documento APIs e Integración | [05-APIs-e-Integracion-PixelZone.docx](eft/05-APIs-e-Integracion-PixelZone.docx) |
 | — | Verificación de cumplimiento (anexo con capturas) | [06-Verificacion-de-cumplimiento-PixelZone.docx](eft/06-Verificacion-de-cumplimiento-PixelZone.docx) |
 
