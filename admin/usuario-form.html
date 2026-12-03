@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Usuario | Administración PixelZone</title>
+    <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body data-solo-admin>
+    <div class="admin">
+        <aside class="barra-lateral">
+            <a class="marca" href="index.html">
+                <img src="../img/logo.svg" alt="Logo de PixelZone" width="40" height="40">
+                Pixel<span>Zone</span>
+            </a>
+            <nav aria-label="Menú de administración">
+                <h2>Gestión</h2>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li data-solo-admin><a href="producto-form.html">Nuevo producto</a></li>
+                    <li data-solo-admin><a href="usuarios.html">Usuarios</a></li>
+                    <li data-solo-admin><a href="usuario-form.html" aria-current="page">Nuevo usuario</a></li>
+                    <li><a href="../index.html">Ver tienda</a></li>
+                </ul>
+            </nav>
+            <div class="usuario-admin">
+                <p id="usuario-conectado">Sin sesión</p>
+                <button class="boton boton-secundario boton-chico" type="button" id="btn-salir">Cerrar sesión</button>
+            </div>
+        </aside>
+
+        <main class="contenido-admin" id="contenido">
+            <header>
+                <h1 id="titulo-form">Nuevo usuario</h1>
+                <a href="usuarios.html">← Volver al listado</a>
+            </header>
+            <form class="formulario formulario-medio" id="form-usuario" aria-labelledby="titulo-form">
+                <p class="resumen-errores" role="alert" hidden></p>
+                <fieldset>
+                    <legend>Datos personales</legend>
+                    <div class="fila-campos">
+                    <div class="campo">
+                        <label for="run">RUN <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="run" name="run" type="text" placeholder="123456785" required data-max="9" aria-describedby="run-error run-ayuda">
+                        <div class="ayuda"><span id="run-ayuda">Sin puntos ni guion. Ej: 123456785</span><span class="contador-caracteres" id="run-contador" aria-hidden="true"></span></div>
+                        <p class="mensaje-error" id="run-error" aria-live="polite"></p>
+                    </div>
+                    <div class="campo">
+                        <label for="fechaNacimiento">Fecha de nacimiento <span class="opcional">(opcional)</span></label>
+                        <input id="fechaNacimiento" name="fechaNacimiento" type="date" aria-describedby="fechaNacimiento-error">
+                        <div class="ayuda"><span></span></div>
+                        <p class="mensaje-error" id="fechaNacimiento-error" aria-live="polite"></p>
+                    </div>
+                    </div>
+                    <div class="fila-campos">
+                    <div class="campo">
+                        <label for="nombre">Nombre <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="nombre" name="nombre" type="text" required data-max="50" aria-describedby="nombre-error">
+                        <div class="ayuda"><span></span><span class="contador-caracteres" id="nombre-contador" aria-hidden="true"></span></div>
+                        <p class="mensaje-error" id="nombre-error" aria-live="polite"></p>
+                    </div>
+                    <div class="campo">
+                        <label for="apellidos">Apellidos <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="apellidos" name="apellidos" type="text" required data-max="100" aria-describedby="apellidos-error">
+                        <div class="ayuda"><span></span><span class="contador-caracteres" id="apellidos-contador" aria-hidden="true"></span></div>
+                        <p class="mensaje-error" id="apellidos-error" aria-live="polite"></p>
+                    </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Cuenta</legend>
+                    <div class="fila-campos">
+                    <div class="campo">
+                        <label for="correo">Correo <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="correo" name="correo" type="email" required data-max="100" aria-describedby="correo-error correo-ayuda">
+                        <div class="ayuda"><span id="correo-ayuda">Solo @duoc.cl, @profesor.duoc.cl o @gmail.com.</span><span class="contador-caracteres" id="correo-contador" aria-hidden="true"></span></div>
+                        <p class="sugerencia" id="correo-sugerencia" hidden></p>
+                        <p class="mensaje-error" id="correo-error" aria-live="polite"></p>
+                    </div>
+                    <div class="campo">
+                        <label for="tipo">Tipo de usuario <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <select id="tipo" name="tipo" required aria-describedby="tipo-error"><option value="">Selecciona un tipo</option><option>Administrador</option><option>Vendedor</option><option>Cliente</option></select>
+                        <p class="mensaje-error" id="tipo-error" aria-live="polite"></p>
+                    </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Dirección</legend>
+                    <div class="fila-campos">
+                    <div class="campo">
+                        <label for="region">Región <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <select id="region" name="region" required aria-describedby="region-error"></select>
+                        <p class="mensaje-error" id="region-error" aria-live="polite"></p>
+                    </div>
+                    <div class="campo">
+                        <label for="comuna">Comuna <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <select id="comuna" name="comuna" required aria-describedby="comuna-error"></select>
+                        <p class="mensaje-error" id="comuna-error" aria-live="polite"></p>
+                    </div>
+                    </div>
+                    <div class="campo">
+                        <label for="direccion">Dirección <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="direccion" name="direccion" type="text" required data-max="300" aria-describedby="direccion-error">
+                        <div class="ayuda"><span></span><span class="contador-caracteres" id="direccion-contador" aria-hidden="true"></span></div>
+                        <p class="mensaje-error" id="direccion-error" aria-live="polite"></p>
+                    </div>
+                </fieldset>
+                <div class="acciones-formulario">
+                    <button class="boton" type="submit">Guardar usuario</button>
+                    <a class="boton boton-secundario" href="usuarios.html">Cancelar</a>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="../js/data/productos.js"></script>
+    <script src="../js/data/usuarios.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/data/regiones.js"></script>
+    <script src="../js/validaciones.js"></script>
+    <script src="../js/formulario.js"></script>
+    <script src="../js/forms/reglas-usuario.js"></script>
+    <script src="../js/forms/usuario-admin.js"></script>
+</body>
+
+</html>

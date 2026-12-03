@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Inicio | Administración PixelZone</title>
+    <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+    <div class="admin">
+        <aside class="barra-lateral">
+            <a class="marca" href="index.html">
+                <img src="../img/logo.svg" alt="Logo de PixelZone" width="40" height="40">
+                Pixel<span>Zone</span>
+            </a>
+            <nav aria-label="Menú de administración">
+                <h2>Gestión</h2>
+                <ul>
+                    <li><a href="index.html" aria-current="page">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li data-solo-admin><a href="producto-form.html">Nuevo producto</a></li>
+                    <li data-solo-admin><a href="usuarios.html">Usuarios</a></li>
+                    <li data-solo-admin><a href="usuario-form.html">Nuevo usuario</a></li>
+                    <li><a href="../index.html">Ver tienda</a></li>
+                </ul>
+            </nav>
+            <div class="usuario-admin">
+                <p id="usuario-conectado">Sin sesión</p>
+                <button class="boton boton-secundario boton-chico" type="button" id="btn-salir">Cerrar sesión</button>
+            </div>
+        </aside>
+
+        <main class="contenido-admin" id="contenido">
+            <header>
+                <h1>Panel de administración</h1>
+                <a class="boton" href="producto-form.html" data-solo-admin>+ Nuevo producto</a>
+            </header>
+
+            <section class="indicadores" aria-label="Resumen">
+                <article class="indicador"><span>Productos</span><strong id="total-productos">0</strong></article>
+                <article class="indicador"><span>Usuarios</span><strong id="total-usuarios">0</strong></article>
+                <article class="indicador alerta-stock"><span>Productos en stock crítico</span><strong id="total-criticos">0</strong></article>
+                <article class="indicador"><span>Mensajes de contacto</span><strong id="total-mensajes">0</strong></article>
+            </section>
+
+            <section aria-labelledby="titulo-criticos">
+                <h2 id="titulo-criticos">Alertas de stock crítico</h2>
+                <div class="tabla-scroll">
+                    <table class="tabla">
+                        <thead>
+                            <tr><th scope="col">Código</th><th scope="col">Producto</th><th scope="col">Stock</th><th scope="col">Stock crítico</th></tr>
+                        </thead>
+                        <tbody id="cuerpo-criticos"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="seccion" aria-labelledby="titulo-mensajes" data-solo-admin>
+                <h2 id="titulo-mensajes">Últimos mensajes de contacto</h2>
+                <ul id="lista-mensajes"></ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/data/productos.js"></script>
+    <script src="../js/data/usuarios.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/admin-inicio.js"></script>
+</body>
+
+</html>

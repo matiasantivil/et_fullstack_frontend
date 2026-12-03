@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Usuarios | Administración PixelZone</title>
+    <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body data-solo-admin>
+    <div class="admin">
+        <aside class="barra-lateral">
+            <a class="marca" href="index.html">
+                <img src="../img/logo.svg" alt="Logo de PixelZone" width="40" height="40">
+                Pixel<span>Zone</span>
+            </a>
+            <nav aria-label="Menú de administración">
+                <h2>Gestión</h2>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li data-solo-admin><a href="producto-form.html">Nuevo producto</a></li>
+                    <li data-solo-admin><a href="usuarios.html" aria-current="page">Usuarios</a></li>
+                    <li data-solo-admin><a href="usuario-form.html">Nuevo usuario</a></li>
+                    <li><a href="../index.html">Ver tienda</a></li>
+                </ul>
+            </nav>
+            <div class="usuario-admin">
+                <p id="usuario-conectado">Sin sesión</p>
+                <button class="boton boton-secundario boton-chico" type="button" id="btn-salir">Cerrar sesión</button>
+            </div>
+        </aside>
+
+        <main class="contenido-admin" id="contenido">
+            <header>
+                <h1>Usuarios</h1>
+                <a class="boton" href="usuario-form.html">+ Nuevo usuario</a>
+            </header>
+            <div id="mensaje-admin" role="status"></div>
+            <div class="tabla-scroll">
+                <table class="tabla">
+                    <caption class="visualmente-oculto">Listado de usuarios</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">RUN</th><th scope="col">Nombre</th><th scope="col">Correo</th>
+                            <th scope="col">Tipo</th><th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-usuarios"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data/productos.js"></script>
+    <script src="../js/data/usuarios.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/admin-usuarios.js"></script>
+</body>
+
+</html>
