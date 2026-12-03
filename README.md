@@ -1,109 +1,66 @@
-# PixelZone · Tienda online de videojuegos
+# PixelZone · Frontend (React + Bootstrap)
 
-Proyecto de la asignatura **DSY1104 Desarrollo Fullstack II** (Duoc UC).
-Esta versión cubre la base del frontend con **HTML5, CSS3 y JavaScript** (ítems 1.1 a 1.3 del encargo de la Evaluación Final Transversal) y será migrada a React y conectada a Spring Boot en las siguientes etapas.
+Tienda online de videojuegos digitales. Proyecto individual de **Matías** para DSY1104 Desarrollo Fullstack II (EFT).
+
+Esta versión es la migración a **React 18 + Bootstrap 5** de la versión HTML/CSS/JS original, que se conserva en la carpeta [`version-html/`](version-html) y en la etiqueta git `v1-html`. Los datos ya no se leen de arreglos locales: se consumen desde la **API REST** del backend Spring Boot ([repositorio backend](https://github.com/matiasantivil/et_fullstack_backend)).
+
+## Requisitos
+
+- Node.js 18 o superior
+- Backend PixelZone corriendo en `http://localhost:8080` (ver su README)
 
 ## Cómo ejecutar
 
-1. Clona el repositorio: `git clone <url-del-repositorio>`.
-2. Abre la carpeta en Visual Studio Code.
-3. Clic derecho sobre `index.html` → **Open with Live Server** (o abre `index.html` directo en el navegador).
+```bash
+npm install
+cp .env.example .env      # opcional: cambia VITE_API_URL si la API está en otra URL
+npm run dev               # http://localhost:5173
+```
 
-### Cuentas de prueba
+`npm run build` genera la versión de producción en `dist/`.
+
+## Usuarios de prueba (creados por el backend al iniciar)
 
 | Rol | Correo | Contraseña |
-|---|---|---|
+|-----|--------|-----------|
 | Administrador | admin@duoc.cl | admin123 |
 | Vendedor | vendedor@duoc.cl | vende123 |
 | Cliente | cliente@gmail.com | cliente1 |
 
-> Los datos se guardan en `localStorage`. Para volver a los datos originales, borra el almacenamiento del sitio desde las herramientas de desarrollo del navegador.
+## Funcionalidades
+
+- **Tienda:** inicio con destacados, catálogo con búsqueda y filtro por categoría, categorías, ofertas (precio tachado y % de descuento), detalle con productos relacionados, carrito persistente, checkout con dirección (región/comuna desde la API), vistas de compra exitosa y compra fallida, historial "Mis compras", registro, login, nosotros, blog y contacto.
+- **Panel (`/admin`):** dashboard con indicadores, mantenedor de productos y de usuarios, listado y detalle de órdenes con cambio de estado, y reportes (stock crítico y más vendidos).
+- **Roles:** el administrador accede a todo; el vendedor solo ve productos (sin editar), órdenes y reportes; el cliente no entra al panel. Las rutas se protegen con `RutaProtegida`.
+- **Sesión:** JWT (access token 15 min + refresh token 7 días) guardados en `localStorage`. La sesión sobrevive a la recarga y el cliente HTTP renueva el access token automáticamente cuando la API responde 401.
+- **Validaciones:** las mismas reglas de la versión HTML (RUN con dígito verificador, dominios de correo con sugerencia, contraseñas, precios, stock, etc.), con mensajes de Bootstrap bajo cada campo. El backend vuelve a validar todo.
 
 ## Estructura
 
 ```
-├── index.html              Inicio: menú, logo, carrito, banner y productos destacados
-├── productos.html          Catálogo con búsqueda y filtro por categoría
-├── producto.html           Detalle del producto (?codigo=PZ-001)
-├── carrito.html            Carrito de compras (localStorage)
-├── registro.html           Registro de usuario
-├── login.html              Inicio de sesión
-├── nosotros.html           Empresa, desarrollador y video embebido
-├── blog.html               Listado de noticias
-├── blog-1.html, blog-2.html Detalles de blog
-├── contacto.html           Formulario de contacto
-├── admin/                  Panel de administración (menú vertical)
-│   ├── index.html          Resumen y alertas de stock crítico
-│   ├── productos.html      Listado de productos
-│   ├── producto-form.html  Nuevo / editar producto
-│   ├── ordenes.html        Listado de órdenes con detalle
-│   ├── usuarios.html       Listado de usuarios
-│   └── usuario-form.html   Nuevo / editar usuario
-├── css/
-│   ├── style.css           Hoja de estilos externa principal (responsiva)
-│   └── admin.css           Estilos propios del panel
-├── js/
-│   ├── data/               Arreglos de productos, usuarios y regiones/comunas
-│   ├── validaciones.js     Reglas de negocio (RUN, correo, largos, números…)
-│   ├── formulario.js       Validación en tiempo real, mensajes y sugerencias
-│   ├── forms/              Script de cada formulario
-│   ├── app.js              localStorage, sesión y contador del carrito
-│   ├── carrito.js          Lógica y reglas del carrito
-│   ├── catalogo.js         Listado de productos desde el arreglo
-│   └── admin*.js           Protección por rol y mantenedores
-├── img/ y media/           Imágenes y video
-└── docs/                   Informe y capturas de evidencia
+src/
+├── components/   Componentes reutilizables (Encabezado, TarjetaProducto, Campo, RutaProtegida…)
+├── context/      AuthContext (sesión) y CarritoContext (carrito)
+├── pages/        Vistas de la tienda y pages/admin para el panel
+├── services/     api.js (axios + JWT + renovación) y sesion.js
+├── utils/        Validaciones, reglas del carrito, formato y formularios (funciones puras)
+└── data/         Artículos del blog
 ```
 
-## Cumplimiento de la pauta (ítems 1.1 a 1.3)
+## Pruebas unitarias (Jasmine + Karma)
 
-### IE1.1.1 · HTML5 y CSS
-- Etiquetas semánticas en todas las páginas: `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `figure`, `address`, `time`.
-- Hipervínculos entre todas las páginas (menú, pie, migas de pan), imágenes con `alt`, botones operativos, **video embebido** (`nosotros.html`), mapa embebido (`contacto.html`), formularios y footer informativo.
-- Una sola hoja de estilos externa (`css/style.css`) con variables, diseño consistente y *media queries* para móvil, tablet y escritorio. Sin estilos en línea.
-- HTML validado sin errores con `html-validate`.
+```bash
+npm test
+```
 
-### IE1.2.1 · Validación de formularios con JavaScript
-- Formularios validados: inicio de sesión, registro, contacto, producto (admin) y usuario (admin).
-- Validación **en tiempo real** (al escribir y al salir del campo) y al enviar; el envío se bloquea si hay errores.
-- `label` asociado a cada campo, `autocomplete`, `aria-describedby`, contador de caracteres, resumen de errores y **sugerencia de correo** ("¿Quisiste decir juan@gmail.com?").
-- Reglas implementadas según el enunciado:
+Karma ejecuta las pruebas `*.spec.js(x)` en Chrome headless (si no hay Chrome, usa el de Playwright o define `CHROME_BIN`). Se prueban renderizado, renderizado condicional, props, estado y eventos con `@testing-library/react`, y los servicios se simulan con `spyOn` de Jasmine.
 
-| Formulario | Campo | Regla |
-|---|---|---|
-| Login | Correo | Requerido, máx. 100, solo @duoc.cl, @profesor.duoc.cl, @gmail.com |
-| Login | Contraseña | Requerida, 4 a 10 caracteres |
-| Contacto | Nombre | Requerido, máx. 100 |
-| Contacto | Correo | Opcional, máx. 100, dominios permitidos |
-| Contacto | Comentario | Requerido, máx. 500 |
-| Producto | Código | Requerido, mín. 3, único |
-| Producto | Nombre | Requerido, máx. 100 |
-| Producto | Descripción | Opcional, máx. 500 |
-| Producto | Precio | Requerido, mín. 0 (0 = gratis), admite decimales |
-| Producto | Stock | Requerido, entero, mín. 0 |
-| Producto | Stock crítico | Opcional, entero, mín. 0; alerta cuando stock ≤ crítico |
-| Producto | Categoría | Requerida (select) |
-| Producto | Imagen | Opcional, solo imágenes de hasta 1 MB |
-| Usuario / Registro | RUN | Requerido, sin puntos ni guion, 7 a 9 caracteres, dígito verificador válido, único |
-| Usuario / Registro | Nombre / Apellidos | Requeridos, máx. 50 / 100 |
-| Usuario / Registro | Correo | Requerido, máx. 100, dominios permitidos, único |
-| Usuario / Registro | Fecha de nacimiento | Opcional, no futura |
-| Usuario (admin) | Tipo de usuario | Requerido: Administrador, Vendedor o Cliente |
-| Usuario / Registro | Región y comuna | Requeridas; las comunas cambian según la región |
-| Usuario / Registro | Dirección | Requerida, máx. 300 |
-| Registro | Contraseña y confirmación | 4 a 10 caracteres y deben coincidir |
+Resultado actual: **103 pruebas, 0 fallas**. Cobertura: 95,4 % sentencias, 92,3 % ramas, 93,2 % funciones, 96,2 % líneas. El reporte HTML queda en `coverage/html/index.html` y el resumen en [`docs/pruebas/`](docs/pruebas).
 
-### Carrito de compras
-Arreglo de productos en JS, listado dinámico y carrito persistido en `localStorage` con estas reglas: solo productos con stock, máximo 10 unidades por producto sin superar el stock, productos gratis limitados a 1 unidad, sin líneas duplicadas, total recalculado y compra solo con sesión iniciada. Cada compra descuenta stock y genera una orden visible en el panel.
+## Documentación
 
-### Roles
-- **Administrador:** acceso total al panel.
-- **Vendedor:** solo ve el listado y detalle de productos y el listado y detalle de órdenes.
-- **Cliente:** solo accede a la tienda.
-
-### IE1.3.1 · Repositorio colaborativo
-Ver [CONTRIBUTING.md](CONTRIBUTING.md): flujo de ramas, convención de commits y planificación de tareas.
+En [`docs/`](docs) están el informe de los ítems 1.1–1.3, las capturas y la documentación de la EFT (ERS, manual de usuario, cobertura de pruebas, APIs e integración).
 
 ## Autor
 
-Proyecto individual desarrollado por **Matías**.
+Matías — desarrollo fullstack (proyecto individual).

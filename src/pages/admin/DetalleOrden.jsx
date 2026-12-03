@@ -1,0 +1,55 @@
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import Cargando from "../../components/Cargando.jsx";
+import Alerta from "../../components/Alerta.jsx";
+import { ordenesApi, mensajeDeError } from "../../services/api.js";
+import { formatearFecha, formatearPrecio } from "../../utils/formato.js";
+import { useCarga } from "../../hooks.js";
+import { COLOR_ESTADO } from "./AdminOrdenes.jsx";
+
+export default function DetalleOrden() {
+    const { id } = useParams();
+    const { datos: orden, cargando, error, recargar } = useCarga(() => ordenesApi.obtener(id), [id]);
+    const [mensaje, setMensaje] = useState(null);
+
+    const cambiarEstado = async (estado) => {
+        try {
+            await ordenesApi.cambiarEstado(id, estado);
+            setMensaje({ tipo: "success", texto: `La orden quedó ${estado}.` });
+            recargar();
+        } catch (err) {
+            setMensaje({ tipo: "danger", texto: mensajeDeError(err) });
+        }
+    };
+
+    if (cargando) return <Cargando />;
+    if (error) return <Alerta tipo="danger">{error}</Alerta>;
+
+    return (
+        <>
+            <h1 className="mb-3">Orden N° {orden.id} <span className={`badge text-bg-${COLOR_ESTADO[orden.estado]} fs-6 align-middle`}>{orden.estado}</span></h1>
+            <Alerta tipo={mensaje?.tipo} onCerrar={() => setMensaje(null)}>{mensaje?.texto}</Alerta>
+            <dl className="row">
+                <dt className="col-sm-3">Fecha</dt><dd className="col-sm-9">{formatearFecha(orden.fecha)}</dd>
+                <dt className="col-sm-3">Cliente</dt><dd className="col-sm-9">{orden.cliente} ({orden.correo})</dd>
+                <dt className="col-sm-3">Envío</dt><dd className="col-sm-9">{orden.direccionEnvio}, {orden.comuna}</dd>
+            </dl>
+            <div className="table-responsive">
+                <table className="table">
+                    <thead><tr><th>Código</th><th>Producto</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th></tr></thead>
+                    <tbody>
+                        {orden.detalles.map((d) => (
+                            <tr key={d.productoId}><td>{d.codigo}</td><td>{d.nombre}</td><td>{d.cantidad}</td><td>{formatearPrecio(d.precioUnitario)}</td><td>{formatearPrecio(d.subtotal)}</td></tr>
+                        ))}
+                    </tbody>
+                    <tfoot><tr><th colSpan="4">Total</th><th>{formatearPrecio(orden.total)}</th></tr></tfoot>
+                </table>
+            </div>
+            <div className="d-flex flex-wrap gap-2">
+                {orden.estado === "PAGADA" && <button type="button" className="btn btn-primary" onClick={() => cambiarEstado("ENVIADA")}>Marcar como enviada</button>}
+                {orden.estado === "PAGADA" && <button type="button" className="btn btn-outline-danger" onClick={() => cambiarEstado("RECHAZADA")}>Rechazar</button>}
+                <Link to="/admin/ordenes" className="btn btn-outline-secondary">← Volver a órdenes</Link>
+            </div>
+        </>
+    );
+}
