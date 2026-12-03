@@ -34,7 +34,7 @@ export default function DetalleProducto() {
             </nav>
             <div className="row g-4 mb-5">
                 <div className="col-md-6">
-                    <img src={p.imagen} alt={`Portada de ${p.nombre}`} className="img-fluid detalle-imagen" />
+                    <img src={p.imagen || "/img/logo.svg"} alt={`Portada de ${p.nombre}`} className="img-fluid detalle-imagen" />
                 </div>
                 <div className="col-md-6">
                     <span className="badge text-bg-secondary mb-2">{p.categoria?.nombre}</span>

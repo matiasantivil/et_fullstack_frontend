@@ -43,7 +43,7 @@ export default function AdminProductos() {
                         <tbody>
                             {datos.map((p) => (
                                 <tr key={p.id} className={p.alertaStock ? "fila-critica" : ""}>
-                                    <td><img src={p.imagen} alt="" className="miniatura" /></td>
+                                    <td><img src={p.imagen || "/img/logo.svg"} alt="" className="miniatura" /></td>
                                     <td>{p.codigo}</td>
                                     <td>{p.nombre}</td>
                                     <td>{p.categoria?.nombre}</td>

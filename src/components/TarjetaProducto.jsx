@@ -8,7 +8,7 @@ export default function TarjetaProducto({ producto, onAgregar }) {
     return (
         <article className="card card-producto h-100">
             <Link to={enlace}>
-                <img src={producto.imagen} className="card-img-top" alt={`Portada de ${producto.nombre}`} loading="lazy" />
+                <img src={producto.imagen || "/img/logo.svg"} className="card-img-top" alt={`Portada de ${producto.nombre}`} loading="lazy" />
             </Link>
             <div className="card-body d-flex flex-column">
                 <span className="badge text-bg-secondary align-self-start mb-2">{producto.categoria?.nombre}</span>

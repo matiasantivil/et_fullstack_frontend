@@ -6,7 +6,7 @@ function Articulo({ articulo }) {
         <article className="container py-4 contenedor-medio">
             <h1>{articulo.titulo}</h1>
             <p className="text-body-secondary">{articulo.fecha} · Equipo PixelZone</p>
-            <img src={articulo.imagen} alt={`Imagen del artículo ${articulo.titulo}`} className="img-fluid rounded mb-4" />
+            <img src={articulo.imagen || "/img/logo.svg"} alt={`Imagen del artículo ${articulo.titulo}`} className="img-fluid rounded mb-4" />
             <p>{articulo.intro}</p>
             <h2 className="h4">{articulo.subtitulo}</h2>
             <ul>{articulo.puntos.map((p) => <li key={p}>{p}</li>)}</ul>
@@ -30,7 +30,7 @@ export default function Blog() {
                 {ARTICULOS.map((a) => (
                     <div className="col-md-6" key={a.slug}>
                         <article className="card h-100">
-                            <img src={a.imagen} alt={`Imagen del artículo ${a.titulo}`} className="card-img-top" />
+                            <img src={a.imagen || "/img/logo.svg"} alt={`Imagen del artículo ${a.titulo}`} className="card-img-top" />
                             <div className="card-body">
                                 <h2 className="h4"><Link to={`/blog/${a.slug}`}>{a.titulo}</Link></h2>
                                 <p>{a.resumen}</p>

@@ -22,7 +22,7 @@ export default function Carrito() {
                                 <tr key={l.id}>
                                     <td>
                                         <div className="d-flex align-items-center gap-2">
-                                            <img src={l.imagen} alt="" className="miniatura" />
+                                            <img src={l.imagen || "/img/logo.svg"} alt="" className="miniatura" />
                                             <Link to={`/productos/${l.id}`}>{l.nombre}</Link>
                                         </div>
                                     </td>

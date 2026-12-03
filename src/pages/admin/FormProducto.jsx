@@ -57,7 +57,7 @@ export default function FormProducto() {
                 <Campo id="categoriaId" etiqueta="Categoría" value={producto.categoriaId} error={errores.categoriaId}
                     opciones={categorias.map((c) => ({ valor: c.id, texto: c.nombre }))} onChange={cambiar} />
                 <Campo id="imagen" etiqueta="Ruta de la imagen (opcional)" value={producto.imagen} placeholder="/img/productos/pz-001.svg" onChange={cambiar} />
-                {producto.imagen && <img src={producto.imagen} alt="Vista previa" className="vista-previa mb-3" />}
+                {producto.imagen && <img src={producto.imagen || "/img/logo.svg"} alt="Vista previa" className="vista-previa mb-3" />}
                 <div className="d-flex gap-2">
                     <button type="submit" className="btn btn-primary">Guardar</button>
                     <Link to="/admin/productos" className="btn btn-outline-secondary">Cancelar</Link>
