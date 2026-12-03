@@ -36,6 +36,7 @@ Esta versión cubre la base del frontend con **HTML5, CSS3 y JavaScript** (ítem
 │   ├── index.html          Resumen y alertas de stock crítico
 │   ├── productos.html      Listado de productos
 │   ├── producto-form.html  Nuevo / editar producto
+│   ├── ordenes.html        Listado de órdenes con detalle
 │   ├── usuarios.html       Listado de usuarios
 │   └── usuario-form.html   Nuevo / editar usuario
 ├── css/
@@ -93,11 +94,11 @@ Esta versión cubre la base del frontend con **HTML5, CSS3 y JavaScript** (ítem
 | Registro | Contraseña y confirmación | 4 a 10 caracteres y deben coincidir |
 
 ### Carrito de compras
-Arreglo de productos en JS, listado dinámico y carrito persistido en `localStorage` con estas reglas: solo productos con stock, máximo 10 unidades por producto sin superar el stock, productos gratis limitados a 1 unidad, sin líneas duplicadas, total recalculado y compra solo con sesión iniciada.
+Arreglo de productos en JS, listado dinámico y carrito persistido en `localStorage` con estas reglas: solo productos con stock, máximo 10 unidades por producto sin superar el stock, productos gratis limitados a 1 unidad, sin líneas duplicadas, total recalculado y compra solo con sesión iniciada. Cada compra descuenta stock y genera una orden visible en el panel.
 
 ### Roles
 - **Administrador:** acceso total al panel.
-- **Vendedor:** solo ve el listado y detalle de productos.
+- **Vendedor:** solo ve el listado y detalle de productos y el listado y detalle de órdenes.
 - **Cliente:** solo accede a la tienda.
 
 ### IE1.3.1 · Repositorio colaborativo
