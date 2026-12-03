@@ -10,6 +10,7 @@ const CLAVES = {
     carrito: "pz_carrito",
     sesion: "pz_sesion",
     mensajes: "pz_mensajes",
+    ordenes: "pz_ordenes",
 };
 
 function leerStorage(clave, porDefecto) {
@@ -45,6 +46,16 @@ function obtenerUsuarios() {
 
 function guardarUsuarios(lista) {
     guardarStorage(CLAVES.usuarios, lista);
+}
+
+function obtenerOrdenes() {
+    return typeof ORDENES_INICIALES === "undefined"
+        ? leerStorage(CLAVES.ordenes, [])
+        : leerStorage(CLAVES.ordenes, ORDENES_INICIALES);
+}
+
+function guardarOrdenes(lista) {
+    guardarStorage(CLAVES.ordenes, lista);
 }
 
 /* ---------- Formato ---------- */

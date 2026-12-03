@@ -81,9 +81,24 @@ document.addEventListener("DOMContentLoaded", () => {
             if (p) p.stock -= linea.cantidad;
         });
         guardarProductos(productos);
+
+        // Registra la orden para que el administrador y el vendedor la vean.
+        const sesion = obtenerSesion();
+        const ordenes = obtenerOrdenes();
+        const numero = ordenes.reduce((max, o) => Math.max(max, o.numero), 1000) + 1;
+        ordenes.push({
+            numero,
+            fecha: new Date().toISOString(),
+            cliente: sesion.nombre,
+            correo: sesion.correo,
+            items: detalleCarrito().map((l) => ({ codigo: l.codigo, nombre: l.nombre, cantidad: l.cantidad, precio: l.precio })),
+            total: totalCarrito(),
+        });
+        guardarOrdenes(ordenes);
+
         const total = formatearPrecio(totalCarrito());
         vaciarCarrito();
         pintarCarrito();
-        mensaje.innerHTML = `<p class="alerta alerta-exito" role="status">¡Compra realizada con éxito! Total pagado: <strong>${total}</strong>.</p>`;
+        mensaje.innerHTML = `<p class="alerta alerta-exito" role="status">¡Compra realizada con éxito! Orden N° ${numero}. Total pagado: <strong>${total}</strong>.</p>`;
     });
 });

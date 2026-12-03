@@ -2,7 +2,7 @@
  * admin.js
  * Protege las vistas del administrador según el rol de la sesión:
  *  - Administrador: acceso total.
- *  - Vendedor: solo ve el listado de productos y su detalle (sin crear, editar ni eliminar).
+ *  - Vendedor: solo ve el listado de productos, su detalle y las órdenes (sin crear, editar ni eliminar).
  *  - Cliente o sin sesión: vuelve al inicio de sesión de la tienda.
  */
 
