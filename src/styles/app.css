@@ -203,3 +203,10 @@ footer.pie { border-top: 1px solid var(--bs-border-color); background: var(--pz-
 .contenedor-angosto { max-width: 480px; }
 .contenedor-medio { max-width: 820px; }
 .vista-previa { width: 160px; border-radius: 8px; border: 1px solid var(--bs-border-color); }
+
+/* Íconos dibujados en SVG: heredan el color del texto. */
+.icono {
+    width: 1.1em; height: 1.1em; flex-shrink: 0;
+    fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.icono circle { fill: currentColor; stroke: none; }

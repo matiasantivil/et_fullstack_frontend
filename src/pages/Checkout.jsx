@@ -71,7 +71,7 @@ export default function Checkout() {
                         {enviando ? "Procesando pago…" : `Pagar ahora ${formatearPrecio(total).replace("GRATIS", "$0")}`}
                     </button>
                 </form>
-                <aside className="col-lg-5">
+                <aside className="col-lg-5 order-first order-lg-last">
                     <div className="card p-3">
                         <h2 className="h4">Resumen</h2>
                         <ul className="list-group list-group-flush mb-3">

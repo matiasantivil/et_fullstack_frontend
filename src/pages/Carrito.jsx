@@ -10,7 +10,11 @@ export default function Carrito() {
         <div className="container py-4">
             <h1 className="mb-4">Carrito de compras</h1>
             {lineas.length === 0 ? (
-                <p data-testid="carrito-vacio">Tu carrito está vacío. <Link to="/productos">Ver productos</Link></p>
+                <div className="card p-4 text-center carrito-vacio" data-testid="carrito-vacio">
+                    <p className="h5 mb-2">Tu carrito está vacío.</p>
+                    <p className="text-body-secondary mb-3">Los juegos que agregues aparecerán aquí.</p>
+                    <Link to="/productos" className="btn btn-primary align-self-center">Ver productos</Link>
+                </div>
             ) : (
                 <div className="table-responsive">
                     <table className="table align-middle tabla-apilada">
@@ -45,7 +49,7 @@ export default function Carrito() {
                 </div>
             )}
             <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
-                <p className="h4 mb-0">Total: <span className="precio" data-testid="total-carrito">{formatearPrecio(total).replace("GRATIS", "$0")}</span></p>
+                <p className={`h4 mb-0${lineas.length === 0 ? " invisible" : ""}`}>Total: <span className="precio" data-testid="total-carrito">{formatearPrecio(total).replace("GRATIS", "$0")}</span></p>
                 <div className="d-flex gap-2">
                     <button type="button" className="btn btn-outline-secondary" disabled={lineas.length === 0} onClick={vaciar}>Vaciar carrito</button>
                     <button type="button" className="btn btn-primary" disabled={lineas.length === 0} onClick={() => navegar("/checkout")}>Ir a pagar</button>
