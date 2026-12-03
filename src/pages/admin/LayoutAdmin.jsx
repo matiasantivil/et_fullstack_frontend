@@ -1,13 +1,14 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 
-/* Menú lateral del panel. El vendedor solo ve productos, órdenes y reportes. */
+/* Menú lateral del panel. El vendedor solo ve productos y órdenes (en modo lectura). */
 export const MENU_ADMIN = [
-    { a: "/admin", texto: "Dashboard", roles: ["ADMINISTRADOR", "VENDEDOR"], fin: true },
+    { a: "/admin", texto: "Dashboard", roles: ["ADMINISTRADOR"], fin: true },
     { a: "/admin/productos", texto: "Productos", roles: ["ADMINISTRADOR", "VENDEDOR"] },
     { a: "/admin/ordenes", texto: "Órdenes", roles: ["ADMINISTRADOR", "VENDEDOR"] },
     { a: "/admin/usuarios", texto: "Usuarios", roles: ["ADMINISTRADOR"] },
-    { a: "/admin/reportes", texto: "Reportes", roles: ["ADMINISTRADOR", "VENDEDOR"] },
+    { a: "/admin/mensajes", texto: "Mensajes", roles: ["ADMINISTRADOR"] },
+    { a: "/admin/reportes", texto: "Reportes", roles: ["ADMINISTRADOR"] },
 ];
 
 export default function LayoutAdmin() {

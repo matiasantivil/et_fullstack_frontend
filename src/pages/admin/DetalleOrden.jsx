@@ -6,9 +6,11 @@ import { ordenesApi, mensajeDeError } from "../../services/api.js";
 import { formatearFecha, formatearPrecio } from "../../utils/formato.js";
 import { useCarga } from "../../hooks.js";
 import { COLOR_ESTADO } from "./AdminOrdenes.jsx";
+import { useAuth } from "../../context/AuthContext.jsx";
 
 export default function DetalleOrden() {
     const { id } = useParams();
+    const puedeCambiar = useAuth().rol === "ADMINISTRADOR";
     const { datos: orden, cargando, error, recargar } = useCarga(() => ordenesApi.obtener(id), [id]);
     const [mensaje, setMensaje] = useState(null);
 
@@ -46,8 +48,8 @@ export default function DetalleOrden() {
                 </table>
             </div>
             <div className="d-flex flex-wrap gap-2">
-                {orden.estado === "PAGADA" && <button type="button" className="btn btn-primary" onClick={() => cambiarEstado("ENVIADA")}>Marcar como enviada</button>}
-                {orden.estado === "PAGADA" && <button type="button" className="btn btn-outline-danger" onClick={() => cambiarEstado("RECHAZADA")}>Rechazar</button>}
+                {puedeCambiar && orden.estado === "PAGADA" && <button type="button" className="btn btn-primary" onClick={() => cambiarEstado("ENVIADA")}>Marcar como enviada</button>}
+                {puedeCambiar && orden.estado === "PAGADA" && <button type="button" className="btn btn-outline-danger" onClick={() => cambiarEstado("RECHAZADA")}>Rechazar</button>}
                 <Link to="/admin/ordenes" className="btn btn-outline-secondary">← Volver a órdenes</Link>
             </div>
         </>

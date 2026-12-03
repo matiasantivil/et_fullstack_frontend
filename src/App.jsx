@@ -22,7 +22,6 @@ import MisCompras from "./pages/MisCompras.jsx";
 import AccesoDenegado from "./pages/AccesoDenegado.jsx";
 import NoEncontrado from "./pages/NoEncontrado.jsx";
 import LayoutAdmin from "./pages/admin/LayoutAdmin.jsx";
-import Dashboard from "./pages/admin/Dashboard.jsx";
 import AdminProductos from "./pages/admin/AdminProductos.jsx";
 import FormProducto from "./pages/admin/FormProducto.jsx";
 import AdminUsuarios from "./pages/admin/AdminUsuarios.jsx";
@@ -30,6 +29,8 @@ import FormUsuario from "./pages/admin/FormUsuario.jsx";
 import AdminOrdenes from "./pages/admin/AdminOrdenes.jsx";
 import DetalleOrden from "./pages/admin/DetalleOrden.jsx";
 import Reportes from "./pages/admin/Reportes.jsx";
+import Mensajes from "./pages/admin/Mensajes.jsx";
+import InicioPanel from "./pages/admin/InicioPanel.jsx";
 
 const STAFF = ["ADMINISTRADOR", "VENDEDOR"];
 const ADMIN = ["ADMINISTRADOR"];
@@ -59,13 +60,14 @@ export default function App() {
                     <Route path="/contacto" element={<Contacto />} />
                     <Route path="/acceso-denegado" element={<AccesoDenegado />} />
                     <Route path="/admin" element={<RutaProtegida roles={STAFF}><LayoutAdmin /></RutaProtegida>}>
-                        <Route index element={<Dashboard />} />
+                        <Route index element={<InicioPanel />} />
                         <Route path="productos" element={<AdminProductos />} />
                         <Route path="productos/nuevo" element={<RutaProtegida roles={ADMIN}><FormProducto /></RutaProtegida>} />
                         <Route path="productos/:id" element={<RutaProtegida roles={ADMIN}><FormProducto /></RutaProtegida>} />
                         <Route path="ordenes" element={<AdminOrdenes />} />
                         <Route path="ordenes/:id" element={<DetalleOrden />} />
-                        <Route path="reportes" element={<Reportes />} />
+                        <Route path="reportes" element={<RutaProtegida roles={ADMIN}><Reportes /></RutaProtegida>} />
+                        <Route path="mensajes" element={<RutaProtegida roles={ADMIN}><Mensajes /></RutaProtegida>} />
                         <Route path="usuarios" element={<RutaProtegida roles={ADMIN}><AdminUsuarios /></RutaProtegida>} />
                         <Route path="usuarios/nuevo" element={<RutaProtegida roles={ADMIN}><FormUsuario /></RutaProtegida>} />
                         <Route path="usuarios/:id" element={<RutaProtegida roles={ADMIN}><FormUsuario /></RutaProtegida>} />
