@@ -13,6 +13,7 @@ export default function FormProducto() {
     const [producto, setProducto] = useState(PRODUCTO_VACIO);
     const [categorias, setCategorias] = useState([]);
     const [error, setError] = useState("");
+    const [enviando, setEnviando] = useState(false);
     const { errores, onBlur, validarTodo } = useValidacion(producto, validarProducto);
 
     useEffect(() => {
@@ -26,6 +27,7 @@ export default function FormProducto() {
         e.preventDefault();
         setError("");
         if (!validarTodo()) return;
+        setEnviando(true);
         try {
             const cuerpo = aPeticionProducto(producto);
             if (editando) await productosApi.actualizar(id, cuerpo);
@@ -33,6 +35,7 @@ export default function FormProducto() {
             navegar("/admin/productos");
         } catch (err) {
             setError(mensajeDeError(err));
+            setEnviando(false);
         }
     };
 
@@ -58,7 +61,7 @@ export default function FormProducto() {
                 <Campo id="imagen" etiqueta="Ruta de la imagen (opcional)" value={producto.imagen} placeholder="/img/productos/pz-001.svg" onChange={cambiar} />
                 {producto.imagen && <img src={producto.imagen || "/img/logo.svg"} alt="Vista previa" className="vista-previa mb-3" />}
                 <div className="d-flex gap-2">
-                    <button type="submit" className="btn btn-primary">Guardar</button>
+                    <button type="submit" className="btn btn-primary" disabled={enviando}>{enviando ? "Guardando…" : "Guardar"}</button>
                     <Link to="/admin/productos" className="btn btn-outline-secondary">Cancelar</Link>
                 </div>
             </form>

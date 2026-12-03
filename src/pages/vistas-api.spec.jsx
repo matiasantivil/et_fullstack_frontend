@@ -275,6 +275,21 @@ describe("panel de administración", () => {
         expect(screen.getByLabelText("Nombre").value).toBe("Galaxia Rota");
         await act(async () => fireEvent.click(screen.getByRole("button", { name: "Guardar" })));
         expect(await screen.findByText("El código ya existe")).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Guardar" }).disabled).toBeFalse();
+    });
+
+    it("FormProducto deshabilita Guardar mientras envía para evitar el doble envío", async () => {
+        let terminar;
+        spyOn(productosApi, "actualizar").and.returnValue(new Promise((r) => { terminar = r; }));
+        montar(<Routes><Route path="/admin/productos/:id" element={<FormProducto />} /><Route path="/admin/productos" element={<p>Listado</p>} /></Routes>, { ruta: "/admin/productos/1" });
+        await esperar();
+        fireEvent.click(screen.getByRole("button", { name: "Guardar" }));
+        const boton = screen.getByRole("button", { name: "Guardando…" });
+        expect(boton.disabled).toBeTrue();
+        fireEvent.click(boton);
+        expect(productosApi.actualizar).toHaveBeenCalledTimes(1);
+        await act(async () => terminar({}));
+        await waitFor(() => expect(screen.getByText("Listado")).toBeTruthy());
     });
 
     it("AdminUsuarios lista y elimina usuarios", async () => {
