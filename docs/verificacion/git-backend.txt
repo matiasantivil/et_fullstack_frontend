@@ -1,3 +1,17 @@
+*   d8d2f01 Merge pull request #5 from matiasantivil/docs/flujo-de-trabajo (matiasantivil)
+|\  
+| * ae5a0c5 docs(readme): describe el flujo de ramas, issues, PR e integración continua (Matías)
+* |   2589499 Merge pull request #3 from matiasantivil/test/servicios-jwt (matiasantivil)
+|\ \  
+| |/  
+|/|   
+| * fd45f01 test: pruebas unitarias de JWT y de reglas de negocio (Matías)
+|/  
+*   0fb357c Merge pull request #4 from matiasantivil/ci/mvn-test (matiasantivil)
+|\  
+| * 1e88776 ci: corre mvn test y el empaquetado en cada push y PR (Matías)
+|/  
+* 0037d05 docs: agrega la documentación de entrega EFT y la enlaza desde el README (Matías)
 *   b185f8c Merge rama feature/mensajes-contacto (Matías)
 |\  
 | * 88a2b1d feat(contacto): guarda los mensajes de contacto y deja al vendedor solo en modo lectura de órdenes (Matías)
