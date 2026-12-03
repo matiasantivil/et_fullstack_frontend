@@ -1,3 +1,17 @@
+*   2c947e7 Merge pull request #5 from matiasantivil/docs/flujo-de-trabajo (matiasantivil)
+|\  
+| * 74787bb docs(readme): describe el flujo de ramas, issues, PR e integración continua (Matías)
+|/  
+*   a2957c2 Merge pull request #3 from matiasantivil/test/cobertura-vistas (matiasantivil)
+|\  
+| * 74c4b58 test: pruebas de flujos completos y errores del panel (Matías)
+|/  
+*   d53f7dd Merge pull request #4 from matiasantivil/ci/pruebas-karma (matiasantivil)
+|\  
+| * a9e9ab4 ci: corre las pruebas Karma y la compilación en cada push y PR (Matías)
+|/  
+* bf445b4 docs: ordena la documentación de entrega por ítem de la pauta (Matías)
+* 33dc0f1 Agregar verificación de cumplimiento y actualizar documentos EFT (Matías)
 *   4e742ec Merge rama feature/ajustes-pauta (Matías)
 |\  
 | * a17a5f4 test: cubre validación en vivo, contacto con la API y restricciones del vendedor (Matías)
@@ -40,11 +54,3 @@
 |\  
 | * eb2c5aa fix(formularios): define autocomplete en RUN y en los formularios del administrador (Matías)
 |/  
-* 2896341 docs(informe): actualiza informe como proyecto individual (Matías)
-* a8f1568 docs: ajusta el proyecto como trabajo individual y quita integrantes (Matías)
-* 2d4f6d3 docs(informe): incluye el commit del informe en la tabla de evidencia (Matías)
-* e9f9720 docs: agrega informe de los ítems 1.1 a 1.3 y capturas de evidencia (Matías)
-* 692930a feat(admin): crea panel con mantenedores de productos y usuarios protegidos por rol (Matías)
-* 1ec7622 feat(formularios): valida inicio de sesión, registro y contacto (Matías)
-* a8aa545 feat(validaciones): agrega reglas de negocio y validación en tiempo real con mensajes personalizados (Matías)
-* b9da43c feat(tienda): crea vistas de inicio, productos, detalle, carrito, nosotros y blog con HTML5 semántico (Matías)
