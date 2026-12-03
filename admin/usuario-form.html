@@ -47,13 +47,13 @@
                     <div class="fila-campos">
                     <div class="campo">
                         <label for="run">RUN <span class="obligatorio" aria-hidden="true">*</span></label>
-                        <input id="run" name="run" type="text" placeholder="123456785" required data-max="9" aria-describedby="run-error run-ayuda">
+                        <input id="run" name="run" type="text" autocomplete="off" placeholder="123456785" required data-max="9" aria-describedby="run-error run-ayuda">
                         <div class="ayuda"><span id="run-ayuda">Sin puntos ni guion. Ej: 123456785</span><span class="contador-caracteres" id="run-contador" aria-hidden="true"></span></div>
                         <p class="mensaje-error" id="run-error" aria-live="polite"></p>
                     </div>
                     <div class="campo">
                         <label for="fechaNacimiento">Fecha de nacimiento <span class="opcional">(opcional)</span></label>
-                        <input id="fechaNacimiento" name="fechaNacimiento" type="date" aria-describedby="fechaNacimiento-error">
+                        <input id="fechaNacimiento" name="fechaNacimiento" type="date" autocomplete="off" aria-describedby="fechaNacimiento-error">
                         <div class="ayuda"><span></span></div>
                         <p class="mensaje-error" id="fechaNacimiento-error" aria-live="polite"></p>
                     </div>
@@ -61,13 +61,13 @@
                     <div class="fila-campos">
                     <div class="campo">
                         <label for="nombre">Nombre <span class="obligatorio" aria-hidden="true">*</span></label>
-                        <input id="nombre" name="nombre" type="text" required data-max="50" aria-describedby="nombre-error">
+                        <input id="nombre" name="nombre" type="text" autocomplete="off" required data-max="50" aria-describedby="nombre-error">
                         <div class="ayuda"><span></span><span class="contador-caracteres" id="nombre-contador" aria-hidden="true"></span></div>
                         <p class="mensaje-error" id="nombre-error" aria-live="polite"></p>
                     </div>
                     <div class="campo">
                         <label for="apellidos">Apellidos <span class="obligatorio" aria-hidden="true">*</span></label>
-                        <input id="apellidos" name="apellidos" type="text" required data-max="100" aria-describedby="apellidos-error">
+                        <input id="apellidos" name="apellidos" type="text" autocomplete="off" required data-max="100" aria-describedby="apellidos-error">
                         <div class="ayuda"><span></span><span class="contador-caracteres" id="apellidos-contador" aria-hidden="true"></span></div>
                         <p class="mensaje-error" id="apellidos-error" aria-live="polite"></p>
                     </div>
@@ -78,7 +78,7 @@
                     <div class="fila-campos">
                     <div class="campo">
                         <label for="correo">Correo <span class="obligatorio" aria-hidden="true">*</span></label>
-                        <input id="correo" name="correo" type="email" required data-max="100" aria-describedby="correo-error correo-ayuda">
+                        <input id="correo" name="correo" type="email" autocomplete="off" required data-max="100" aria-describedby="correo-error correo-ayuda">
                         <div class="ayuda"><span id="correo-ayuda">Solo @duoc.cl, @profesor.duoc.cl o @gmail.com.</span><span class="contador-caracteres" id="correo-contador" aria-hidden="true"></span></div>
                         <p class="sugerencia" id="correo-sugerencia" hidden></p>
                         <p class="mensaje-error" id="correo-error" aria-live="polite"></p>
@@ -106,7 +106,7 @@
                     </div>
                     <div class="campo">
                         <label for="direccion">Dirección <span class="obligatorio" aria-hidden="true">*</span></label>
-                        <input id="direccion" name="direccion" type="text" required data-max="300" aria-describedby="direccion-error">
+                        <input id="direccion" name="direccion" type="text" autocomplete="off" required data-max="300" aria-describedby="direccion-error">
                         <div class="ayuda"><span></span><span class="contador-caracteres" id="direccion-contador" aria-hidden="true"></span></div>
                         <p class="mensaje-error" id="direccion-error" aria-live="polite"></p>
                     </div>
