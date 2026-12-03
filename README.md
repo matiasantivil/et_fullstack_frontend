@@ -2,7 +2,7 @@
 
 Tienda online de videojuegos digitales. Proyecto individual de **Matías** para DSY1104 Desarrollo Fullstack II (EFT).
 
-Esta versión es la migración a **React 18 + Bootstrap 5** de la versión HTML/CSS/JS original, que se conserva en la carpeta [`version-html/`](version-html) y en la etiqueta git `v1-html`. Los datos ya no se leen de arreglos locales: se consumen desde la **API REST** del backend Spring Boot ([repositorio backend](https://github.com/matiasantivil/et_fullstack_backend)).
+Esta versión es la migración a **React 18 + Bootstrap 5** de la versión HTML/CSS/JS original, que se conserva en la carpeta [`version-html/`](version-html) y en la rama `version-html-original`. Los datos ya no se leen de arreglos locales: se consumen desde la **API REST** del backend Spring Boot ([repositorio backend](https://github.com/matiasantivil/et_fullstack_backend)).
 
 ## Requisitos
 
