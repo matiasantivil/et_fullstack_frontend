@@ -55,11 +55,22 @@ npm test
 
 Karma ejecuta las pruebas `*.spec.js(x)` en Chrome headless (si no hay Chrome, usa el de Playwright o define `CHROME_BIN`). Se prueban renderizado, renderizado condicional, props, estado y eventos con `@testing-library/react`, y los servicios se simulan con `spyOn` de Jasmine.
 
-Resultado actual: **103 pruebas, 0 fallas**. Cobertura: 95,4 % sentencias, 92,3 % ramas, 93,2 % funciones, 96,2 % líneas. El reporte HTML queda en `coverage/html/index.html` y el resumen en [`docs/pruebas/`](docs/pruebas).
+Resultado actual: **109 pruebas, 0 fallas**. Cobertura: 95,53 % sentencias, 90,47 % ramas, 93,5 % funciones, 96,27 % líneas. El reporte HTML queda en `coverage/html/index.html` y el resumen en [`docs/pruebas/`](docs/pruebas).
 
 ## Documentación
 
-En [`docs/`](docs) están el informe de los ítems 1.1–1.3, las capturas y la documentación de la EFT (ERS, manual de usuario, cobertura de pruebas, APIs e integración).
+El índice de la entrega está en [`docs/README.md`](docs/README.md): lista los entregables en orden y, para cada ítem de la pauta (1.1 a 3.3), el código y las capturas que lo evidencian.
+
+| N° | Documento |
+| --- | --- |
+| 1 | [ERS](docs/eft/01-ERS-PixelZone.docx) |
+| 2 | [Manual de usuario](docs/eft/02-Manual-de-usuario-PixelZone.docx) |
+| 3 | [Documento de cobertura del testing](docs/eft/03-Cobertura-del-testing-PixelZone.docx) |
+| 4 | [Documentación de APIs](docs/eft/04-Documentacion-de-APIs-PixelZone.docx) |
+| 5 | [Documento APIs e Integración](docs/eft/05-APIs-e-Integracion-PixelZone.docx) |
+| 6 | [Verificación de cumplimiento](docs/eft/06-Verificacion-de-cumplimiento-PixelZone.docx) |
+
+Backend: https://github.com/matiasantivil/et_fullstack_backend
 
 ## Autor
 
