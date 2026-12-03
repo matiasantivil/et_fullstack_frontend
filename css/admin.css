@@ -1,0 +1,154 @@
+/* =========================================================
+   PixelZone — estilos del panel de administración.
+   Se carga después de style.css y reutiliza sus variables.
+   ========================================================= */
+
+.admin {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 100vh;
+}
+
+/* Menú vertical */
+.barra-lateral {
+    background: var(--color-superficie);
+    border-right: 1px solid var(--color-borde);
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.barra-lateral nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.25rem;
+}
+
+.barra-lateral nav a {
+    display: block;
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    color: var(--color-texto-suave);
+    text-decoration: none;
+}
+
+.barra-lateral nav a:hover,
+.barra-lateral nav a[aria-current="page"] {
+    background: var(--color-superficie-2);
+    color: var(--color-texto);
+}
+
+.barra-lateral h2 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-texto-suave);
+    margin: 0 0 0.4rem 0.8rem;
+}
+
+.usuario-admin {
+    margin-top: auto;
+    font-size: 0.9rem;
+    color: var(--color-texto-suave);
+    padding: 0.8rem;
+    border-top: 1px solid var(--color-borde);
+}
+
+.contenido-admin {
+    padding: 2rem;
+    min-width: 0;
+}
+
+.contenido-admin > header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.contenido-admin h1 {
+    margin: 0;
+}
+
+/* Tarjetas de resumen */
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.indicador {
+    padding: 1.25rem;
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+}
+
+.indicador span {
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+}
+
+.indicador strong {
+    display: block;
+    font-size: 2rem;
+    color: var(--color-acento);
+}
+
+.indicador.alerta-stock strong {
+    color: var(--color-alerta);
+}
+
+.tabla-scroll {
+    overflow-x: auto;
+}
+
+.tabla .acciones {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.fila-critica {
+    background: rgba(245, 158, 11, 0.08);
+}
+
+.miniatura {
+    width: 56px;
+    border-radius: 6px;
+}
+
+.vista-previa {
+    width: 160px;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+}
+
+@media (max-width: 860px) {
+    .admin {
+        grid-template-columns: 1fr;
+    }
+
+    .barra-lateral {
+        border-right: none;
+        border-bottom: 1px solid var(--color-borde);
+    }
+
+    .barra-lateral nav ul {
+        grid-auto-flow: column;
+        overflow-x: auto;
+    }
+
+    .usuario-admin {
+        margin-top: 0;
+    }
+
+    .contenido-admin {
+        padding: 1.25rem;
+    }
+}
