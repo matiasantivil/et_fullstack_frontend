@@ -1,0 +1,20 @@
+export function formatearPrecio(valor) {
+    const numero = Number(valor ?? 0);
+    if (numero === 0) return "GRATIS";
+    return numero.toLocaleString("es-CL", { style: "currency", currency: "CLP" });
+}
+
+export function formatearFecha(iso) {
+    if (!iso) return "";
+    return new Date(iso).toLocaleString("es-CL", { dateStyle: "medium", timeStyle: "short" });
+}
+
+/* Precio que realmente paga el cliente: el de oferta si existe. */
+export function precioFinal(producto) {
+    return producto.precioOferta != null ? Number(producto.precioOferta) : Number(producto.precio);
+}
+
+export function porcentajeDescuento(producto) {
+    if (producto.precioOferta == null || Number(producto.precio) === 0) return 0;
+    return Math.round((1 - Number(producto.precioOferta) / Number(producto.precio)) * 100);
+}
