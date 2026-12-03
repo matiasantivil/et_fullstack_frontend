@@ -4,6 +4,7 @@ import Campo from "../../components/Campo.jsx";
 import Alerta from "../../components/Alerta.jsx";
 import { categoriasApi, productosApi, mensajeDeError } from "../../services/api.js";
 import { PRODUCTO_VACIO, aPeticionProducto, deProducto, validarProducto } from "../../utils/producto.js";
+import { useValidacion } from "../../hooks.js";
 
 export default function FormProducto() {
     const { id } = useParams();
@@ -11,8 +12,8 @@ export default function FormProducto() {
     const navegar = useNavigate();
     const [producto, setProducto] = useState(PRODUCTO_VACIO);
     const [categorias, setCategorias] = useState([]);
-    const [errores, setErrores] = useState({});
     const [error, setError] = useState("");
+    const { errores, onBlur, validarTodo } = useValidacion(producto, validarProducto);
 
     useEffect(() => {
         categoriasApi.listar().then(setCategorias).catch(() => {});
@@ -24,9 +25,7 @@ export default function FormProducto() {
     const guardar = async (e) => {
         e.preventDefault();
         setError("");
-        const encontrados = validarProducto(producto);
-        setErrores(encontrados);
-        if (Object.keys(encontrados).length > 0) return;
+        if (!validarTodo()) return;
         try {
             const cuerpo = aPeticionProducto(producto);
             if (editando) await productosApi.actualizar(id, cuerpo);
@@ -41,7 +40,7 @@ export default function FormProducto() {
         <>
             <h1 className="mb-4">{editando ? "Editar producto" : "Nuevo producto"}</h1>
             <Alerta tipo="danger">{error}</Alerta>
-            <form noValidate onSubmit={guardar} className="card p-4 contenedor-medio">
+            <form noValidate onSubmit={guardar} onBlur={onBlur} className="card p-4 contenedor-medio">
                 <div className="row">
                     <div className="col-md-4"><Campo id="codigo" etiqueta="Código" value={producto.codigo} error={errores.codigo} maxLength={50} onChange={cambiar} /></div>
                     <div className="col-md-8"><Campo id="nombre" etiqueta="Nombre" value={producto.nombre} error={errores.nombre} maxLength={100} onChange={cambiar} /></div>

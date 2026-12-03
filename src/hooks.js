@@ -18,3 +18,29 @@ export function useCarga(cargar, dependencias = []) {
 
     return { ...estado, recargar: () => setVersion((v) => v + 1) };
 }
+
+/*
+ * Validación en tiempo real: el error de un campo aparece en cuanto el usuario
+ * sale de él (blur) y se actualiza mientras escribe. Al enviar se muestran todos.
+ */
+export function useValidacion(valores, validar) {
+    const [tocados, setTocados] = useState({});
+    const [enviado, setEnviado] = useState(false);
+    const todos = validar(valores);
+    const errores = enviado ? todos : Object.fromEntries(Object.entries(todos).filter(([campo]) => tocados[campo]));
+    return {
+        errores,
+        onBlur: (e) => {
+            const campo = e.target.name;
+            if (campo) setTocados((t) => (t[campo] ? t : { ...t, [campo]: true }));
+        },
+        validarTodo: () => {
+            setEnviado(true);
+            return Object.keys(todos).length === 0;
+        },
+        reiniciar: () => {
+            setTocados({});
+            setEnviado(false);
+        },
+    };
+}
