@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { formatearFecha, formatearPrecio } from "../utils/formato.js";
+import { cerrarOracion, formatearFecha, formatearPrecio } from "../utils/formato.js";
 
 export default function CompraExitosa() {
     const orden = useLocation().state?.orden;
@@ -7,7 +7,7 @@ export default function CompraExitosa() {
         <div className="container py-5">
             <div className="alert alert-success" role="status">
                 <h1 className="h3">¡Compra realizada con éxito!</h1>
-                {orden ? <p className="mb-0">Tu orden N° <strong>{orden.id}</strong> fue pagada el {formatearFecha(orden.fecha)}.</p>
+                {orden ? <p className="mb-0">Tu orden N° <strong>{orden.id}</strong> fue pagada el {cerrarOracion(formatearFecha(orden.fecha))}</p>
                     : <p className="mb-0">Tu compra fue registrada.</p>}
             </div>
             {orden && (

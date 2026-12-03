@@ -7,25 +7,24 @@ asset commons.js 6.76 MiB [emitted] (name: commons) (id hint: commons)
 asset runtime.js 20.2 KiB [emitted] (name: runtime)
 asset index.3581254024.js 462 bytes [emitted] (name: index.3581254024)
 Entrypoint index.3581254024 6.78 MiB = runtime.js 20.2 KiB commons.js 6.76 MiB index.3581254024.js 462 bytes
-webpack 5.97.1 compiled successfully in 1330 ms
-03 12 2026 18:19:41.072:INFO [karma-server]: Karma v6.4.4 server started at http://localhost:9876/
-03 12 2026 18:19:41.073:INFO [launcher]: Launching browsers ChromeHeadlessSinSandbox with concurrency unlimited
-03 12 2026 18:19:41.078:INFO [launcher]: Starting browser ChromeHeadless
-03 12 2026 18:19:41.362:INFO [Chrome Headless 158.0.0.0 (Windows 10)]: Connected on socket Uuw5zEoOTQtscYN9AAAA with id 79028736
-..
+webpack 5.97.1 compiled successfully in 1302 ms
+03 12 2026 18:56:59.952:INFO [karma-server]: Karma v6.4.4 server started at http://localhost:9876/
+03 12 2026 18:56:59.953:INFO [launcher]: Launching browsers ChromeHeadlessSinSandbox with concurrency unlimited
+03 12 2026 18:56:59.970:INFO [launcher]: Starting browser ChromeHeadless
+03 12 2026 18:57:00.256:INFO [Chrome Headless 158.0.0.0 (Windows 10)]: Connected on socket gF38oV9nNuSAvdG7AAAA with id 89152500
+(node:34472) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
 WARN: '⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.'
 WARN: '⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.'
-.(node:892) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
-(Use `node --trace-deprecation ...` to show where the warning was created)
-.................03 12 2026 18:19:41.497:WARN [web-server]: 404: /media/trailer.mp4
-.......................................03 12 2026 18:19:41.599:WARN [web-server]: 404: /x
-.......................
-................................................
-Chrome Headless 158.0.0.0 (Windows 10): Executed 130 of 130 SUCCESS (0.234 secs / 0.204 secs)
+....................03 12 2026 18:57:00.384:WARN [web-server]: 404: /media/trailer.mp4
+.......................................03 12 2026 18:57:00.475:WARN [web-server]: 404: /x
+.....................
+...................................................
+Chrome Headless 158.0.0.0 (Windows 10): Executed 131 of 131 SUCCESS (0.203 secs / 0.198 secs)
 
 =============================== Coverage summary ===============================
-Statements   : 98.19% ( 761/775 )
-Branches     : 91.48% ( 451/493 )
-Functions    : 97.74% ( 304/311 )
-Lines        : 98.72% ( 620/628 )
+Statements   : 98.19% ( 762/776 )
+Branches     : 91.51% ( 453/495 )
+Functions    : 97.75% ( 305/312 )
+Lines        : 98.72% ( 621/629 )
 ================================================================================

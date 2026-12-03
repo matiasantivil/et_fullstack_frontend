@@ -12,6 +12,11 @@ export function formatearFecha(iso) {
     return new Date(iso).toLocaleString("es-CL", { dateStyle: "medium", timeStyle: "short" });
 }
 
+/* Cierra una oración con punto sin duplicarlo: la hora en es-CL ya termina en "a. m." o "p. m.". */
+export function cerrarOracion(texto) {
+    return /[.!?]$/.test(texto) ? texto : `${texto}.`;
+}
+
 /* Precio que realmente paga el cliente: el de oferta si existe. */
 export function precioFinal(producto) {
     return producto.precioOferta != null ? Number(producto.precioOferta) : Number(producto.precio);

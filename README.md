@@ -57,14 +57,15 @@ npm test
 
 Karma ejecuta las pruebas `*.spec.js(x)` en Chrome headless (si no hay Chrome, usa el de Playwright o define `CHROME_BIN`). Se prueban renderizado, renderizado condicional, props, estado y eventos con `@testing-library/react`, y los servicios se simulan con `spyOn` de Jasmine.
 
-Resultado actual: **130 pruebas, 0 fallas**. Cobertura: 98,19 % sentencias, 91,48 % ramas, 97,74 % funciones, 98,72 % líneas. El reporte HTML queda en `coverage/html/index.html` y el resumen en [`docs/pruebas/`](docs/pruebas).
+Resultado actual: **131 pruebas, 0 fallas**. Cobertura: 98,19 % sentencias, 91,51 % ramas, 97,75 % funciones, 98,72 % líneas. El reporte HTML queda en `coverage/html/index.html` y el resumen en [`docs/pruebas/`](docs/pruebas).
 
 ## Flujo de trabajo en Git
 
-- `main` tiene siempre la versión estable; cada cambio se hace en una rama propia (`feature/*`, `fix/*`, `test/*`, `docs/*`, `ci/*`) y se integra con merge.
+- `main` tiene siempre la versión estable; cada cambio se hace en una rama propia (`feature/*`, `fix/*`, `test/*`, `docs/*`, `ci/*`) y se integra con merge mediante un pull request, solo cuando las pruebas de GitHub Actions pasan.
 - Los mensajes de commit siguen el formato `tipo(alcance): descripción` (`feat`, `fix`, `test`, `docs`, `ci`, `refactor`).
 - Las mejoras pendientes se registran como [issues](https://github.com/matiasantivil/et_fullstack_frontend/issues?q=is%3Aissue) y se cierran desde el [pull request](https://github.com/matiasantivil/et_fullstack_frontend/pulls?q=is%3Apr) que las resuelve.
 - [GitHub Actions](https://github.com/matiasantivil/et_fullstack_frontend/actions) corre las pruebas Karma y la compilación en cada push a `main` y en cada pull request; el reporte de cobertura queda como artefacto.
+- Proyecto individual: todos los commits son del autor. El archivo `.mailmap` agrupa las tres identidades de Git que se usaron (`git shortlog -sne`).
 
 ## Documentación
 

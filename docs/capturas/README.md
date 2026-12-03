@@ -41,5 +41,5 @@ Capturas de la aplicación en ejecución local (frontend en `localhost:5173`, AP
 | `swagger-01-grupos.png` | Swagger UI: grupos de endpoints y esquemas | APIs, fig. 1 |
 | `swagger-01-endpoints.png` | Swagger UI con todos los endpoints desplegados | — |
 | `swagger-02-login.png` | POST /auth/login probado desde Swagger | APIs, fig. 2; Integración, fig. 4 |
-| `pruebas-01-cobertura-karma.png` | Reporte de cobertura (130 pruebas) | Cobertura, fig. 1 |
+| `pruebas-01-cobertura-karma.png` | Reporte de cobertura (131 pruebas) | Cobertura, fig. 1 |
 | `pruebas-02-cobertura-utils.png` | Cobertura de `src/utils` | Cobertura, fig. 2 |
