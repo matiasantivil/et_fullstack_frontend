@@ -45,7 +45,7 @@
                 <div class="fila-campos">
                     <div class="campo">
                         <label for="codigo">Código del producto <span class="obligatorio" aria-hidden="true">*</span></label>
-                        <input id="codigo" name="codigo" type="text" placeholder="PZ-009" required aria-describedby="codigo-error codigo-ayuda">
+                        <input id="codigo" name="codigo" type="text" autocomplete="off" placeholder="PZ-009" required aria-describedby="codigo-error codigo-ayuda">
                         <div class="ayuda"><span id="codigo-ayuda">Mínimo 3 caracteres. Ej: PZ-009</span></div>
                         <p class="mensaje-error" id="codigo-error" aria-live="polite"></p>
                     </div>
@@ -57,7 +57,7 @@
                 </div>
                     <div class="campo">
                         <label for="nombre">Nombre <span class="obligatorio" aria-hidden="true">*</span></label>
-                        <input id="nombre" name="nombre" type="text" required data-max="100" aria-describedby="nombre-error">
+                        <input id="nombre" name="nombre" type="text" autocomplete="off" required data-max="100" aria-describedby="nombre-error">
                         <div class="ayuda"><span></span><span class="contador-caracteres" id="nombre-contador" aria-hidden="true"></span></div>
                         <p class="mensaje-error" id="nombre-error" aria-live="polite"></p>
                     </div>
@@ -70,13 +70,13 @@
                 <div class="fila-campos">
                     <div class="campo">
                         <label for="precio">Precio (CLP) <span class="obligatorio" aria-hidden="true">*</span></label>
-                        <input id="precio" name="precio" type="text" placeholder="19990" required aria-describedby="precio-error precio-ayuda" inputmode="decimal">
+                        <input id="precio" name="precio" type="text" autocomplete="off" placeholder="19990" required aria-describedby="precio-error precio-ayuda" inputmode="decimal">
                         <div class="ayuda"><span id="precio-ayuda">0 = producto gratuito. Acepta decimales.</span></div>
                         <p class="mensaje-error" id="precio-error" aria-live="polite"></p>
                     </div>
                     <div class="campo">
                         <label for="stock">Stock <span class="obligatorio" aria-hidden="true">*</span></label>
-                        <input id="stock" name="stock" type="text" required aria-describedby="stock-error stock-ayuda" inputmode="numeric">
+                        <input id="stock" name="stock" type="text" autocomplete="off" required aria-describedby="stock-error stock-ayuda" inputmode="numeric">
                         <div class="ayuda"><span id="stock-ayuda">Número entero, 0 o mayor.</span></div>
                         <p class="mensaje-error" id="stock-error" aria-live="polite"></p>
                     </div>
@@ -84,7 +84,7 @@
                 <div class="fila-campos">
                     <div class="campo">
                         <label for="stockCritico">Stock crítico <span class="opcional">(opcional)</span></label>
-                        <input id="stockCritico" name="stockCritico" type="text" aria-describedby="stockCritico-error stockCritico-ayuda" inputmode="numeric">
+                        <input id="stockCritico" name="stockCritico" type="text" autocomplete="off" aria-describedby="stockCritico-error stockCritico-ayuda" inputmode="numeric">
                         <div class="ayuda"><span id="stockCritico-ayuda">Se alertará cuando el stock sea igual o menor.</span></div>
                         <p class="mensaje-error" id="stockCritico-error" aria-live="polite"></p>
                     </div>
