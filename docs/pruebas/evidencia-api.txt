@@ -1,0 +1,59 @@
+== 1. Login administrador (200) ==
+{
+ "accessToken": "eyJhbGciOiJIUzM4NCJ9.eyJz…",
+ "refreshToken": "eyJhbGciOiJIUzM4NCJ9.eyJz…",
+ "tipo": "Bearer",
+ "expiraEnSegundos": 900,
+ "usuario": {
+  "id": 1,
+  "run": "190110222",
+  "nombre": "Ana",
+  "apellidos": "Rojas Pérez",
+  "correo": "admin@duoc.cl",
+  "fechaNacimiento": "1998-04-12",
+  "rol": "ADMINISTRADOR",
+  "regionId": 1000,
+  "comunaId": 1009,
+  "comuna": "La Florida",
+  "direccion": "Av. Vicuña Mackenna 4917"
+ }
+}
+
+== 2. Login con clave incorrecta (401) ==
+{"fecha":"2026-12-03T19:10:39.699947359","estado":401,"mensaje":"Correo o contraseña incorrectos","errores":null}
+HTTP 401
+
+== 3. GET /productos/ofertas sin token (200, público) ==
+PZ-008 Ciudad en Pausa 17990.0 → 12990.0
+PZ-002 Reino de Ceniza 34990.0 → 27990.0
+PZ-009 Ritmo Andino 9990.0 → 7990.0
+PZ-005 Sombras del Bosque 19990.0 → 14990.0
+
+== 4. GET /usuarios sin token (401) ==
+{"estado":401,"mensaje":"Debes iniciar sesión o tu sesión expiró"}
+HTTP 401
+
+== 5. GET /usuarios con token de CLIENTE (403) ==
+{"estado":403,"mensaje":"No tienes permisos para esta acción"}
+HTTP 403
+
+== 6. GET /usuarios con token de ADMINISTRADOR (200) ==
+1 190110222 admin@duoc.cl ADMINISTRADOR
+2 123456785 vendedor@duoc.cl VENDEDOR
+3 111111111 cliente@gmail.com CLIENTE
+
+== 7. POST /productos con datos inválidos (400) ==
+{"fecha":"2026-12-03T19:10:39.902477351","estado":400,"mensaje":"Hay datos inválidos en la solicitud","errores":{"nombre":"El nombre es obligatorio","codigo":"El código debe tener al menos 3 caracteres","categoriaId":"La categoría es obligatoria","precio":"El precio no puede ser negativo","stock":"El stock debe ser 0 o mayor"}}
+HTTP 400
+
+== 8. POST /productos válido (201) ==
+{"id":10,"codigo":"PZ-050","nombre":"Demo API","descripcion":null,"precio":5990,"precioOferta":null,"stock":3,"stockCritico":1,"imagen":null,"categoria":{"id":1,"nombre":"Acción"},"precioFinal":5990,"alertaStock":false}
+HTTP 201
+
+== 9. POST /ordenes con más stock del disponible (409) ==
+{"fecha":"2026-12-03T19:10:39.932943062","estado":409,"mensaje":"No hay stock suficiente de Circuito Turbo (disponible: 0)","errores":null}
+HTTP 409
+
+== 10. POST /auth/refresh (200, nuevo access token) ==
+{"accessToken":"eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZG1pbkBkdW9…HTTP 200
+
