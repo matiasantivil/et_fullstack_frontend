@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Regístrate como cliente de PixelZone.">
+    <title>Crear cuenta | PixelZone</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <a class="marca" href="index.html">
+                <img src="img/logo.svg" alt="Logo de PixelZone" width="40" height="40">
+                Pixel<span>Zone</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">☰</button>
+            <nav aria-label="Navegación principal">
+                <ul class="menu" id="menu-principal">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="acciones-encabezado">
+                <div class="zona-sesion" data-zona-sesion>
+                    <a href="login.html">Iniciar sesión</a>
+                    <a href="registro.html">Registrarse</a>
+                </div>
+                <a class="boton-carrito" href="carrito.html" aria-label="Ver carrito de compras">
+                    🛒 Carrito <span class="contador" data-contador-carrito>0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <section class="contenedor encabezado-pagina">
+            <h1>Crear cuenta</h1>
+            <p>Completa tus datos para comprar más rápido. Los campos con <span class="obligatorio">*</span> son obligatorios.</p>
+        </section>
+
+        <section class="contenedor">
+            <form class="formulario formulario-medio" id="form-registro" aria-label="Formulario de registro">
+                <p class="resumen-errores" role="alert" hidden></p>
+                <fieldset>
+                    <legend>Datos personales</legend>
+                    <div class="campo">
+                        <label for="run">RUN <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="run" name="run" type="text" placeholder="123456785" required data-max="9" aria-describedby="run-error run-ayuda">
+                        <div class="ayuda"><span id="run-ayuda">Sin puntos ni guion. Ej: 123456785</span><span class="contador-caracteres" id="run-contador" aria-hidden="true"></span></div>
+                        <p class="mensaje-error" id="run-error" aria-live="polite"></p>
+                    </div>
+                    <div class="fila-campos">
+                    <div class="campo">
+                        <label for="nombre">Nombre <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="nombre" name="nombre" type="text" autocomplete="given-name" required data-max="50" aria-describedby="nombre-error">
+                        <div class="ayuda"><span></span><span class="contador-caracteres" id="nombre-contador" aria-hidden="true"></span></div>
+                        <p class="mensaje-error" id="nombre-error" aria-live="polite"></p>
+                    </div>
+                    <div class="campo">
+                        <label for="apellidos">Apellidos <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="apellidos" name="apellidos" type="text" autocomplete="family-name" required data-max="100" aria-describedby="apellidos-error">
+                        <div class="ayuda"><span></span><span class="contador-caracteres" id="apellidos-contador" aria-hidden="true"></span></div>
+                        <p class="mensaje-error" id="apellidos-error" aria-live="polite"></p>
+                    </div>
+                    </div>
+                    <div class="campo">
+                        <label for="fechaNacimiento">Fecha de nacimiento <span class="opcional">(opcional)</span></label>
+                        <input id="fechaNacimiento" name="fechaNacimiento" type="date" autocomplete="bday" aria-describedby="fechaNacimiento-error">
+                        <div class="ayuda"><span></span></div>
+                        <p class="mensaje-error" id="fechaNacimiento-error" aria-live="polite"></p>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Cuenta</legend>
+                    <div class="campo">
+                        <label for="correo">Correo <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="correo" name="correo" type="email" autocomplete="email" placeholder="nombre@gmail.com" required data-max="100" aria-describedby="correo-error correo-ayuda">
+                        <div class="ayuda"><span id="correo-ayuda">Solo @duoc.cl, @profesor.duoc.cl o @gmail.com.</span><span class="contador-caracteres" id="correo-contador" aria-hidden="true"></span></div>
+                        <p class="sugerencia" id="correo-sugerencia" hidden></p>
+                        <p class="mensaje-error" id="correo-error" aria-live="polite"></p>
+                    </div>
+                    <div class="fila-campos">
+                    <div class="campo">
+                        <label for="password">Contraseña <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="password-error password-ayuda">
+                        <div class="ayuda"><span id="password-ayuda">Entre 4 y 10 caracteres.</span></div>
+                        <p class="mensaje-error" id="password-error" aria-live="polite"></p>
+                    </div>
+                    <div class="campo">
+                        <label for="confirmarPassword">Confirmar contraseña <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="confirmarPassword" name="confirmarPassword" type="password" autocomplete="new-password" required aria-describedby="confirmarPassword-error">
+                        <div class="ayuda"><span></span></div>
+                        <p class="mensaje-error" id="confirmarPassword-error" aria-live="polite"></p>
+                    </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Dirección de despacho</legend>
+                    <div class="fila-campos">
+                    <div class="campo">
+                        <label for="region">Región <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <select id="region" name="region" required aria-describedby="region-error"></select>
+                        <p class="mensaje-error" id="region-error" aria-live="polite"></p>
+                    </div>
+                    <div class="campo">
+                        <label for="comuna">Comuna <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <select id="comuna" name="comuna" required aria-describedby="comuna-error"></select>
+                        <p class="mensaje-error" id="comuna-error" aria-live="polite"></p>
+                    </div>
+                    </div>
+                    <div class="campo">
+                        <label for="direccion">Dirección <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="direccion" name="direccion" type="text" autocomplete="address-line1" placeholder="Calle, número, depto." required data-max="300" aria-describedby="direccion-error">
+                        <div class="ayuda"><span></span><span class="contador-caracteres" id="direccion-contador" aria-hidden="true"></span></div>
+                        <p class="mensaje-error" id="direccion-error" aria-live="polite"></p>
+                    </div>
+                </fieldset>
+                <div class="acciones-formulario">
+                    <button class="boton" type="submit">Crear cuenta</button>
+                    <button class="boton boton-secundario" type="reset">Limpiar</button>
+                </div>
+                <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <section>
+                <h2>PixelZone</h2>
+                <p>Tienda online de videojuegos físicos y digitales. Despachos a todo Chile desde Santiago.</p>
+                <address>
+                    Av. Vicuña Mackenna 4917, San Joaquín, Santiago<br>
+                    <a href="mailto:contacto@pixelzone.cl">contacto@pixelzone.cl</a> · <a href="tel:+56912345678">+56&nbsp;9&nbsp;1234&nbsp;5678</a>
+                </address>
+            </section>
+            <nav aria-label="Enlaces del pie de página">
+                <h2>Tienda</h2>
+                <ul>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="carrito.html">Carrito</a></li>
+                    <li><a href="login.html">Iniciar sesión</a></li>
+                    <li><a href="registro.html">Crear cuenta</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Información">
+                <h2>Información</h2>
+                <ul>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+        <p class="pie-legal">© 2026 PixelZone · Proyecto académico DSY1104 Desarrollo Fullstack II</p>
+    </footer>
+
+    <script src="js/data/productos.js"></script>
+    <script src="js/data/usuarios.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/data/regiones.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/formulario.js"></script>
+    <script src="js/forms/reglas-usuario.js"></script>
+    <script src="js/forms/registro.js"></script>
+</body>
+
+</html>

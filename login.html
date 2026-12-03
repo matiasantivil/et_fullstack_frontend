@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ingresa a tu cuenta de PixelZone.">
+    <title>Iniciar sesión | PixelZone</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <a class="marca" href="index.html">
+                <img src="img/logo.svg" alt="Logo de PixelZone" width="40" height="40">
+                Pixel<span>Zone</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">☰</button>
+            <nav aria-label="Navegación principal">
+                <ul class="menu" id="menu-principal">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="acciones-encabezado">
+                <div class="zona-sesion" data-zona-sesion>
+                    <a href="login.html">Iniciar sesión</a>
+                    <a href="registro.html">Registrarse</a>
+                </div>
+                <a class="boton-carrito" href="carrito.html" aria-label="Ver carrito de compras">
+                    🛒 Carrito <span class="contador" data-contador-carrito>0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <section class="contenedor seccion">
+            <form class="formulario formulario-angosto" id="form-login" aria-labelledby="titulo-login">
+                <div class="cabecera-login">
+                    <img src="img/logo.svg" alt="Logo de PixelZone" width="72" height="72">
+                    <h1 id="titulo-login">Iniciar sesión en PixelZone</h1>
+                </div>
+                <p class="resumen-errores" role="alert" hidden></p>
+                <div id="mensaje-login" role="alert"></div>
+                    <div class="campo">
+                        <label for="correo">Correo <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="correo" name="correo" type="email" autocomplete="email" placeholder="nombre@duoc.cl" required data-max="100" aria-describedby="correo-error correo-ayuda">
+                        <div class="ayuda"><span id="correo-ayuda">Usa tu correo @duoc.cl, @profesor.duoc.cl o @gmail.com.</span><span class="contador-caracteres" id="correo-contador" aria-hidden="true"></span></div>
+                        <p class="sugerencia" id="correo-sugerencia" hidden></p>
+                        <p class="mensaje-error" id="correo-error" aria-live="polite"></p>
+                    </div>
+                    <div class="campo">
+                        <label for="password">Contraseña <span class="obligatorio" aria-hidden="true">*</span></label>
+                        <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="password-error password-ayuda">
+                        <div class="ayuda"><span id="password-ayuda">Entre 4 y 10 caracteres.</span></div>
+                        <p class="mensaje-error" id="password-error" aria-live="polite"></p>
+                    </div>
+                <label class="casilla"><input type="checkbox" id="mostrar-password"> Mostrar contraseña</label>
+                <button class="boton" type="submit">Ingresar</button>
+                <p>¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+                <details class="alerta alerta-info">
+                    <summary>Cuentas de prueba</summary>
+                    <ul>
+                        <li>Administrador: admin@duoc.cl / admin123</li>
+                        <li>Vendedor: vendedor@duoc.cl / vende123</li>
+                        <li>Cliente: cliente@gmail.com / cliente1</li>
+                    </ul>
+                </details>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <section>
+                <h2>PixelZone</h2>
+                <p>Tienda online de videojuegos físicos y digitales. Despachos a todo Chile desde Santiago.</p>
+                <address>
+                    Av. Vicuña Mackenna 4917, San Joaquín, Santiago<br>
+                    <a href="mailto:contacto@pixelzone.cl">contacto@pixelzone.cl</a> · <a href="tel:+56912345678">+56&nbsp;9&nbsp;1234&nbsp;5678</a>
+                </address>
+            </section>
+            <nav aria-label="Enlaces del pie de página">
+                <h2>Tienda</h2>
+                <ul>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="carrito.html">Carrito</a></li>
+                    <li><a href="login.html">Iniciar sesión</a></li>
+                    <li><a href="registro.html">Crear cuenta</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Información">
+                <h2>Información</h2>
+                <ul>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+        <p class="pie-legal">© 2026 PixelZone · Proyecto académico DSY1104 Desarrollo Fullstack II</p>
+    </footer>
+
+    <script src="js/data/productos.js"></script>
+    <script src="js/data/usuarios.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/formulario.js"></script>
+    <script src="js/forms/login.js"></script>
+</body>
+
+</html>
