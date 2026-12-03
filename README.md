@@ -1,5 +1,7 @@
 # PixelZone · Frontend (React + Bootstrap)
 
+[![Pruebas frontend](https://github.com/matiasantivil/et_fullstack_frontend/actions/workflows/pruebas.yml/badge.svg)](https://github.com/matiasantivil/et_fullstack_frontend/actions/workflows/pruebas.yml)
+
 Tienda online de videojuegos digitales. Proyecto individual de **Matías** para DSY1104 Desarrollo Fullstack II (EFT).
 
 Esta versión es la migración a **React 18 + Bootstrap 5** de la versión HTML/CSS/JS original, que se conserva en la carpeta [`version-html/`](version-html) y en la rama `version-html-original`. Los datos ya no se leen de arreglos locales: se consumen desde la **API REST** del backend Spring Boot ([repositorio backend](https://github.com/matiasantivil/et_fullstack_backend)).
@@ -56,6 +58,13 @@ npm test
 Karma ejecuta las pruebas `*.spec.js(x)` en Chrome headless (si no hay Chrome, usa el de Playwright o define `CHROME_BIN`). Se prueban renderizado, renderizado condicional, props, estado y eventos con `@testing-library/react`, y los servicios se simulan con `spyOn` de Jasmine.
 
 Resultado actual: **127 pruebas, 0 fallas**. Cobertura: 98,29 % sentencias, 91,3 % ramas, 97,72 % funciones, 98,86 % líneas. El reporte HTML queda en `coverage/html/index.html` y el resumen en [`docs/pruebas/`](docs/pruebas).
+
+## Flujo de trabajo en Git
+
+- `main` tiene siempre la versión estable; cada cambio se hace en una rama propia (`feature/*`, `fix/*`, `test/*`, `docs/*`, `ci/*`) y se integra con merge.
+- Los mensajes de commit siguen el formato `tipo(alcance): descripción` (`feat`, `fix`, `test`, `docs`, `ci`, `refactor`).
+- Las mejoras pendientes se registran como [issues](https://github.com/matiasantivil/et_fullstack_frontend/issues?q=is%3Aissue) y se cierran desde el [pull request](https://github.com/matiasantivil/et_fullstack_frontend/pulls?q=is%3Apr) que las resuelve.
+- [GitHub Actions](https://github.com/matiasantivil/et_fullstack_frontend/actions) corre las pruebas Karma y la compilación en cada push a `main` y en cada pull request; el reporte de cobertura queda como artefacto.
 
 ## Documentación
 
