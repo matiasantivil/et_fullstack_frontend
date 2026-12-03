@@ -22,7 +22,8 @@ import FormUsuario from "./admin/FormUsuario.jsx";
 import AdminOrdenes from "./admin/AdminOrdenes.jsx";
 import DetalleOrden from "./admin/DetalleOrden.jsx";
 import Reportes from "./admin/Reportes.jsx";
-import { authApi, categoriasApi, ordenesApi, productosApi, regionesApi, usuariosApi } from "../services/api.js";
+import Mensajes from "./admin/Mensajes.jsx";
+import { authApi, categoriasApi, mensajesApi, ordenesApi, productosApi, regionesApi, usuariosApi } from "../services/api.js";
 import { montar, PRODUCTO, sesionDe } from "../test-utils.jsx";
 
 const OFERTA = { ...PRODUCTO, id: 2, codigo: "PZ-002", nombre: "Reino de Ceniza", precio: 34990, precioOferta: 27990, stock: 3, alertaStock: true, categoria: { id: 2, nombre: "Aventura" } };
@@ -236,10 +237,11 @@ describe("panel de administración", () => {
         expect(screen.getByText("Galaxia Rota fue eliminado.")).toBeTruthy();
     });
 
-    it("AdminProductos en modo vendedor no muestra acciones", async () => {
+    it("AdminProductos en modo vendedor solo permite ver el detalle", async () => {
         sesionDe("VENDEDOR", "Bruno");
         montar(<AdminProductos />);
         await esperar();
+        expect(screen.getAllByText("Ver detalle").length).toBe(3);
         expect(screen.queryByText("Nuevo producto")).toBeNull();
         expect(screen.queryAllByRole("button", { name: "Eliminar" }).length).toBe(0);
     });
@@ -307,6 +309,22 @@ describe("panel de administración", () => {
         await act(async () => fireEvent.click(screen.getByRole("button", { name: "Marcar como enviada" })));
         expect(ordenesApi.cambiarEstado).toHaveBeenCalledWith("7", "ENVIADA");
         expect(screen.getByText("La orden quedó ENVIADA.")).toBeTruthy();
+    });
+
+    it("el vendedor ve el detalle de la orden sin poder cambiar su estado", async () => {
+        sesionDe("VENDEDOR", "Bruno");
+        montar(<Routes><Route path="/admin/ordenes/:id" element={<DetalleOrden />} /></Routes>, { ruta: "/admin/ordenes/7" });
+        await esperar();
+        expect(screen.getByText("Galaxia Rota")).toBeTruthy();
+        expect(screen.queryByRole("button", { name: "Marcar como enviada" })).toBeNull();
+    });
+
+    it("Mensajes lista lo enviado desde contacto", async () => {
+        spyOn(mensajesApi, "listar").and.resolveTo([{ id: 1, fecha: "2026-12-03T10:00:00", nombre: "Ana", correo: null, comentario: "Hola" }]);
+        montar(<Mensajes />);
+        await esperar();
+        expect(screen.getByText("Hola")).toBeTruthy();
+        expect(screen.getByText("—")).toBeTruthy();
     });
 
     it("Reportes muestra stock crítico y más vendidos", async () => {

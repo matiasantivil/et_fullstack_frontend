@@ -4,14 +4,15 @@ import Alerta from "../../components/Alerta.jsx";
 import CamposUsuario from "../../components/CamposUsuario.jsx";
 import { usuariosApi, mensajeDeError } from "../../services/api.js";
 import { USUARIO_VACIO, aPeticionUsuario, validarUsuario } from "../../utils/usuario.js";
+import { useValidacion } from "../../hooks.js";
 
 export default function FormUsuario() {
     const { id } = useParams();
     const editando = Boolean(id);
     const navegar = useNavigate();
     const [usuario, setUsuario] = useState(USUARIO_VACIO);
-    const [errores, setErrores] = useState({});
     const [error, setError] = useState("");
+    const { errores, onBlur, validarTodo } = useValidacion(usuario, (u) => validarUsuario(u, { requierePassword: !editando, conRol: true }));
 
     useEffect(() => {
         if (!editando) return;
@@ -24,9 +25,7 @@ export default function FormUsuario() {
     const guardar = async (e) => {
         e.preventDefault();
         setError("");
-        const encontrados = validarUsuario(usuario, { requierePassword: !editando, conRol: true });
-        setErrores(encontrados);
-        if (Object.keys(encontrados).length > 0) return;
+        if (!validarTodo()) return;
         try {
             const cuerpo = aPeticionUsuario(usuario);
             if (editando) await usuariosApi.actualizar(id, cuerpo);
@@ -41,7 +40,7 @@ export default function FormUsuario() {
         <>
             <h1 className="mb-4">{editando ? "Editar usuario" : "Nuevo usuario"}</h1>
             <Alerta tipo="danger">{error}</Alerta>
-            <form noValidate onSubmit={guardar} className="card p-4 contenedor-medio">
+            <form noValidate onSubmit={guardar} onBlur={onBlur} className="card p-4 contenedor-medio">
                 <CamposUsuario usuario={usuario} errores={errores} onCambiar={setUsuario} conRol passwordOpcional={editando} />
                 <div className="d-flex gap-2">
                     <button type="submit" className="btn btn-primary">Guardar</button>

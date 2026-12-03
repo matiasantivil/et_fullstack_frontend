@@ -88,6 +88,11 @@ export const usuariosApi = {
     eliminar: (id) => datos(api.delete(`/usuarios/${id}`)),
 };
 
+export const mensajesApi = {
+    enviar: (mensaje) => datos(api.post("/mensajes", mensaje)),
+    listar: () => datos(api.get("/mensajes")),
+};
+
 export const ordenesApi = {
     crear: (orden) => datos(api.post("/ordenes", orden)),
     mias: () => datos(api.get("/ordenes/mias")),

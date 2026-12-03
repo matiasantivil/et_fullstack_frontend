@@ -7,14 +7,21 @@ import { useCarrito } from "../context/CarritoContext.jsx";
 import { authApi, ordenesApi, mensajeDeError } from "../services/api.js";
 import { formatearPrecio } from "../utils/formato.js";
 import { recolectarErrores, validarSelect, validarTexto } from "../utils/validaciones.js";
+import { useValidacion } from "../hooks.js";
+
+export const validarEntrega = (f) => recolectarErrores({
+    direccion: () => validarTexto(f.direccion, { campo: "Dirección", max: 300 }),
+    regionId: () => validarSelect(f.regionId, "una región"),
+    comunaId: () => validarSelect(f.comunaId, "una comuna"),
+});
 
 export default function Checkout() {
     const { usuario } = useAuth();
     const { lineas, total, vaciar } = useCarrito();
     const navegar = useNavigate();
     const [form, setForm] = useState({ direccion: "", regionId: "", comunaId: "" });
-    const [errores, setErrores] = useState({});
     const [enviando, setEnviando] = useState(false);
+    const { errores, onBlur, validarTodo } = useValidacion(form, validarEntrega);
 
     // Precarga la dirección registrada del cliente.
     useEffect(() => {
@@ -29,13 +36,7 @@ export default function Checkout() {
 
     const pagar = async (e) => {
         e.preventDefault();
-        const encontrados = recolectarErrores({
-            direccion: () => validarTexto(form.direccion, { campo: "Dirección", max: 300 }),
-            regionId: () => validarSelect(form.regionId, "una región"),
-            comunaId: () => validarSelect(form.comunaId, "una comuna"),
-        });
-        setErrores(encontrados);
-        if (Object.keys(encontrados).length > 0) return;
+        if (!validarTodo()) return;
 
         setEnviando(true);
         try {
@@ -57,7 +58,7 @@ export default function Checkout() {
         <div className="container py-4">
             <h1 className="mb-4">Finalizar compra</h1>
             <div className="row g-4">
-                <form className="col-lg-7" noValidate onSubmit={pagar}>
+                <form className="col-lg-7" noValidate onSubmit={pagar} onBlur={onBlur}>
                     <h2 className="h4">Datos del cliente</h2>
                     <p className="mb-1"><strong>{usuario.nombre} {usuario.apellidos}</strong></p>
                     <p className="text-body-secondary">{usuario.correo}</p>

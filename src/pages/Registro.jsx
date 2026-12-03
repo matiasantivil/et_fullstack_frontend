@@ -5,21 +5,20 @@ import CamposUsuario from "../components/CamposUsuario.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { mensajeDeError } from "../services/api.js";
 import { USUARIO_VACIO, aPeticionUsuario, validarUsuario } from "../utils/usuario.js";
+import { useValidacion } from "../hooks.js";
 
 export default function Registro() {
     const { registrar } = useAuth();
     const navegar = useNavigate();
     const [usuario, setUsuario] = useState(USUARIO_VACIO);
-    const [errores, setErrores] = useState({});
     const [error, setError] = useState("");
     const [enviando, setEnviando] = useState(false);
+    const { errores, onBlur, validarTodo } = useValidacion(usuario, validarUsuario);
 
     const enviar = async (e) => {
         e.preventDefault();
         setError("");
-        const encontrados = validarUsuario(usuario);
-        setErrores(encontrados);
-        if (Object.keys(encontrados).length > 0) return;
+        if (!validarTodo()) return;
         setEnviando(true);
         try {
             await registrar(aPeticionUsuario(usuario));
@@ -35,7 +34,7 @@ export default function Registro() {
         <div className="container py-5 contenedor-medio">
             <h1 className="mb-4">Crear cuenta</h1>
             <Alerta tipo="danger">{error}</Alerta>
-            <form noValidate onSubmit={enviar} className="card p-4">
+            <form noValidate onSubmit={enviar} onBlur={onBlur} className="card p-4">
                 <CamposUsuario usuario={usuario} errores={errores} onCambiar={setUsuario} />
                 <button type="submit" className="btn btn-primary" disabled={enviando}>{enviando ? "Registrando…" : "Registrarme"}</button>
             </form>

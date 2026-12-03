@@ -30,7 +30,7 @@ export default function AdminProductos() {
                 <h1 className="mb-0">Productos</h1>
                 {puedeEditar && <Link to="/admin/productos/nuevo" className="btn btn-primary">Nuevo producto</Link>}
             </div>
-            {!puedeEditar && <p className="text-body-secondary">Como vendedor puedes consultar los productos, pero no modificarlos.</p>}
+            {!puedeEditar && <p className="text-body-secondary">Como vendedor puedes consultar los productos y su detalle, pero no modificarlos.</p>}
             <Alerta tipo={mensaje?.tipo} onCerrar={() => setMensaje(null)}>{mensaje?.texto}</Alerta>
             {cargando && <Cargando />}
             <Alerta tipo="danger">{error}</Alerta>
@@ -38,7 +38,7 @@ export default function AdminProductos() {
                 <div className="table-responsive">
                     <table className="table table-hover align-middle">
                         <thead>
-                            <tr><th>Imagen</th><th>Código</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Oferta</th><th>Stock</th>{puedeEditar && <th>Acciones</th>}</tr>
+                            <tr><th>Imagen</th><th>Código</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Oferta</th><th>Stock</th><th>Acciones</th></tr>
                         </thead>
                         <tbody>
                             {datos.map((p) => (
@@ -50,12 +50,15 @@ export default function AdminProductos() {
                                     <td>{formatearPrecio(p.precio)}</td>
                                     <td>{p.precioOferta != null ? formatearPrecio(p.precioOferta) : "—"}</td>
                                     <td>{p.stock}{p.alertaStock && <span className="badge text-bg-warning ms-2">Crítico</span>}</td>
-                                    {puedeEditar && (
-                                        <td className="text-nowrap">
-                                            <Link to={`/admin/productos/${p.id}`} className="btn btn-sm btn-outline-info me-1">Editar</Link>
-                                            <button type="button" className="btn btn-sm btn-outline-danger" onClick={() => eliminar(p)}>Eliminar</button>
-                                        </td>
-                                    )}
+                                    <td className="text-nowrap">
+                                        <Link to={`/productos/${p.id}`} className="btn btn-sm btn-outline-secondary me-1">Ver detalle</Link>
+                                        {puedeEditar && (
+                                            <>
+                                                <Link to={`/admin/productos/${p.id}`} className="btn btn-sm btn-outline-info me-1">Editar</Link>
+                                                <button type="button" className="btn btn-sm btn-outline-danger" onClick={() => eliminar(p)}>Eliminar</button>
+                                            </>
+                                        )}
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>
