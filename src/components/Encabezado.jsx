@@ -1,4 +1,5 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCarrito } from "../context/CarritoContext.jsx";
 
@@ -16,9 +17,15 @@ export default function Encabezado() {
     const { usuario, rol, logout } = useAuth();
     const { cantidad } = useCarrito();
     const navegar = useNavigate();
+    const { pathname } = useLocation();
+    const [menuAbierto, setMenuAbierto] = useState(false);
+
+    // En móvil el menú se cierra al cambiar de página; si no, tapa la vista nueva.
+    useEffect(() => setMenuAbierto(false), [pathname]);
 
     const salir = () => {
         logout();
+        setMenuAbierto(false);
         navegar("/");
     };
 
@@ -30,11 +37,11 @@ export default function Encabezado() {
                         <img src="/img/logo.svg" alt="" />
                         <span className="marca-texto">Pixel<span>Zone</span></span>
                     </Link>
-                    <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-                        aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <button className="navbar-toggler" type="button" aria-controls="menu" aria-expanded={menuAbierto}
+                        aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"} onClick={() => setMenuAbierto((a) => !a)}>
                         <span className="navbar-toggler-icon" />
                     </button>
-                    <div className="collapse navbar-collapse" id="menu">
+                    <div className={`collapse navbar-collapse${menuAbierto ? " show" : ""}`} id="menu">
                         <ul className="navbar-nav me-auto">
                             {ENLACES.map((e) => (
                                 <li className="nav-item" key={e.a}>

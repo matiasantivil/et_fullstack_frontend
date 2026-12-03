@@ -75,6 +75,16 @@ describe("Encabezado (renderizado condicional según la sesión)", () => {
         fireEvent.click(screen.getByText("Cerrar sesión"));
         expect(screen.getByText("Iniciar sesión")).toBeTruthy();
     });
+    it("abre el menú móvil y lo cierra al navegar a otra página", () => {
+        montar(<Encabezado />);
+        const boton = screen.getByRole("button", { name: "Abrir menú" });
+        fireEvent.click(boton);
+        expect(boton.getAttribute("aria-expanded")).toBe("true");
+        expect(document.getElementById("menu").classList).toContain("show");
+        fireEvent.click(screen.getByRole("link", { name: "Ofertas" }));
+        expect(document.getElementById("menu").classList).not.toContain("show");
+        expect(screen.getByRole("button", { name: "Abrir menú" }).getAttribute("aria-expanded")).toBe("false");
+    });
 });
 
 describe("RutaProtegida y menú por rol", () => {
