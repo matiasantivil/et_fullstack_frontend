@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Noticias y datos curiosos del mundo gamer.">
+    <title>Blog | PixelZone</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <a class="marca" href="index.html">
+                <img src="img/logo.svg" alt="Logo de PixelZone" width="40" height="40">
+                Pixel<span>Zone</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">☰</button>
+            <nav aria-label="Navegación principal">
+                <ul class="menu" id="menu-principal">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="blog.html" aria-current="page">Blog</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="acciones-encabezado">
+                <div class="zona-sesion" data-zona-sesion>
+                    <a href="login.html">Iniciar sesión</a>
+                    <a href="registro.html">Registrarse</a>
+                </div>
+                <a class="boton-carrito" href="carrito.html" aria-label="Ver carrito de compras">
+                    🛒 Carrito <span class="contador" data-contador-carrito>0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <section class="contenedor encabezado-pagina">
+            <h1>Blog</h1>
+            <p>Noticias, datos curiosos y recomendaciones del equipo PixelZone.</p>
+        </section>
+
+        <section class="contenedor" aria-label="Entradas del blog">
+            <div class="lista-blog">
+                <article class="entrada-blog">
+                    <img src="img/blog/blog-1.svg" alt="Imagen del artículo El regreso del retro gaming" width="600" height="340">
+                    <div>
+                        <time datetime="2026-11-18">18 de noviembre de 2026</time>
+                        <h2><a href="blog-1.html">El regreso del retro gaming</a></h2>
+                        <p>Por qué los juegos con estética de 8 y 16 bits vuelven a ser tendencia y cuáles recomendamos para empezar.</p>
+                        <a class="boton boton-chico" href="blog-1.html">Leer más</a>
+                    </div>
+                </article>
+                <article class="entrada-blog">
+                    <img src="img/blog/blog-2.svg" alt="Imagen del artículo eSports en Chile: cómo dar el primer paso" width="600" height="340">
+                    <div>
+                        <time datetime="2026-11-25">25 de noviembre de 2026</time>
+                        <h2><a href="blog-2.html">eSports en Chile: cómo dar el primer paso</a></h2>
+                        <p>Torneos universitarios, ligas locales y consejos para armar tu equipo competitivo.</p>
+                        <a class="boton boton-chico" href="blog-2.html">Leer más</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <section>
+                <h2>PixelZone</h2>
+                <p>Tienda online de videojuegos físicos y digitales. Despachos a todo Chile desde Santiago.</p>
+                <address>
+                    Av. Vicuña Mackenna 4917, San Joaquín, Santiago<br>
+                    <a href="mailto:contacto@pixelzone.cl">contacto@pixelzone.cl</a> · <a href="tel:+56912345678">+56&nbsp;9&nbsp;1234&nbsp;5678</a>
+                </address>
+            </section>
+            <nav aria-label="Enlaces del pie de página">
+                <h2>Tienda</h2>
+                <ul>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="carrito.html">Carrito</a></li>
+                    <li><a href="login.html">Iniciar sesión</a></li>
+                    <li><a href="registro.html">Crear cuenta</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Información">
+                <h2>Información</h2>
+                <ul>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+        <p class="pie-legal">© 2026 PixelZone · Proyecto académico DSY1104 Desarrollo Fullstack II</p>
+    </footer>
+
+    <script src="js/data/productos.js"></script>
+    <script src="js/data/usuarios.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/carrito.js"></script>
+</body>
+
+</html>

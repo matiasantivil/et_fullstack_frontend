@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce la historia de PixelZone y a su equipo de desarrollo.">
+    <title>Nosotros | PixelZone</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <a class="marca" href="index.html">
+                <img src="img/logo.svg" alt="Logo de PixelZone" width="40" height="40">
+                Pixel<span>Zone</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">☰</button>
+            <nav aria-label="Navegación principal">
+                <ul class="menu" id="menu-principal">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html" aria-current="page">Nosotros</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="acciones-encabezado">
+                <div class="zona-sesion" data-zona-sesion>
+                    <a href="login.html">Iniciar sesión</a>
+                    <a href="registro.html">Registrarse</a>
+                </div>
+                <a class="boton-carrito" href="carrito.html" aria-label="Ver carrito de compras">
+                    🛒 Carrito <span class="contador" data-contador-carrito>0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <section class="contenedor encabezado-pagina">
+            <h1>Nosotros</h1>
+            <p>PixelZone nació en 2024 como un emprendimiento de estudiantes que querían acercar los videojuegos a
+                todo Chile con precios justos y una atención cercana.</p>
+        </section>
+
+        <section class="contenedor seccion dos-columnas" aria-labelledby="titulo-mision">
+            <div>
+                <h2 id="titulo-mision">Nuestra misión</h2>
+                <p>Ofrecer un catálogo curado de videojuegos para consola y PC, con información clara de cada producto
+                    y un proceso de compra simple y seguro.</p>
+                <h2>Nuestra visión</h2>
+                <p>Ser la comunidad gamer online de referencia en Chile, conectando tiendas, jugadores y creadores locales.</p>
+                <h3>Lo que nos mueve</h3>
+                <ul>
+                    <li>Precios transparentes, sin cargos ocultos.</li>
+                    <li>Despacho a todas las regiones del país.</li>
+                    <li>Recomendaciones honestas en nuestro blog.</li>
+                </ul>
+            </div>
+            <figure>
+                <video class="video" controls preload="metadata" width="640" height="360" aria-describedby="desc-video">
+                    <source src="media/trailer.mp4" type="video/mp4">
+                    Tu navegador no puede reproducir video. <a href="media/trailer.mp4">Descarga el video</a>.
+                </video>
+                <figcaption id="desc-video" class="migas">Video de presentación de PixelZone.</figcaption>
+            </figure>
+        </section>
+
+        <section class="contenedor seccion" aria-labelledby="titulo-equipo">
+            <h2 id="titulo-equipo">Equipo de desarrollo</h2>
+            <div class="equipo">
+                <article class="integrante">
+                    <img src="img/equipo-1.svg" alt="Avatar de Matías" width="96" height="96">
+                    <h3>Matías</h3>
+                    <p>Desarrollo frontend y validaciones</p>
+                </article>
+                <article class="integrante">
+                    <img src="img/equipo-2.svg" alt="Avatar del integrante 2" width="96" height="96">
+                    <h3>Integrante 2</h3>
+                    <p>Diseño CSS y vistas de la tienda</p>
+                </article>
+                <article class="integrante">
+                    <img src="img/equipo-3.svg" alt="Avatar del integrante 3" width="96" height="96">
+                    <h3>Integrante 3</h3>
+                    <p>Panel de administración y carrito</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <section>
+                <h2>PixelZone</h2>
+                <p>Tienda online de videojuegos físicos y digitales. Despachos a todo Chile desde Santiago.</p>
+                <address>
+                    Av. Vicuña Mackenna 4917, San Joaquín, Santiago<br>
+                    <a href="mailto:contacto@pixelzone.cl">contacto@pixelzone.cl</a> · <a href="tel:+56912345678">+56&nbsp;9&nbsp;1234&nbsp;5678</a>
+                </address>
+            </section>
+            <nav aria-label="Enlaces del pie de página">
+                <h2>Tienda</h2>
+                <ul>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="carrito.html">Carrito</a></li>
+                    <li><a href="login.html">Iniciar sesión</a></li>
+                    <li><a href="registro.html">Crear cuenta</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Información">
+                <h2>Información</h2>
+                <ul>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+        <p class="pie-legal">© 2026 PixelZone · Proyecto académico DSY1104 Desarrollo Fullstack II</p>
+    </footer>
+
+    <script src="js/data/productos.js"></script>
+    <script src="js/data/usuarios.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/carrito.js"></script>
+</body>
+
+</html>
