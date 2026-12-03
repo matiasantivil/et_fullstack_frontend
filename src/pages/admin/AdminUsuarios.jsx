@@ -31,17 +31,17 @@ export default function AdminUsuarios() {
             <Alerta tipo="danger">{error}</Alerta>
             {datos && (
                 <div className="table-responsive">
-                    <table className="table table-hover align-middle">
+                    <table className="table table-hover align-middle tabla-apilada">
                         <thead><tr><th>RUN</th><th>Nombre</th><th>Correo</th><th>Tipo</th><th>Comuna</th><th>Acciones</th></tr></thead>
                         <tbody>
                             {datos.map((u) => (
                                 <tr key={u.id}>
-                                    <td>{u.run}</td>
-                                    <td>{u.nombre} {u.apellidos}</td>
-                                    <td>{u.correo}</td>
-                                    <td><span className="badge text-bg-secondary">{u.rol}</span></td>
-                                    <td>{u.comuna}</td>
-                                    <td className="text-nowrap">
+                                    <td data-label="RUN">{u.run}</td>
+                                    <td className="celda-titulo">{u.nombre} {u.apellidos}</td>
+                                    <td data-label="Correo">{u.correo}</td>
+                                    <td data-label="Tipo"><span className="badge text-bg-secondary">{u.rol}</span></td>
+                                    <td data-label="Comuna">{u.comuna}</td>
+                                    <td className="text-nowrap celda-acciones">
                                         <Link to={`/admin/usuarios/${u.id}`} className="btn btn-sm btn-outline-info me-1">Editar</Link>
                                         <button type="button" className="btn btn-sm btn-outline-danger" onClick={() => eliminar(u)}>Eliminar</button>
                                     </td>

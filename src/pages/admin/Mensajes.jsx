@@ -14,11 +14,11 @@ export default function Mensajes() {
             {datos?.length === 0 && <p>Aún no hay mensajes.</p>}
             {datos?.length > 0 && (
                 <div className="table-responsive">
-                    <table className="table align-middle">
+                    <table className="table align-middle tabla-apilada">
                         <thead><tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>Comentario</th></tr></thead>
                         <tbody>
                             {datos.map((m) => (
-                                <tr key={m.id}><td className="text-nowrap">{formatearFecha(m.fecha)}</td><td>{m.nombre}</td><td>{m.correo ?? "—"}</td><td>{m.comentario}</td></tr>
+                                <tr key={m.id}><td className="text-nowrap" data-label="Fecha">{formatearFecha(m.fecha)}</td><td className="celda-titulo">{m.nombre}</td><td data-label="Correo">{m.correo ?? "—"}</td><td className="celda-texto">{m.comentario}</td></tr>
                             ))}
                         </tbody>
                     </table>
