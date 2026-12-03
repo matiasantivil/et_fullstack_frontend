@@ -1,4 +1,6 @@
-# Guía de colaboración
+# Guía de trabajo con el repositorio
+
+El proyecto es individual, pero se trabaja con el mismo flujo que un equipo para mantener un historial ordenado y fácil de revisar.
 
 ## Flujo de trabajo (GitHub Flow)
 
@@ -8,8 +10,8 @@
    - `fix/<descripcion>` para correcciones (ej. `fix/contador-carrito`).
    - `docs/<descripcion>` para documentación.
 3. Se suben los cambios y se abre un *Pull Request* hacia `main`.
-4. Otro integrante revisa el PR (comentarios o aprobación) antes de hacer *merge*.
-5. Después del merge se borra la rama y cada uno actualiza su copia con `git pull`.
+4. Se revisa el PR (diferencias, pruebas en el navegador) antes de hacer *merge*.
+5. Después del merge se borra la rama y se actualiza la copia local con `git pull`.
 
 ```bash
 git checkout main
@@ -42,16 +44,14 @@ Ejemplos:
 
 Evitar mensajes como `update`, `cambios` o `asdf`: no dicen qué cambió.
 
-## Distribución de tareas
+## Planificación de tareas
 
-| Tarea | Responsable | Rama |
-|---|---|---|
-| Estructura HTML semántica de la tienda | Integrante 2 | `feature/vistas-tienda` |
-| Hoja de estilos y diseño responsivo | Integrante 2 | `feature/estilos` |
-| Validaciones de login, registro y contacto | Matías | `feature/validaciones-tienda` |
-| Validaciones de producto y usuario (admin) | Matías | `feature/validaciones-admin` |
-| Carrito de compras con localStorage | Integrante 3 | `feature/carrito` |
-| Panel de administración y roles | Integrante 3 | `feature/panel-admin` |
-| README e informe | Todos | `docs/informe` |
-
-> Ajusten los nombres de la tabla a los integrantes reales del equipo.
+| Tarea | Rama |
+|---|---|
+| Estructura HTML semántica de la tienda | `feature/vistas-tienda` |
+| Hoja de estilos y diseño responsivo | `feature/estilos` |
+| Validaciones de login, registro y contacto | `feature/validaciones-tienda` |
+| Validaciones de producto y usuario (admin) | `feature/validaciones-admin` |
+| Carrito de compras con localStorage | `feature/carrito` |
+| Panel de administración y roles | `feature/panel-admin` |
+| README e informe | `docs/informe` |

@@ -28,7 +28,7 @@ Esta versión cubre la base del frontend con **HTML5, CSS3 y JavaScript** (ítem
 ├── carrito.html            Carrito de compras (localStorage)
 ├── registro.html           Registro de usuario
 ├── login.html              Inicio de sesión
-├── nosotros.html           Empresa, equipo y video embebido
+├── nosotros.html           Empresa, desarrollador y video embebido
 ├── blog.html               Listado de noticias
 ├── blog-1.html, blog-2.html Detalles de blog
 ├── contacto.html           Formulario de contacto
@@ -101,12 +101,8 @@ Arreglo de productos en JS, listado dinámico y carrito persistido en `localStor
 - **Cliente:** solo accede a la tienda.
 
 ### IE1.3.1 · Repositorio colaborativo
-Ver [CONTRIBUTING.md](CONTRIBUTING.md): flujo de ramas, convención de commits y distribución de tareas del equipo.
+Ver [CONTRIBUTING.md](CONTRIBUTING.md): flujo de ramas, convención de commits y planificación de tareas.
 
-## Equipo
+## Autor
 
-| Integrante | Responsabilidad principal |
-|---|---|
-| Matías | Validaciones JavaScript y formularios |
-| Integrante 2 | HTML semántico y hoja de estilos |
-| Integrante 3 | Carrito y panel de administración |
+Proyecto individual desarrollado por **Matías**.
