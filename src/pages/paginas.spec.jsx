@@ -10,11 +10,17 @@ import { masVendidos } from "./admin/Reportes.jsx";
 import Encabezado from "../components/Encabezado.jsx";
 import RutaProtegida from "../components/RutaProtegida.jsx";
 import LayoutAdmin from "./admin/LayoutAdmin.jsx";
-import { authApi } from "../services/api.js";
+import { authApi, mensajesApi } from "../services/api.js";
+import InicioPanel from "./admin/InicioPanel.jsx";
 import { montar, PRODUCTO, sesionDe } from "../test-utils.jsx";
 
 describe("Login", () => {
     beforeEach(() => localStorage.clear());
+
+    it("muestra el logo y el nombre de la tienda", () => {
+        montar(<Login />, { ruta: "/login" });
+        expect(document.querySelector("form img[src='/img/logo.svg']")).toBeTruthy();
+    });
 
     it("muestra los errores de validación al enviar vacío", () => {
         montar(<Login />, { ruta: "/login" });
@@ -99,31 +105,61 @@ describe("RutaProtegida y menú por rol", () => {
         sesionDe("VENDEDOR", "Bruno");
         montar(<LayoutAdmin />, { ruta: "/admin" });
         expect(screen.getByText("Productos")).toBeTruthy();
-        expect(screen.queryByText("Usuarios")).toBeNull();
+        expect(screen.getByText("Órdenes")).toBeTruthy();
+        ["Usuarios", "Dashboard", "Reportes", "Mensajes"].forEach((t) => expect(screen.queryByText(t)).toBeNull());
         expect(screen.getByText("Panel vendedor")).toBeTruthy();
+    });
+    it("el vendedor entra al panel directo a productos", () => {
+        sesionDe("VENDEDOR", "Bruno");
+        montar(<Routes><Route path="/admin" element={<InicioPanel />} /><Route path="/admin/productos" element={<p>Lista de productos</p>} /></Routes>, { ruta: "/admin" });
+        expect(screen.getByText("Lista de productos")).toBeTruthy();
     });
     it("el administrador ve todas las opciones", () => {
         sesionDe("ADMINISTRADOR");
         montar(<LayoutAdmin />, { ruta: "/admin" });
-        expect(screen.getByText("Usuarios")).toBeTruthy();
+        ["Dashboard", "Productos", "Órdenes", "Usuarios", "Mensajes", "Reportes"].forEach((t) => expect(screen.getByText(t)).toBeTruthy());
     });
 });
 
 describe("Contacto", () => {
     beforeEach(() => localStorage.clear());
 
-    it("valida y guarda el mensaje, luego limpia el formulario", () => {
+    it("valida en tiempo real al salir del campo", () => {
+        montar(<Contacto />);
+        const nombre = screen.getByLabelText("Nombre completo");
+        expect(screen.queryByText("El campo nombre es obligatorio.")).toBeNull();
+        fireEvent.blur(nombre);
+        expect(screen.getByText("El campo nombre es obligatorio.")).toBeTruthy();
+        fireEvent.change(nombre, { target: { name: "nombre", value: "Ana" } });
+        expect(screen.queryByText("El campo nombre es obligatorio.")).toBeNull();
+        fireEvent.change(screen.getByLabelText("Correo (opcional)"), { target: { name: "correo", value: "ana@hotmail.com" } });
+        fireEvent.blur(screen.getByLabelText("Correo (opcional)"));
+        expect(screen.getByText(/Solo se aceptan correos/)).toBeTruthy();
+    });
+
+    it("envía el mensaje a la API y limpia el formulario", async () => {
+        spyOn(mensajesApi, "enviar").and.resolveTo({ id: 1 });
         montar(<Contacto />);
         fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
-        expect(screen.getByText("El campo nombre es obligatorio.")).toBeTruthy();
+        expect(screen.getByText("El campo comentario es obligatorio.")).toBeTruthy();
+        expect(mensajesApi.enviar).not.toHaveBeenCalled();
         fireEvent.change(screen.getByLabelText("Nombre completo"), { target: { name: "nombre", value: "Ana" } });
-        fireEvent.change(screen.getByLabelText("Correo"), { target: { name: "correo", value: "ana@gmail.com" } });
         fireEvent.change(screen.getByLabelText("Comentario"), { target: { name: "comentario", value: "Hola" } });
         expect(screen.getByText("4/500 caracteres")).toBeTruthy();
-        fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
+        await act(async () => fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" })));
+        expect(mensajesApi.enviar).toHaveBeenCalledWith({ nombre: "Ana", correo: null, comentario: "Hola" });
         expect(screen.getByText("¡Gracias! Recibimos tu mensaje.")).toBeTruthy();
-        expect(JSON.parse(localStorage.getItem("pz_mensajes")).length).toBe(1);
         expect(screen.getByLabelText("Nombre completo").value).toBe("");
+        expect(screen.queryByText("El campo nombre es obligatorio.")).toBeNull();
+    });
+
+    it("muestra el error si la API rechaza el mensaje", async () => {
+        spyOn(mensajesApi, "enviar").and.rejectWith({});
+        montar(<Contacto />);
+        fireEvent.change(screen.getByLabelText("Nombre completo"), { target: { name: "nombre", value: "Ana" } });
+        fireEvent.change(screen.getByLabelText("Comentario"), { target: { name: "comentario", value: "Hola" } });
+        await act(async () => fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" })));
+        expect(screen.getByRole("alert").textContent).toContain("No se pudo conectar");
     });
 });
 

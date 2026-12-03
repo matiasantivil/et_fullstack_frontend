@@ -1,5 +1,5 @@
 import axios from "axios";
-import { api, authApi, categoriasApi, mensajeDeError, ordenesApi, productosApi, regionesApi, usuariosApi } from "./api.js";
+import { api, authApi, categoriasApi, mensajeDeError, mensajesApi, ordenesApi, productosApi, regionesApi, usuariosApi } from "./api.js";
 import { leerSesion, guardarSesion, borrarSesion } from "./sesion.js";
 
 describe("mensajeDeError", () => {
@@ -116,11 +116,13 @@ describe("cliente HTTP", () => {
         await ordenesApi.listar();
         await ordenesApi.obtener(5);
         await ordenesApi.cambiarEstado(5, "ENVIADA");
+        await mensajesApi.enviar({});
+        await mensajesApi.listar();
         expect(llamadas).toEqual([
             "POST /auth/login", "POST /auth/registro", "GET /auth/perfil", 'GET /productos{"categoriaId":2}', "GET /productos/1",
             "POST /productos", "PUT /productos/1", "DELETE /productos/1", "GET /categorias", "GET /regiones", "GET /regiones/13/comunas",
             "GET /usuarios/1", "POST /usuarios", "PUT /usuarios/1", "DELETE /usuarios/1", "POST /ordenes", "GET /ordenes", "GET /ordenes/5",
-            'PUT /ordenes/5/estado{"estado":"ENVIADA"}',
+            'PUT /ordenes/5/estado{"estado":"ENVIADA"}', "POST /mensajes", "GET /mensajes",
         ]);
     });
 });
