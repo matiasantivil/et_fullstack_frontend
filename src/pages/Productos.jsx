@@ -31,7 +31,7 @@ export default function Productos() {
             <form className="row g-3 mb-4" role="search" onSubmit={(e) => e.preventDefault()}>
                 <div className="col-md-8">
                     <label htmlFor="filtro-texto" className="form-label">Buscar por nombre</label>
-                    <input id="filtro-texto" type="search" className="form-control" placeholder="Ej: Neon Drift"
+                    <input id="filtro-texto" type="search" className="form-control" placeholder="Ej: Galaxia Rota"
                         value={texto} onChange={(e) => setTexto(e.target.value)} />
                 </div>
                 <div className="col-md-4">
