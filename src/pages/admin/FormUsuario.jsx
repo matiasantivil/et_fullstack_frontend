@@ -12,6 +12,7 @@ export default function FormUsuario() {
     const navegar = useNavigate();
     const [usuario, setUsuario] = useState(USUARIO_VACIO);
     const [error, setError] = useState("");
+    const [enviando, setEnviando] = useState(false);
     const { errores, onBlur, validarTodo } = useValidacion(usuario, (u) => validarUsuario(u, { requierePassword: !editando, conRol: true }));
 
     useEffect(() => {
@@ -26,6 +27,7 @@ export default function FormUsuario() {
         e.preventDefault();
         setError("");
         if (!validarTodo()) return;
+        setEnviando(true);
         try {
             const cuerpo = aPeticionUsuario(usuario);
             if (editando) await usuariosApi.actualizar(id, cuerpo);
@@ -33,6 +35,7 @@ export default function FormUsuario() {
             navegar("/admin/usuarios");
         } catch (err) {
             setError(mensajeDeError(err));
+            setEnviando(false);
         }
     };
 
@@ -43,7 +46,7 @@ export default function FormUsuario() {
             <form noValidate onSubmit={guardar} onBlur={onBlur} className="card p-4 contenedor-medio">
                 <CamposUsuario usuario={usuario} errores={errores} onCambiar={setUsuario} conRol passwordOpcional={editando} />
                 <div className="d-flex gap-2">
-                    <button type="submit" className="btn btn-primary">Guardar</button>
+                    <button type="submit" className="btn btn-primary" disabled={enviando}>{enviando ? "Guardando…" : "Guardar"}</button>
                     <Link to="/admin/usuarios" className="btn btn-outline-secondary">Cancelar</Link>
                 </div>
             </form>

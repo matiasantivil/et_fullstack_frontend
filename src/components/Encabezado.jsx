@@ -64,8 +64,12 @@ export default function Encabezado() {
                                     <Link className="btn btn-sm btn-outline-secondary" to="/registro">Registrarse</Link>
                                 </>
                             )}
-                            <Link className="btn btn-sm btn-primary" to="/carrito" aria-label={`Carrito, ${cantidad} productos`}>
-                                🛒 Carrito <span className="badge text-bg-light" data-testid="contador-carrito">{cantidad}</span>
+                            <Link className="btn btn-sm btn-primary d-inline-flex align-items-center gap-1" to="/carrito" aria-label={`Carrito, ${cantidad} productos`}>
+                                <svg className="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.7L21 8H6.2" />
+                                    <circle cx="9.5" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" />
+                                </svg>
+                                Carrito <span className="badge text-bg-light" data-testid="contador-carrito">{cantidad}</span>
                             </Link>
                         </div>
                     </div>
