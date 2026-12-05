@@ -1,5 +1,7 @@
 /* Color de Bootstrap para cada estado de una orden (mismo criterio en la tienda y el panel). */
-export const COLOR_ESTADO = { PAGADA: "success", ENVIADA: "info", RECHAZADA: "danger" };
+export const COLOR_ESTADO = {
+    PAGADA: "success", ENVIADA: "info", ENTREGADA: "primary", CANCELADA: "secondary", RECHAZADA: "danger",
+};
 
 export function formatearPrecio(valor) {
     const numero = Number(valor ?? 0);

@@ -143,7 +143,7 @@ describe("flujo de compra", () => {
         await act(async () => fireEvent.click(screen.getByRole("button", { name: /Pagar ahora/ })));
         await waitFor(() => expect(screen.getByText("¡Compra realizada con éxito!")).toBeTruthy());
         expect(screen.getByText(/fue pagada el/).textContent).not.toContain("..");
-        expect(ordenesApi.crear).toHaveBeenCalledWith({ items: [{ productoId: 1, cantidad: 2 }], direccionEnvio: "Los Carrera 555", comunaId: 9001 });
+        expect(ordenesApi.crear).toHaveBeenCalledWith({ items: [{ productoId: 1, cantidad: 2 }], direccionEnvio: "Los Carrera 555", comunaId: 9001, metodoEntrega: "DESPACHO" });
         expect(JSON.parse(localStorage.getItem("pz_carrito_react"))).toEqual([]);
     });
 

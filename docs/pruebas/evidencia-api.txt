@@ -57,3 +57,33 @@ HTTP 409
 == 10. POST /auth/refresh (200, nuevo access token) ==
 {"accessToken":"eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZG1pbkBkdW9…HTTP 200
 
+
+
+== Evidencia de las funciones de tienda agregadas (2026-12-05) ==
+11) POST /ordenes con DESPACHO (cliente)
+{"id":2,"fecha":"2026-12-05T20:16:06.228174186","cliente":"Carla Muñoz Vera","correo":"cliente@gmail.com","direccionEnvio":"Los Carrera 555","comuna":"Concepción","estado":"PAGADA","metodoEntrega":"DESPACHO","subtotal":29990.00,"costoEnvio":3990,"total":33980.00,"detalles":[{"productoId":1,"codigo":"PZ-001","nombre":"Galaxia Rota","cantidad":1,"precioUnitario":29990.00,"subtotal":29990.00}]}
+HTTP 201
+12) POST /ordenes con RETIRO_TIENDA (cliente)
+{"id":3,"fecha":"2026-12-05T20:16:06.268056683","cliente":"Carla Muñoz Vera","correo":"cliente@gmail.com","direccionEnvio":"Los Carrera 555","comuna":"Concepción","estado":"PAGADA","metodoEntrega":"RETIRO_TIENDA","subtotal":27990.00,"costoEnvio":0,"total":27990.00,"detalles":[{"productoId":2,"codigo":"PZ-002","nombre":"Reino de Ceniza","cantidad":1,"precioUnitario":27990.00,"subtotal":27990.00}]}
+HTTP 201
+13) POST /ordenes con token de vendedor
+{"estado":403,"mensaje":"No tienes permisos para esta acción"}
+HTTP 403
+14) PUT /ordenes/1/cancelar (orden enviada de ejemplo)
+{"fecha":"2026-12-05T20:16:06.298578579","estado":409,"mensaje":"Solo se pueden cancelar órdenes que aún no han sido enviadas","errores":null}
+HTTP 409
+15) PUT /ordenes/2/cancelar (orden PAGADA del cliente)
+{"id":2,"fecha":"2026-12-05T20:16:06.228174","cliente":"Carla Muñoz Vera","correo":"cliente@gmail.com","direccionEnvio":"Los Carrera 555","comuna":"Concepción","estado":"CANCELADA","metodoEntrega":"DESPACHO","subtotal":29990.00,"costoEnvio":3990.00,"total":33980.00,"detalles":[{"productoId":1,"codigo":"PZ-001","nombre":"Galaxia Rota","cantidad":1,"precioUnitario":29990.00,"subtotal":29990.00}]}
+HTTP 200
+16) PUT /ordenes/3/cancelar con token de otro usuario (vendedor)
+{"fecha":"2026-12-05T20:16:06.338587124","estado":403,"mensaje":"No tienes permisos para esta acción","errores":null}
+HTTP 403
+17) PUT /auth/password con clave actual incorrecta
+{"fecha":"2026-12-05T20:16:06.432229468","estado":409,"mensaje":"La contraseña actual no es correcta","errores":null}
+HTTP 409
+18) PUT /auth/perfil
+{"id":3,"run":"111111111","nombre":"Carla","apellidos":"Muñoz Vera","correo":"cliente@gmail.com","fechaNacimiento":null,"rol":"CLIENTE","regionId":9000,"comunaId":9001,"comuna":"Concepción","direccion":"Los Carrera 777"}
+HTTP 200
+19) PUT /ordenes/2/estado?estado=ENVIADA sobre una orden cancelada (admin)
+{"fecha":"2026-12-05T20:16:06.473377436","estado":409,"mensaje":"La orden está CANCELADA y no puede reactivarse","errores":null}
+HTTP 409

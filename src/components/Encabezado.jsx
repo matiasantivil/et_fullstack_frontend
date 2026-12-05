@@ -56,6 +56,9 @@ export default function Encabezado() {
                                     {rol !== "CLIENTE"
                                         ? <Link className="btn btn-sm btn-outline-info" to="/admin">Panel</Link>
                                         : <Link className="btn btn-sm btn-outline-info" to="/mis-compras">Mis compras</Link>}
+                                    <Link className="btn btn-sm btn-outline-secondary" to="/mi-perfil" aria-label="Mi perfil" title="Mi perfil">
+                                        <span aria-hidden="true">👤</span><span className="d-lg-none d-xxl-inline"> Mi perfil</span>
+                                    </Link>
                                     <button type="button" className="btn btn-sm btn-outline-secondary" onClick={salir}>Cerrar sesión</button>
                                 </>
                             ) : (

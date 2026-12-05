@@ -31,8 +31,8 @@ npm run dev               # http://localhost:5173
 
 ## Funcionalidades
 
-- **Tienda:** inicio con destacados, catálogo con búsqueda y filtro por categoría, categorías, ofertas (precio tachado y % de descuento), detalle con productos relacionados, carrito persistente, checkout con dirección (región/comuna desde la API), vistas de compra exitosa y compra fallida, historial "Mis compras", registro, login, nosotros, blog y contacto.
-- **Panel (`/admin`):** dashboard con indicadores, mantenedor de productos y de usuarios, listado y detalle de órdenes con cambio de estado, y reportes (stock crítico y más vendidos).
+- **Tienda:** inicio con destacados, catálogo con búsqueda, filtro por categoría y disponibilidad y orden por nombre o precio, categorías, ofertas (precio tachado y % de descuento), detalle con productos relacionados, carrito persistente, checkout con opciones de entrega (despacho con costo o gratis desde $50.000, o retiro en tienda) y dirección (región/comuna desde la API), vistas de compra exitosa y compra fallida, historial "Mis compras" con cancelación de órdenes aún no enviadas, "Mi perfil" para editar datos y cambiar la contraseña, registro, login, nosotros, blog y contacto.
+- **Panel (`/admin`):** dashboard con indicadores, mantenedor de productos y de usuarios, listado de órdenes con búsqueda y filtro por estado, detalle con cambio de estado (enviada, entregada o rechazada), y reportes (stock crítico y más vendidos).
 - **Roles:** el administrador accede a todo; el vendedor solo ve productos (sin editar), órdenes y reportes; el cliente no entra al panel. Las rutas se protegen con `RutaProtegida`.
 - **Sesión:** JWT (access token 15 min + refresh token 7 días) guardados en `localStorage`. La sesión sobrevive a la recarga y el cliente HTTP renueva el access token automáticamente cuando la API responde 401.
 - **Validaciones:** las mismas reglas de la versión HTML (RUN con dígito verificador, dominios de correo con sugerencia, contraseñas, precios, stock, etc.), con mensajes de Bootstrap bajo cada campo. El backend vuelve a validar todo.
@@ -57,7 +57,7 @@ npm test
 
 Karma ejecuta las pruebas `*.spec.js(x)` en Chrome headless (si no hay Chrome, usa el de Playwright o define `CHROME_BIN`). Se prueban renderizado, renderizado condicional, props, estado y eventos con `@testing-library/react`, y los servicios se simulan con `spyOn` de Jasmine.
 
-Resultado actual: **131 pruebas, 0 fallas**. Cobertura: 98,19 % sentencias, 91,51 % ramas, 97,75 % funciones, 98,72 % líneas. El reporte HTML queda en `coverage/html/index.html` y el resumen en [`docs/pruebas/`](docs/pruebas).
+Resultado actual: **150 pruebas, 0 fallas**. Cobertura: 97,37 % sentencias, 90,71 % ramas, 96,45 % funciones, 97,98 % líneas. El reporte HTML queda en `coverage/html/index.html` y el resumen en [`docs/pruebas/`](docs/pruebas).
 
 ## Flujo de trabajo en Git
 

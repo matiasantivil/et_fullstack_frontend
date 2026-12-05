@@ -19,6 +19,7 @@ import Nosotros from "./pages/Nosotros.jsx";
 import Blog from "./pages/Blog.jsx";
 import Contacto from "./pages/Contacto.jsx";
 import MisCompras from "./pages/MisCompras.jsx";
+import MiPerfil from "./pages/MiPerfil.jsx";
 import AccesoDenegado from "./pages/AccesoDenegado.jsx";
 import NoEncontrado from "./pages/NoEncontrado.jsx";
 import LayoutAdmin from "./pages/admin/LayoutAdmin.jsx";
@@ -52,6 +53,7 @@ export default function App() {
                     <Route path="/compra-exitosa" element={<RutaProtegida><CompraExitosa /></RutaProtegida>} />
                     <Route path="/compra-fallida" element={<CompraFallida />} />
                     <Route path="/mis-compras" element={<RutaProtegida><MisCompras /></RutaProtegida>} />
+                    <Route path="/mi-perfil" element={<RutaProtegida><MiPerfil /></RutaProtegida>} />
                     <Route path="/login" element={<Login />} />
                     <Route path="/registro" element={<Registro />} />
                     <Route path="/nosotros" element={<Nosotros />} />

@@ -59,6 +59,8 @@ export const authApi = {
     login: (correo, password) => datos(api.post("/auth/login", { correo, password })),
     registro: (usuario) => datos(api.post("/auth/registro", usuario)),
     perfil: () => datos(api.get("/auth/perfil")),
+    actualizarPerfil: (perfil) => datos(api.put("/auth/perfil", perfil)),
+    cambiarPassword: (actual, nueva) => datos(api.put("/auth/password", { actual, nueva })),
 };
 
 export const productosApi = {
@@ -96,6 +98,7 @@ export const mensajesApi = {
 export const ordenesApi = {
     crear: (orden) => datos(api.post("/ordenes", orden)),
     mias: () => datos(api.get("/ordenes/mias")),
+    cancelar: (id) => datos(api.put(`/ordenes/${id}/cancelar`)),
     listar: () => datos(api.get("/ordenes")),
     obtener: (id) => datos(api.get(`/ordenes/${id}`)),
     cambiarEstado: (id, estado) => datos(api.put(`/ordenes/${id}/estado`, null, { params: { estado } })),

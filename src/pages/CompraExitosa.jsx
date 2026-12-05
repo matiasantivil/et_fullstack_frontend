@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { cerrarOracion, formatearFecha, formatearPrecio } from "../utils/formato.js";
+import { textoMetodo } from "../utils/entrega.js";
 
 export default function CompraExitosa() {
     const orden = useLocation().state?.orden;
@@ -19,9 +20,12 @@ export default function CompraExitosa() {
                                 <tr key={d.productoId}><td>{d.nombre}</td><td>{d.cantidad}</td><td>{formatearPrecio(d.precioUnitario)}</td><td>{formatearPrecio(d.subtotal)}</td></tr>
                             ))}
                         </tbody>
-                        <tfoot><tr><th colSpan="3">Total pagado</th><th>{formatearPrecio(orden.total)}</th></tr></tfoot>
+                        <tfoot>
+                            {orden.costoEnvio != null && <tr><td colSpan="3">Envío ({textoMetodo(orden.metodoEntrega)})</td><td>{Number(orden.costoEnvio) === 0 ? "Gratis" : formatearPrecio(orden.costoEnvio)}</td></tr>}
+                            <tr><th colSpan="3">Total pagado</th><th>{formatearPrecio(orden.total)}</th></tr>
+                        </tfoot>
                     </table>
-                    <p>Envío a: {orden.direccionEnvio}, {orden.comuna}</p>
+                    <p>{orden.metodoEntrega === "RETIRO_TIENDA" ? "Retiro en tienda PixelZone Concepción." : `Envío a: ${orden.direccionEnvio}, ${orden.comuna}`}</p>
                 </div>
             )}
             <div className="d-flex gap-2">

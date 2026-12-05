@@ -6,6 +6,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { useCarrito } from "../context/CarritoContext.jsx";
 import { authApi, ordenesApi, mensajeDeError } from "../services/api.js";
 import { formatearPrecio } from "../utils/formato.js";
+import { METODOS_ENTREGA, costoEnvio, faltaParaEnvioGratis } from "../utils/entrega.js";
 import { recolectarErrores, validarSelect, validarTexto } from "../utils/validaciones.js";
 import { useValidacion } from "../hooks.js";
 
@@ -20,6 +21,7 @@ export default function Checkout() {
     const { lineas, total, vaciar } = useCarrito();
     const navegar = useNavigate();
     const [form, setForm] = useState({ direccion: "", regionId: "", comunaId: "" });
+    const [metodoEntrega, setMetodoEntrega] = useState("DESPACHO");
     const [enviando, setEnviando] = useState(false);
     const { errores, onBlur, validarTodo } = useValidacion(form, validarEntrega);
 
@@ -29,6 +31,10 @@ export default function Checkout() {
             direccion: p.direccion ?? "", regionId: p.regionId ?? "", comunaId: p.comunaId ?? "",
         })).catch(() => {});
     }, []);
+
+    const envio = costoEnvio(metodoEntrega, total);
+    const totalAPagar = total + envio;
+    const pesos = (valor) => formatearPrecio(valor).replace("GRATIS", "$0");
 
     if (lineas.length === 0) {
         return <div className="container py-4"><h1>Finalizar compra</h1><p>Tu carrito está vacío. <Link to="/productos">Ver productos</Link></p></div>;
@@ -44,6 +50,7 @@ export default function Checkout() {
                 items: lineas.map((l) => ({ productoId: l.id, cantidad: l.cantidad })),
                 direccionEnvio: form.direccion.trim(),
                 comunaId: Number(form.comunaId),
+                metodoEntrega,
             });
             vaciar();
             navegar("/compra-exitosa", { state: { orden } });
@@ -62,13 +69,29 @@ export default function Checkout() {
                     <h2 className="h4">Datos del cliente</h2>
                     <p className="mb-1"><strong>{usuario.nombre} {usuario.apellidos}</strong></p>
                     <p className="text-body-secondary">{usuario.correo}</p>
-                    <h2 className="h4 mt-4">Dirección de entrega</h2>
+                    <fieldset className="mt-4">
+                        <legend className="h4">Opciones de entrega</legend>
+                        {METODOS_ENTREGA.map((m) => (
+                            <div className="form-check mb-2" key={m.valor}>
+                                <input className="form-check-input" type="radio" name="metodoEntrega" id={`entrega-${m.valor}`}
+                                    value={m.valor} checked={metodoEntrega === m.valor} onChange={() => setMetodoEntrega(m.valor)} />
+                                <label className="form-check-label" htmlFor={`entrega-${m.valor}`}>
+                                    <strong>{m.texto}</strong> · {pesos(costoEnvio(m.valor, total))}
+                                    <small className="d-block text-body-secondary">{m.detalle}</small>
+                                </label>
+                            </div>
+                        ))}
+                        {metodoEntrega === "DESPACHO" && faltaParaEnvioGratis(total) > 0 && (
+                            <p className="small text-info mb-0">Te faltan {pesos(faltaParaEnvioGratis(total))} para tener despacho gratis.</p>
+                        )}
+                    </fieldset>
+                    <h2 className="h4 mt-4">{metodoEntrega === "DESPACHO" ? "Dirección de entrega" : "Dirección de facturación"}</h2>
                     <Campo id="direccion" etiqueta="Dirección" value={form.direccion} error={errores.direccion} maxLength={300}
                         autoComplete="street-address" onChange={(e) => setForm({ ...form, direccion: e.target.value })} />
                     <SelectorRegionComuna regionId={form.regionId} comunaId={form.comunaId} errores={errores}
                         onCambiar={(rc) => setForm({ ...form, ...rc })} />
                     <button type="submit" className="btn btn-primary btn-lg" disabled={enviando}>
-                        {enviando ? "Procesando pago…" : `Pagar ahora ${formatearPrecio(total).replace("GRATIS", "$0")}`}
+                        {enviando ? "Procesando pago…" : `Pagar ahora ${pesos(totalAPagar)}`}
                     </button>
                 </form>
                 <aside className="col-lg-5 order-first order-lg-last">
@@ -82,7 +105,9 @@ export default function Checkout() {
                                 </li>
                             ))}
                         </ul>
-                        <p className="h5 d-flex justify-content-between mb-0">Total <span className="precio">{formatearPrecio(total).replace("GRATIS", "$0")}</span></p>
+                        <p className="d-flex justify-content-between mb-1">Subtotal <span>{pesos(total)}</span></p>
+                        <p className="d-flex justify-content-between mb-2" data-testid="costo-envio">Envío <span>{envio === 0 ? "Gratis" : pesos(envio)}</span></p>
+                        <p className="h5 d-flex justify-content-between mb-0">Total <span className="precio">{pesos(totalAPagar)}</span></p>
                     </div>
                 </aside>
             </div>

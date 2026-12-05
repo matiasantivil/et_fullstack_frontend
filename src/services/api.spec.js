@@ -100,6 +100,8 @@ describe("cliente HTTP", () => {
         await authApi.login("a@duoc.cl", "1234");
         await authApi.registro({});
         await authApi.perfil();
+        await authApi.actualizarPerfil({});
+        await authApi.cambiarPassword("1234", "5678");
         await productosApi.listar(2);
         await productosApi.obtener(1);
         await productosApi.crear({});
@@ -116,13 +118,14 @@ describe("cliente HTTP", () => {
         await ordenesApi.listar();
         await ordenesApi.obtener(5);
         await ordenesApi.cambiarEstado(5, "ENVIADA");
+        await ordenesApi.cancelar(5);
         await mensajesApi.enviar({});
         await mensajesApi.listar();
         expect(llamadas).toEqual([
-            "POST /auth/login", "POST /auth/registro", "GET /auth/perfil", 'GET /productos{"categoriaId":2}', "GET /productos/1",
+            "POST /auth/login", "POST /auth/registro", "GET /auth/perfil", "PUT /auth/perfil", "PUT /auth/password", 'GET /productos{"categoriaId":2}', "GET /productos/1",
             "POST /productos", "PUT /productos/1", "DELETE /productos/1", "GET /categorias", "GET /regiones", "GET /regiones/13/comunas",
             "GET /usuarios/1", "POST /usuarios", "PUT /usuarios/1", "DELETE /usuarios/1", "POST /ordenes", "GET /ordenes", "GET /ordenes/5",
-            'PUT /ordenes/5/estado{"estado":"ENVIADA"}', "POST /mensajes", "GET /mensajes",
+            'PUT /ordenes/5/estado{"estado":"ENVIADA"}', "PUT /ordenes/5/cancelar", "POST /mensajes", "GET /mensajes",
         ]);
     });
 });

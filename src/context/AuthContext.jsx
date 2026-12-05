@@ -26,6 +26,15 @@ export function AuthProvider({ children }) {
 
     const login = useCallback(async (correo, password) => iniciar(await authApi.login(correo, password)), [iniciar]);
     const registrar = useCallback(async (usuario) => iniciar(await authApi.registro(usuario)), [iniciar]);
+    /* Actualiza los datos del usuario guardados en la sesión (por ejemplo, tras editar el perfil). */
+    const actualizarUsuario = useCallback((cambios) => {
+        setSesion((actual) => {
+            if (!actual) return actual;
+            const nueva = { ...actual, usuario: { ...actual.usuario, ...cambios } };
+            guardarSesion(nueva);
+            return nueva;
+        });
+    }, []);
     const logout = useCallback(() => {
         borrarSesion();
         setSesion(null);
@@ -37,8 +46,9 @@ export function AuthProvider({ children }) {
         autenticado: Boolean(sesion?.accessToken),
         login,
         registrar,
+        actualizarUsuario,
         logout,
-    }), [sesion, login, registrar, logout]);
+    }), [sesion, login, registrar, actualizarUsuario, logout]);
 
     return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>;
 }

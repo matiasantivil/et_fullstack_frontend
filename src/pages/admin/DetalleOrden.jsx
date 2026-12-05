@@ -4,6 +4,14 @@ import Cargando from "../../components/Cargando.jsx";
 import Alerta from "../../components/Alerta.jsx";
 import { ordenesApi, mensajeDeError } from "../../services/api.js";
 import { COLOR_ESTADO, formatearFecha, formatearPrecio } from "../../utils/formato.js";
+import { siguientesEstados } from "../../utils/estados.js";
+import { textoMetodo } from "../../utils/entrega.js";
+
+const ACCION_ESTADO = {
+    ENVIADA: { texto: "Marcar como enviada", clase: "btn-primary" },
+    ENTREGADA: { texto: "Marcar como entregada", clase: "btn-primary" },
+    RECHAZADA: { texto: "Rechazar", clase: "btn-outline-danger" },
+};
 import { useCarga } from "../../hooks.js";
 import { useAuth } from "../../context/AuthContext.jsx";
 
@@ -33,7 +41,8 @@ export default function DetalleOrden() {
             <dl className="row">
                 <dt className="col-sm-3">Fecha</dt><dd className="col-sm-9">{formatearFecha(orden.fecha)}</dd>
                 <dt className="col-sm-3">Cliente</dt><dd className="col-sm-9">{orden.cliente} ({orden.correo})</dd>
-                <dt className="col-sm-3">Envío</dt><dd className="col-sm-9">{orden.direccionEnvio}, {orden.comuna}</dd>
+                <dt className="col-sm-3">Entrega</dt><dd className="col-sm-9">{textoMetodo(orden.metodoEntrega)}</dd>
+                <dt className="col-sm-3">Dirección</dt><dd className="col-sm-9">{orden.direccionEnvio}, {orden.comuna}</dd>
             </dl>
             <div className="table-responsive">
                 <table className="table">
@@ -43,12 +52,18 @@ export default function DetalleOrden() {
                             <tr key={d.productoId}><td>{d.codigo}</td><td>{d.nombre}</td><td>{d.cantidad}</td><td>{formatearPrecio(d.precioUnitario)}</td><td>{formatearPrecio(d.subtotal)}</td></tr>
                         ))}
                     </tbody>
-                    <tfoot><tr><th colSpan="4">Total</th><th>{formatearPrecio(orden.total)}</th></tr></tfoot>
+                    <tfoot>
+                        {orden.costoEnvio != null && <tr><td colSpan="4">Envío</td><td>{Number(orden.costoEnvio) === 0 ? "Gratis" : formatearPrecio(orden.costoEnvio)}</td></tr>}
+                        <tr><th colSpan="4">Total</th><th>{formatearPrecio(orden.total)}</th></tr>
+                    </tfoot>
                 </table>
             </div>
             <div className="d-flex flex-wrap gap-2">
-                {puedeCambiar && orden.estado === "PAGADA" && <button type="button" className="btn btn-primary" onClick={() => cambiarEstado("ENVIADA")}>Marcar como enviada</button>}
-                {puedeCambiar && orden.estado === "PAGADA" && <button type="button" className="btn btn-outline-danger" onClick={() => cambiarEstado("RECHAZADA")}>Rechazar</button>}
+                {puedeCambiar && siguientesEstados(orden.estado).map((estado) => (
+                    <button key={estado} type="button" className={`btn ${ACCION_ESTADO[estado].clase}`} onClick={() => cambiarEstado(estado)}>
+                        {ACCION_ESTADO[estado].texto}
+                    </button>
+                ))}
                 <Link to="/admin/ordenes" className="btn btn-outline-secondary">← Volver a órdenes</Link>
             </div>
         </>
