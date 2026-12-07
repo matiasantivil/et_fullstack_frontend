@@ -1,8 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
-import { cerrarOracion, formatearFecha, formatearPrecio } from "../utils/formato.js";
+import { TEXTO_MEDIO_PAGO, cerrarOracion, formatearFecha, formatearPrecio } from "../utils/formato.js";
 import { textoMetodo } from "../utils/entrega.js";
-
-const MEDIO = { TARJETA_CREDITO: "tarjeta de crédito", TARJETA_DEBITO: "tarjeta de débito", TRANSFERENCIA: "transferencia" };
 
 export default function CompraExitosa() {
     const { orden, pago } = useLocation().state ?? {};
@@ -29,7 +27,7 @@ export default function CompraExitosa() {
                         </tfoot>
                     </table>
                     {pago && (
-                        <p data-testid="datos-pago">Pago {pago.estado.toLowerCase()} con {MEDIO[pago.medio] ?? pago.medio}
+                        <p data-testid="datos-pago">Pago {pago.estado.toLowerCase()} con {TEXTO_MEDIO_PAGO[pago.medio] ?? pago.medio}
                             {pago.ultimosDigitos && <> terminada en {pago.ultimosDigitos}</>} · Código de autorización <strong>{pago.codigoAutorizacion}</strong></p>
                     )}
                     <p>{orden.metodoEntrega === "RETIRO_TIENDA" ? "Retiro en tienda PixelZone Concepción." : `Envío a: ${orden.direccionEnvio}, ${orden.comuna}`}</p>

@@ -2,7 +2,7 @@ import { useState } from "react";
 import Alerta from "./Alerta.jsx";
 import Cargando from "./Cargando.jsx";
 import { mensajeDeError, pagosApi } from "../services/api.js";
-import { formatearFecha, formatearPrecio } from "../utils/formato.js";
+import { TEXTO_MEDIO_PAGO, formatearFecha, formatearPrecio } from "../utils/formato.js";
 import { useCarga } from "../hooks.js";
 
 const COLOR_PAGO = { APROBADO: "success", RECHAZADO: "danger", REEMBOLSADO: "secondary" };
@@ -38,7 +38,7 @@ export default function PagosOrden({ ordenId, puedeReembolsar, ordenAnulada }) {
                         {datos.map((p) => (
                             <tr key={p.id}>
                                 <td>{formatearFecha(p.fecha)}</td>
-                                <td>{p.medio.replace("_", " ").toLowerCase()}{p.ultimosDigitos && ` ···· ${p.ultimosDigitos}`}</td>
+                                <td>{TEXTO_MEDIO_PAGO[p.medio] ?? p.medio}{p.ultimosDigitos && ` ···· ${p.ultimosDigitos}`}</td>
                                 <td>{formatearPrecio(p.monto)}</td>
                                 <td><span className={`badge text-bg-${COLOR_PAGO[p.estado] ?? "info"}`}>{p.estado}</span></td>
                                 <td>{p.codigoAutorizacion ?? "—"}</td>

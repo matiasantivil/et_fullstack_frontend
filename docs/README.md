@@ -35,7 +35,24 @@ Documentación de entrega de la Evaluación Final Transversal, ordenada según l
 
 ## 3. Microservicios del backend
 
-El docente pidió un mínimo de 15 microservicios. El backend tiene **16**, todos en el mismo proyecto Spring Boot y cada uno con su grupo en Swagger UI (selector *Select a definition*): autenticación, usuarios, productos, categorías, regiones, órdenes, contacto, blog, reseñas, favoritos, cupones, carrito, pagos, despachos, reportes e inventario. El detalle de rutas y permisos está en los documentos 04 y 05, y las peticiones reales a los 9 microservicios nuevos en [`pruebas/evidencia-microservicios.txt`](pruebas/evidencia-microservicios.txt). El backend tiene 47 pruebas JUnit ([salida de mvn test](verificacion/mvn-test.txt)).
+El docente pidió un mínimo de 15 microservicios. El backend tiene **16**, todos en el mismo proyecto Spring Boot y cada uno con su grupo en Swagger UI (selector *Select a definition*): autenticación, usuarios, productos, categorías, regiones, órdenes, contacto, blog, reseñas, favoritos, cupones, carrito, pagos, despachos, reportes e inventario. El detalle de rutas y permisos está en los documentos 04 y 05, y las peticiones reales a los 9 microservicios nuevos en [`pruebas/evidencia-microservicios.txt`](pruebas/evidencia-microservicios.txt). El backend tiene 49 pruebas JUnit ([salida de mvn test](verificacion/mvn-test.txt)).
+
+Los 16 microservicios se consumen desde React a través de [`src/services/api.js`](../src/services/api.js):
+
+| Microservicio | Dónde se usa en el frontend |
+| --- | --- |
+| Autenticación, usuarios, productos, categorías, regiones, órdenes y contacto | Tienda, login, registro, Mi perfil, checkout, Mis compras, contacto y panel |
+| Blog | Página Blog y detalle de cada artículo |
+| Reseñas | Detalle del producto: promedio, lista y formulario para quien compró |
+| Favoritos | Botón en el detalle del producto y página Mis favoritos |
+| Cupones | Campo de cupón en el checkout y mantenedor Cupones del panel |
+| Carrito | Con sesión, el carrito se une con el del servidor y cada cambio se replica |
+| Pagos | Pago en el checkout (rechazo anula la orden), datos del pago en la compra exitosa y reembolso en el detalle de la orden |
+| Despachos | Cotización del envío en el checkout, seguimiento en Mis compras y registro en el detalle de la orden |
+| Reportes | Página Reportes del panel |
+| Inventario | Página Inventario del panel (kardex y registro de movimientos) |
+
+Las pruebas 34 a 39 de [`pruebas/evidencia-microservicios.txt`](pruebas/evidencia-microservicios.txt) muestran esas peticiones hechas como las hace el frontend, y las capturas `tienda-24` a `tienda-29` y `admin-11` a `admin-14` de [`capturas/`](capturas) las muestran en pantalla.
 
 Las capturas completas están en [`verificacion/`](verificacion) y el detalle requisito por requisito en el documento 06.
 
