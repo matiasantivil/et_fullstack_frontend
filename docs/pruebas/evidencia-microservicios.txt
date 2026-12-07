@@ -1,0 +1,63 @@
+Evidencia de los microservicios agregados (8 a 16), API en perfil H2, 07-12-2026 20:05
+Las peticiones se numeran M1 a M20; el resumen está en la tabla de resultados del Documento APIs e Integración (pruebas 20 a 33).
+
+M1) GET /v3/api-docs/swagger-config (grupos de Swagger, uno por microservicio)
+{"configUrl":"/v3/api-docs/swagger-config","oauth2RedirectUrl":"http://localhost:8080/swagger-ui/oauth2-redirect.html","operationsSorter":"method","urls":[{"url":"/v3/api-docs/00-todos","name":"00-todos"},{"url":"/v3/api-docs/01-autenticacion","name":"01-autenticacion"},{"url":"/v3/api-docs/02-usuarios","name":"02-usuarios"},{"url":"/v3/api-docs/03-productos","name":"03-productos"},{"url":"/v3/api-docs/04-categorias","name":"04-categorias"},{"url":"/v3/api-docs/05-regiones","name":"05-regiones"},{"url":"/v3/api-docs/06-ordenes","name":"06-ordenes"},{"url":"/v3/api-docs/07-contacto","name":"07-contacto"},{"url":"/v3/api-docs/08-blog","name":"08-blog"},{"url":"/v3/api-docs/09-resenas","name":"09-resenas"},{"url":"/v3/api-docs/10-favoritos","name":"10-favoritos"},{"url":"/v3/api-docs/11-cupones","name":"11-cupones"},{"url":"/v3/api-docs/12-carrito","name":"12-carrito"},{"url":"/v3/api-docs/13-pagos","name":"13-pagos"},{"url":"/v3/api-docs/14-despachos","name":"14-despachos"},{"url":"/v3/api-docs/15-reportes","name":"15-reportes"},{"url":"/v3/api-docs/16-inventario","name":"16-inventario"}],"validatorUrl":""}
+HTTP 200
+M2) GET /blog/regreso-retro-gaming (público)
+{"id":1,"slug":"regreso-retro-gaming","titulo":"El regreso del retro gaming","fecha":"2026-11-18","imagen":"/img/blog/blog-1.svg","resumen":"Por qué los juegos con estética de 8 y 16 bits vuelven a ser tendencia y cuáles recomendamos para empezar.","intro":"Hace unos años parecía que los gráficos realistas eran el único camino. Sin embargo, los juegos con estética pixel art se han convertido en algunos de los más vendidos del año. ¿La razón? Ofrecen mecánicas simples de aprender pero difíciles de dominar, y funcionan en casi cualquier equipo.","subtitulo":"Tres motivos del éxito","puntos":["Nostalgia: quienes crecieron con consolas de 16 bits quieren compartir esa experiencia.","Desarrollo independiente: equipos pequeños pueden crear juegos completos con presupuestos acotados.","Partidas cortas: ideales para jugar en el transporte o entre clases."],"cierreTitulo":"Nuestra recomendación","cierre":"Si quieres partir, prueba Sombras del Bosque, una aventura narrativa ambientada en el sur de Chile, o Arena Libre, que además es gratuito."}
+HTTP 200
+M3) POST /blog con token de cliente
+{"estado":403,"mensaje":"No tienes permisos para esta acción"}
+HTTP 403
+M4) GET /cupones/validar?codigo=DUOC10&subtotal=29990 (público)
+{"codigo":"DUOC10","porcentaje":10,"subtotal":29990,"descuento":2999,"totalConDescuento":26991}
+HTTP 200
+M5) GET /cupones/validar?codigo=PIXEL20&subtotal=10000 (bajo el mínimo)
+{"fecha":"2026-12-07T23:05:55.928138398","estado":409,"mensaje":"El cupón requiere una compra mínima de $40000","errores":null}
+HTTP 409
+M6) GET /despachos/cotizar?subtotal=20000 (público)
+{"metodo":"DESPACHO","subtotal":20000,"costoEnvio":3990,"total":23990,"faltaParaEnvioGratis":30000}
+HTTP 200
+M7) POST /resenas/producto/1 (producto no comprado)
+{"fecha":"2026-12-07T23:05:56.045287083","estado":409,"mensaje":"Solo puedes reseñar productos que hayas comprado","errores":null}
+HTTP 409
+M8) POST /resenas/producto/3 (producto comprado)
+{"id":1,"productoId":3,"autor":"Carla","calificacion":5,"comentario":"Excelente","fecha":"2026-12-07T23:05:56.074265377"}
+HTTP 201
+M9) GET /resenas/producto/3 (público)
+{"productoId":3,"cantidad":1,"promedio":5.0,"resenas":[{"id":1,"productoId":3,"autor":"Carla","calificacion":5,"comentario":"Excelente","fecha":"2026-12-07T23:05:56.074265"}]}
+HTTP 200
+M10) POST /favoritos/2
+
+HTTP 201
+M11) PUT /carrito/items/7 con 2 unidades de un juego gratis
+{"fecha":"2026-12-07T23:05:56.16785773","estado":409,"mensaje":"Los juegos gratuitos se agregan de a 1 unidad","errores":null}
+HTTP 409
+M12) PUT /carrito/items/1 con 1 unidad
+{"items":[{"productoId":1,"codigo":"PZ-001","nombre":"Galaxia Rota","imagen":"/img/productos/pz-001.svg","precioUnitario":29990.00,"cantidad":1,"subtotal":29990.00,"stockDisponible":15}],"unidades":1,"subtotal":29990.00,"costoDespacho":3990,"totalConDespacho":33980.00}
+HTTP 200
+M13) POST /pagos de la orden 1 con tarjeta válida
+{"id":1,"ordenId":1,"monto":24990.00,"medio":"TARJETA_CREDITO","estado":"APROBADO","codigoAutorizacion":"AUT-997763","ultimosDigitos":"1111","fecha":"2026-12-07T23:05:56.238981816"}
+HTTP 201
+M14) POST /pagos sobre la misma orden
+{"fecha":"2026-12-07T23:05:56.268651771","estado":409,"mensaje":"La orden ya tiene un pago aprobado","errores":null}
+HTTP 409
+M15) PUT /despachos/orden/1 (admin)
+{"ordenId":1,"estado":"ENVIADA","metodoEntrega":"DESPACHO","direccion":"Los Carrera 555","comuna":"Concepción","empresa":"Chilexpress","codigoSeguimiento":"CX123456","fechaEstimada":null,"etapas":[{"nombre":"Pago confirmado","completada":true},{"nombre":"En camino","completada":true},{"nombre":"Entregada","completada":false}]}
+HTTP 200
+M16) GET /despachos/orden/1 con token del dueño
+{"ordenId":1,"estado":"ENVIADA","metodoEntrega":"DESPACHO","direccion":"Los Carrera 555","comuna":"Concepción","empresa":"Chilexpress","codigoSeguimiento":"CX123456","fechaEstimada":null,"etapas":[{"nombre":"Pago confirmado","completada":true},{"nombre":"En camino","completada":true},{"nombre":"Entregada","completada":false}]}
+HTTP 200
+M17) GET /reportes/resumen con token de cliente
+{"estado":403,"mensaje":"No tienes permisos para esta acción"}
+HTTP 403
+M18) GET /reportes/resumen con token de vendedor
+{"ordenesTotales":1,"ordenesVigentes":1,"ventasTotales":24990.00,"ticketPromedio":24990,"unidadesVendidas":1,"ordenesPorEstado":{"PAGADA":0,"ENVIADA":1,"ENTREGADA":0,"CANCELADA":0,"RECHAZADA":0},"productos":8,"productosStockCritico":2,"productosSinStock":1,"usuariosPorRol":{"ADMINISTRADOR":1,"VENDEDOR":1,"CLIENTE":1}}
+HTTP 200
+M19) POST /inventario/movimientos con token de vendedor
+{"estado":403,"mensaje":"No tienes permisos para esta acción"}
+HTTP 403
+M20) POST /inventario/movimientos ENTRADA de 10 (admin)
+{"id":1,"producto":{"id":6,"codigo":"PZ-006","nombre":"Circuito Turbo","descripcion":"Carreras arcade con 30 pistas, pantalla dividida local y editor de circuitos.","precio":14990.00,"precioOferta":null,"stock":10,"stockCritico":2,"imagen":"/img/productos/pz-006.svg","categoria":{"id":4,"nombre":"Deportes"},"precioFinal":14990.00,"alertaStock":false},"tipo":"ENTRADA","cantidad":10,"stockAnterior":0,"stockNuevo":10,"motivo":"Reposición","responsable":"admin@duoc.cl","fecha":"2026-12-07T23:05:56.413873019"}
+HTTP 201
