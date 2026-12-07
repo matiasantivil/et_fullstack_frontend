@@ -1,9 +1,9 @@
 import { Link, useLocation } from "react-router-dom";
-import { cerrarOracion, formatearFecha, formatearPrecio } from "../utils/formato.js";
+import { TEXTO_MEDIO_PAGO, cerrarOracion, formatearFecha, formatearPrecio } from "../utils/formato.js";
 import { textoMetodo } from "../utils/entrega.js";
 
 export default function CompraExitosa() {
-    const orden = useLocation().state?.orden;
+    const { orden, pago } = useLocation().state ?? {};
     return (
         <div className="container py-5">
             <div className="alert alert-success" role="status">
@@ -21,10 +21,15 @@ export default function CompraExitosa() {
                             ))}
                         </tbody>
                         <tfoot>
+                            {Number(orden.descuento) > 0 && <tr><td colSpan="3">Descuento (cupón {orden.codigoCupon})</td><td>−{formatearPrecio(orden.descuento)}</td></tr>}
                             {orden.costoEnvio != null && <tr><td colSpan="3">Envío ({textoMetodo(orden.metodoEntrega)})</td><td>{Number(orden.costoEnvio) === 0 ? "Gratis" : formatearPrecio(orden.costoEnvio)}</td></tr>}
                             <tr><th colSpan="3">Total pagado</th><th>{formatearPrecio(orden.total)}</th></tr>
                         </tfoot>
                     </table>
+                    {pago && (
+                        <p data-testid="datos-pago">Pago {pago.estado.toLowerCase()} con {TEXTO_MEDIO_PAGO[pago.medio] ?? pago.medio}
+                            {pago.ultimosDigitos && <> terminada en {pago.ultimosDigitos}</>} · Código de autorización <strong>{pago.codigoAutorizacion}</strong></p>
+                    )}
                     <p>{orden.metodoEntrega === "RETIRO_TIENDA" ? "Retiro en tienda PixelZone Concepción." : `Envío a: ${orden.direccionEnvio}, ${orden.comuna}`}</p>
                 </div>
             )}

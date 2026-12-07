@@ -28,3 +28,6 @@ export function porcentajeDescuento(producto) {
     if (producto.precioOferta == null || Number(producto.precio) === 0) return 0;
     return Math.round((1 - Number(producto.precioOferta) / Number(producto.precio)) * 100);
 }
+
+/* Nombre legible de cada medio de pago del microservicio de Pagos. */
+export const TEXTO_MEDIO_PAGO = { TARJETA_CREDITO: "tarjeta de crédito", TARJETA_DEBITO: "tarjeta de débito", TRANSFERENCIA: "transferencia" };

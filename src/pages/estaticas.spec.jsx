@@ -13,9 +13,9 @@ describe("páginas informativas", () => {
         expect(document.querySelector("video source").getAttribute("src")).toBe("/media/trailer.mp4");
         expect(screen.getByText("Matías")).toBeTruthy();
     });
-    it("Blog lista dos artículos con enlace a su detalle", () => {
+    it("Blog lista los artículos de la API con enlace a su detalle", async () => {
         montar(<Blog />);
-        expect(screen.getAllByText("Leer más").length).toBe(2);
+        expect(await screen.findAllByText("Leer más")).toHaveSize(2);
     });
     it("muestra las páginas de error y el pie", () => {
         montar(<><NoEncontrado /><AccesoDenegado /><PiePagina /></>);

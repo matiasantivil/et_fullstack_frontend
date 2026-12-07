@@ -1,9 +1,9 @@
-/* Artículos del blog (contenido estático). */
+/* Artículos de ejemplo con la misma forma que entrega GET /api/v1/blog. Los usan las pruebas como respuesta simulada de la API. */
 export const ARTICULOS = [
     {
         slug: "regreso-retro-gaming",
         titulo: "El regreso del retro gaming",
-        fecha: "18 de noviembre de 2026",
+        fecha: "2026-11-18",
         imagen: "/img/blog/blog-1.svg",
         resumen: "Por qué los juegos con estética de 8 y 16 bits vuelven a ser tendencia y cuáles recomendamos para empezar.",
         intro: "Hace unos años parecía que los gráficos realistas eran el único camino. Sin embargo, los juegos con estética pixel art se han convertido en algunos de los más vendidos del año. ¿La razón? Ofrecen mecánicas simples de aprender pero difíciles de dominar, y funcionan en casi cualquier equipo.",
@@ -19,7 +19,7 @@ export const ARTICULOS = [
     {
         slug: "esports-chile-primer-paso",
         titulo: "eSports en Chile: cómo dar el primer paso",
-        fecha: "25 de noviembre de 2026",
+        fecha: "2026-11-25",
         imagen: "/img/blog/blog-2.svg",
         resumen: "Torneos universitarios, ligas locales y consejos para armar tu equipo competitivo.",
         intro: "Los deportes electrónicos crecen cada año en Chile. Ya existen ligas universitarias, torneos regionales y equipos profesionales que compiten en Latinoamérica.",

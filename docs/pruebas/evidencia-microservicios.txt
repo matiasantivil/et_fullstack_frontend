@@ -61,3 +61,26 @@ HTTP 403
 M20) POST /inventario/movimientos ENTRADA de 10 (admin)
 {"id":1,"producto":{"id":6,"codigo":"PZ-006","nombre":"Circuito Turbo","descripcion":"Carreras arcade con 30 pistas, pantalla dividida local y editor de circuitos.","precio":14990.00,"precioOferta":null,"stock":10,"stockCritico":2,"imagen":"/img/productos/pz-006.svg","categoria":{"id":4,"nombre":"Deportes"},"precioFinal":14990.00,"alertaStock":false},"tipo":"ENTRADA","cantidad":10,"stockAnterior":0,"stockNuevo":10,"motivo":"Reposición","responsable":"admin@duoc.cl","fecha":"2026-12-07T23:05:56.413873019"}
 HTTP 201
+
+
+Evidencia de la integración del frontend con los microservicios, API en perfil H2, 07-12-2026 20:28
+Peticiones I1 a I6 (pruebas 34 a 39 de la Tabla 5 del Documento APIs e Integración).
+
+I1) PUT /carrito/items/1 cantidad 2 (cliente; así replica el frontend cada cambio del carrito)
+{"items":[{"productoId":2,"codigo":"PZ-002","nombre":"Reino de Ceniza","imagen":"/img/productos/pz-002.svg","precioUnitario":27990.00,"cantidad":1,"subtotal":27990.00,"stockDisponible":8},{"productoId":1,"codigo":"PZ-001","nombre":"Galaxia Rota","imagen":"/img/productos/pz-001.svg","precioUnitario":29990.00,"cantidad":2,"subtotal":59980.00,"stockDisponible":14}],"unidades":3,"subtotal":87970.00,"costoDespacho":0,"totalConDespacho":87970.00}
+HTTP 200
+I2) POST /ordenes con codigoCupon DUOC10 (checkout del frontend)
+{"id":4,"fecha":"2026-12-07T23:28:33.189884269","cliente":"Carla Muñoz Vera","correo":"cliente@gmail.com","direccionEnvio":"Los Carrera 555","comuna":"Concepción","estado":"PAGADA","metodoEntrega":"DESPACHO","subtotal":29990.00,"descuento":2999,"codigoCupon":"DUOC10","costoEnvio":3990,"total":30981.00,"detalles":[{"productoId":1,"codigo":"PZ-001","nombre":"Galaxia Rota","cantidad":1,"precioUnitario":29990.00,"subtotal":29990.00}]}
+HTTP 201
+I3) POST /ordenes con un cupón que no existe
+{"fecha":"2026-12-07T23:28:33.226276462","estado":404,"mensaje":"Cupón no encontrado","errores":null}
+HTTP 404
+I4) POST /pagos de la orden 4 con tarjeta terminada en 0000 (rechazo simulado)
+{"id":3,"ordenId":4,"monto":30981.00,"medio":"TARJETA_CREDITO","estado":"RECHAZADO","codigoAutorizacion":null,"ultimosDigitos":"0000","fecha":"2026-12-07T23:28:33.239013158"}
+HTTP 201
+I5) PUT /ordenes/4/cancelar (el frontend anula la orden si el pago se rechaza)
+{"id":4,"fecha":"2026-12-07T23:28:33.189884","cliente":"Carla Muñoz Vera","correo":"cliente@gmail.com","direccionEnvio":"Los Carrera 555","comuna":"Concepción","estado":"CANCELADA","metodoEntrega":"DESPACHO","subtotal":29990.00,"descuento":2999.00,"codigoCupon":"DUOC10","costoEnvio":3990.00,"total":30981.00,"detalles":[{"productoId":1,"codigo":"PZ-001","nombre":"Galaxia Rota","cantidad":1,"precioUnitario":29990.00,"subtotal":29990.00}]}
+HTTP 200
+I6) PUT /despachos/orden/2 con token de administrador (registro del despacho desde el detalle de la orden)
+{"ordenId":2,"estado":"PAGADA","metodoEntrega":"DESPACHO","direccion":"Los Carrera 555","comuna":"Concepción","empresa":"Starken","codigoSeguimiento":"STK20261207","fechaEstimada":"2026-12-12","etapas":[{"nombre":"Pago confirmado","completada":true},{"nombre":"En camino","completada":false},{"nombre":"Entregada","completada":false}]}
+HTTP 200

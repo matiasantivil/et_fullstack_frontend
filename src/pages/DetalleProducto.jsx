@@ -4,6 +4,8 @@ import Precio from "../components/Precio.jsx";
 import Cargando from "../components/Cargando.jsx";
 import Alerta from "../components/Alerta.jsx";
 import ListaProductos from "../components/ListaProductos.jsx";
+import Resenas from "../components/Resenas.jsx";
+import BotonFavorito from "../components/BotonFavorito.jsx";
 import { productosApi } from "../services/api.js";
 import { useCarrito } from "../context/CarritoContext.jsx";
 import { topePara } from "../utils/carrito.js";
@@ -44,7 +46,7 @@ export default function DetalleProducto() {
                     <p>Código: <strong>{p.codigo}</strong> · {agotado
                         ? <span className="badge text-bg-danger">Agotado</span>
                         : <>Stock disponible: <strong>{p.stock}</strong></>}</p>
-                    <div className="d-flex align-items-end gap-2 mb-3">
+                    <div className="d-flex flex-wrap align-items-end gap-2 mb-3">
                         <div>
                             <label htmlFor="cantidad" className="form-label">Cantidad</label>
                             <input id="cantidad" type="number" className="form-control" min="1" max={topePara(p)} value={cantidad}
@@ -52,10 +54,12 @@ export default function DetalleProducto() {
                         </div>
                         <button type="button" className="btn btn-primary" disabled={agotado || cantidad < 1}
                             onClick={() => agregar(p, cantidad)}>Añadir al carrito</button>
+                        <BotonFavorito productoId={p.id} />
                     </div>
                     <Link to="/productos">← Volver a productos</Link>
                 </div>
             </div>
+            <Resenas productoId={p.id} />
             {relacionados.length > 0 && (
                 <section aria-labelledby="titulo-relacionados">
                     <h2 id="titulo-relacionados" className="h3 mb-3">También te puede gustar</h2>

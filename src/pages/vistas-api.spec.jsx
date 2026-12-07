@@ -23,7 +23,7 @@ import AdminOrdenes from "./admin/AdminOrdenes.jsx";
 import DetalleOrden from "./admin/DetalleOrden.jsx";
 import Reportes from "./admin/Reportes.jsx";
 import Mensajes from "./admin/Mensajes.jsx";
-import { authApi, categoriasApi, mensajesApi, ordenesApi, productosApi, regionesApi, usuariosApi } from "../services/api.js";
+import { authApi, categoriasApi, mensajesApi, ordenesApi, pagosApi, productosApi, regionesApi, reportesApi, usuariosApi } from "../services/api.js";
 import { montar, PRODUCTO, sesionDe } from "../test-utils.jsx";
 
 const OFERTA = { ...PRODUCTO, id: 2, codigo: "PZ-002", nombre: "Reino de Ceniza", precio: 34990, precioOferta: 27990, stock: 3, alertaStock: true, categoria: { id: 2, nombre: "Aventura" } };
@@ -140,10 +140,13 @@ describe("flujo de compra", () => {
         await esperar();
         await esperar();
         expect(screen.getByLabelText("Dirección").value).toBe("Los Carrera 555");
+        escribir("Número de tarjeta", "4111 1111 1111 1111");
         await act(async () => fireEvent.click(screen.getByRole("button", { name: /Pagar ahora/ })));
         await waitFor(() => expect(screen.getByText("¡Compra realizada con éxito!")).toBeTruthy());
         expect(screen.getByText(/fue pagada el/).textContent).not.toContain("..");
         expect(ordenesApi.crear).toHaveBeenCalledWith({ items: [{ productoId: 1, cantidad: 2 }], direccionEnvio: "Los Carrera 555", comunaId: 9001, metodoEntrega: "DESPACHO" });
+        expect(pagosApi.pagar).toHaveBeenCalledWith({ ordenId: 7, medio: "TARJETA_CREDITO", numeroTarjeta: "4111111111111111" });
+        expect(screen.getByTestId("datos-pago").textContent).toContain("AUT-123456");
         expect(JSON.parse(localStorage.getItem("pz_carrito_react"))).toEqual([]);
     });
 
@@ -162,6 +165,7 @@ describe("flujo de compra", () => {
         montar(rutas, { ruta: "/checkout" });
         await esperar();
         await esperar();
+        escribir("Número de tarjeta", "4111111111111111");
         await act(async () => fireEvent.click(screen.getByRole("button", { name: /Pagar ahora/ })));
         await waitFor(() => expect(screen.getByText("Pantalla de compra fallida")).toBeTruthy());
     });
@@ -351,10 +355,16 @@ describe("panel de administración", () => {
         expect(screen.getByText("—")).toBeTruthy();
     });
 
-    it("Reportes muestra stock crítico y más vendidos", async () => {
+    it("Reportes muestra los totales del microservicio de Reportes y el stock crítico", async () => {
+        spyOn(reportesApi, "resumen").and.resolveTo({ ordenesTotales: 3, ordenesVigentes: 2, ventasTotales: 89970, ticketPromedio: 44985, unidadesVendidas: 3 });
+        spyOn(reportesApi, "topProductos").and.resolveTo([{ productoId: 1, codigo: "PZ-001", nombre: "Galaxia Rota", unidades: 3, monto: 89970 }]);
+        spyOn(reportesApi, "ventasPorCategoria").and.resolveTo([{ categoria: "Acción", unidades: 3, monto: 89970 }]);
         montar(<Reportes />);
         await esperar();
-        expect(screen.getByText("Productos más vendidos")).toBeTruthy();
+        expect(reportesApi.topProductos).toHaveBeenCalledWith(5);
+        expect(screen.getByTestId("resumen-ventas").textContent).toContain("2 de 3");
+        expect(screen.getByText("Galaxia Rota")).toBeTruthy();
+        expect(screen.getByRole("progressbar", { name: /Acción: 100%/ })).toBeTruthy();
         expect(screen.getAllByText("Reino de Ceniza").length).toBe(1);
         expect(screen.getByText("Galaxia Rota")).toBeTruthy();
     });

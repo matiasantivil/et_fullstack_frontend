@@ -6,6 +6,8 @@ export const MENU_ADMIN = [
     { a: "/admin", texto: "Dashboard", roles: ["ADMINISTRADOR"], fin: true },
     { a: "/admin/productos", texto: "Productos", roles: ["ADMINISTRADOR", "VENDEDOR"] },
     { a: "/admin/ordenes", texto: "Órdenes", roles: ["ADMINISTRADOR", "VENDEDOR"] },
+    { a: "/admin/inventario", texto: "Inventario", roles: ["ADMINISTRADOR"] },
+    { a: "/admin/cupones", texto: "Cupones", roles: ["ADMINISTRADOR"] },
     { a: "/admin/usuarios", texto: "Usuarios", roles: ["ADMINISTRADOR"] },
     { a: "/admin/mensajes", texto: "Mensajes", roles: ["ADMINISTRADOR"] },
     { a: "/admin/reportes", texto: "Reportes", roles: ["ADMINISTRADOR"] },

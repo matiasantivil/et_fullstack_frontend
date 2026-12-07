@@ -6,11 +6,11 @@ import Carrito from "./Carrito.jsx";
 import Blog from "./Blog.jsx";
 import CompraFallida from "./CompraFallida.jsx";
 import { filtrarProductos } from "./Productos.jsx";
-import { masVendidos } from "./admin/Reportes.jsx";
+import { participacion } from "./admin/Reportes.jsx";
 import Encabezado from "../components/Encabezado.jsx";
 import RutaProtegida from "../components/RutaProtegida.jsx";
 import LayoutAdmin from "./admin/LayoutAdmin.jsx";
-import { authApi, mensajesApi } from "../services/api.js";
+import { authApi, blogApi, mensajesApi } from "../services/api.js";
 import InicioPanel from "./admin/InicioPanel.jsx";
 import { montar, PRODUCTO, sesionDe } from "../test-utils.jsx";
 
@@ -116,7 +116,7 @@ describe("RutaProtegida y menú por rol", () => {
         montar(<LayoutAdmin />, { ruta: "/admin" });
         expect(screen.getByText("Productos")).toBeTruthy();
         expect(screen.getByText("Órdenes")).toBeTruthy();
-        ["Usuarios", "Dashboard", "Reportes", "Mensajes"].forEach((t) => expect(screen.queryByText(t)).toBeNull());
+        ["Usuarios", "Dashboard", "Reportes", "Mensajes", "Inventario", "Cupones"].forEach((t) => expect(screen.queryByText(t)).toBeNull());
         expect(screen.getByText("Panel vendedor")).toBeTruthy();
     });
     it("el vendedor entra al panel directo a productos", () => {
@@ -127,7 +127,7 @@ describe("RutaProtegida y menú por rol", () => {
     it("el administrador ve todas las opciones", () => {
         sesionDe("ADMINISTRADOR");
         montar(<LayoutAdmin />, { ruta: "/admin" });
-        ["Dashboard", "Productos", "Órdenes", "Usuarios", "Mensajes", "Reportes"].forEach((t) => expect(screen.getByText(t)).toBeTruthy());
+        ["Dashboard", "Productos", "Órdenes", "Inventario", "Cupones", "Usuarios", "Mensajes", "Reportes"].forEach((t) => expect(screen.getByText(t)).toBeTruthy());
     });
 });
 
@@ -194,9 +194,11 @@ describe("Carrito", () => {
 });
 
 describe("Blog y compra fallida", () => {
-    it("lista los artículos y abre uno por su ruta", () => {
+    it("abre un artículo por su ruta pidiéndolo al microservicio de Blog", async () => {
         montar(<Routes><Route path="/blog" element={<Blog />} /><Route path="/blog/:slug" element={<Blog />} /></Routes>, { ruta: "/blog/regreso-retro-gaming" });
-        expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("El regreso del retro gaming");
+        expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("El regreso del retro gaming");
+        expect(blogApi.obtener).toHaveBeenCalledWith("regreso-retro-gaming");
+        expect(screen.getByText(/18 de noviembre de 2026/)).toBeTruthy();
     });
     it("muestra un mensaje genérico de compra fallida", () => {
         montar(<CompraFallida />);
@@ -211,12 +213,9 @@ describe("funciones de páginas", () => {
         expect(filtrarProductos(lista, "", "1").map((p) => p.id)).toEqual([1]);
         expect(filtrarProductos(lista, "  ", "").length).toBe(2);
     });
-    it("calcula los más vendidos sin contar órdenes rechazadas", () => {
-        const ordenes = [
-            { estado: "PAGADA", detalles: [{ nombre: "A", cantidad: 2 }, { nombre: "B", cantidad: 1 }] },
-            { estado: "ENVIADA", detalles: [{ nombre: "B", cantidad: 3 }] },
-            { estado: "RECHAZADA", detalles: [{ nombre: "A", cantidad: 9 }] },
-        ];
-        expect(masVendidos(ordenes)).toEqual([{ nombre: "B", unidades: 4 }, { nombre: "A", unidades: 2 }]);
+    it("calcula la participación de cada categoría en las ventas", () => {
+        const ventas = [{ categoria: "Acción", unidades: 3, monto: 75000 }, { categoria: "Aventura", unidades: 1, monto: 25000 }];
+        expect(participacion(ventas).map((v) => v.porcentaje)).toEqual([75, 25]);
+        expect(participacion([{ categoria: "X", unidades: 0, monto: 0 }])[0].porcentaje).toBe(0);
     });
 });
