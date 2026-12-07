@@ -43,3 +43,28 @@ export function totalCarrito(lineas) {
 export function cantidadTotal(lineas) {
     return lineas.reduce((total, l) => total + l.cantidad, 0);
 }
+
+/*
+ * Une el carrito local con el guardado en el servidor (microservicio de Carrito).
+ * Si un producto está en ambos se conserva la cantidad mayor, respetando el tope por producto.
+ */
+export function unirCarritos(locales, remotos) {
+    const unidas = locales.map((l) => ({ ...l }));
+    remotos.forEach((r) => {
+        const local = unidas.find((l) => l.id === r.productoId);
+        if (local) {
+            local.cantidad = Math.min(Math.max(local.cantidad, r.cantidad), topePara(local));
+        } else {
+            unidas.push({ id: r.productoId, codigo: r.codigo, nombre: r.nombre, imagen: r.imagen,
+                precio: Number(r.precioUnitario), stock: r.stockDisponible, cantidad: r.cantidad });
+        }
+    });
+    return unidas;
+}
+
+/* Qué hay que enviar al servidor para pasar del carrito `previas` al carrito `actuales`. */
+export function cambiosCarrito(previas, actuales) {
+    const fijar = actuales.filter((a) => previas.find((p) => p.id === a.id)?.cantidad !== a.cantidad);
+    const quitar = previas.filter((p) => !actuales.some((a) => a.id === p.id)).map((p) => p.id);
+    return { fijar, quitar };
+}

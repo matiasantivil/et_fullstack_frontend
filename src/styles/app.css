@@ -210,3 +210,6 @@ footer.pie { border-top: 1px solid var(--bs-border-color); background: var(--pz-
     fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
 .icono circle { fill: currentColor; stroke: none; }
+
+/* Reseñas: estrellas de calificación */
+.estrellas { color: var(--pz-alerta); letter-spacing: 1px; }

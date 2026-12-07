@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Alerta from "../components/Alerta.jsx";
 import Campo from "../components/Campo.jsx";
@@ -87,7 +88,10 @@ export default function MiPerfil() {
 
     return (
         <div className="container py-4">
-            <h1 className="mb-4">Mi perfil</h1>
+            <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <h1 className="mb-0">Mi perfil</h1>
+                <Link to="/favoritos" className="btn btn-outline-danger"><span aria-hidden="true">♥</span> Mis favoritos</Link>
+            </div>
             <div className="row g-4">
                 <form className="col-lg-7" noValidate onSubmit={guardar} onBlur={onBlur} aria-label="Datos personales">
                     <div className="card p-4">

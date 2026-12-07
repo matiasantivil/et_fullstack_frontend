@@ -52,6 +52,7 @@ describe("checkout con opciones de entrega", () => {
         await esperar();
         fireEvent.click(screen.getByLabelText(/Retiro en tienda/));
         expect(screen.getByTestId("costo-envio").textContent).toContain("Gratis");
+        fireEvent.change(screen.getByLabelText("Medio de pago"), { target: { name: "medioPago", value: "TRANSFERENCIA" } });
         await act(async () => fireEvent.click(screen.getByRole("button", { name: /Pagar ahora/ })));
         expect(ordenesApi.crear.calls.mostRecent().args[0].metodoEntrega).toBe("RETIRO_TIENDA");
     });

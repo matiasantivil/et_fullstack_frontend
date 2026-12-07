@@ -2,6 +2,9 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Cargando from "../../components/Cargando.jsx";
 import Alerta from "../../components/Alerta.jsx";
+import PagosOrden from "../../components/PagosOrden.jsx";
+import SeguimientoDespacho from "../../components/SeguimientoDespacho.jsx";
+import FormDespacho from "../../components/FormDespacho.jsx";
 import { ordenesApi, mensajeDeError } from "../../services/api.js";
 import { COLOR_ESTADO, formatearFecha, formatearPrecio } from "../../utils/formato.js";
 import { siguientesEstados } from "../../utils/estados.js";
@@ -20,6 +23,7 @@ export default function DetalleOrden() {
     const puedeCambiar = useAuth().rol === "ADMINISTRADOR";
     const { datos: orden, cargando, error, recargar } = useCarga(() => ordenesApi.obtener(id), [id]);
     const [mensaje, setMensaje] = useState(null);
+    const [versionDespacho, setVersionDespacho] = useState(0);
 
     const cambiarEstado = async (estado) => {
         try {
@@ -53,11 +57,23 @@ export default function DetalleOrden() {
                         ))}
                     </tbody>
                     <tfoot>
+                        {Number(orden.descuento) > 0 && <tr><td colSpan="4">Descuento (cupón {orden.codigoCupon})</td><td>−{formatearPrecio(orden.descuento)}</td></tr>}
                         {orden.costoEnvio != null && <tr><td colSpan="4">Envío</td><td>{Number(orden.costoEnvio) === 0 ? "Gratis" : formatearPrecio(orden.costoEnvio)}</td></tr>}
                         <tr><th colSpan="4">Total</th><th>{formatearPrecio(orden.total)}</th></tr>
                     </tfoot>
                 </table>
             </div>
+            <section aria-labelledby="titulo-pagos" className="mb-4">
+                <h2 id="titulo-pagos" className="h4">Pagos</h2>
+                <PagosOrden ordenId={orden.id} puedeReembolsar={puedeCambiar} ordenAnulada={["CANCELADA", "RECHAZADA"].includes(orden.estado)} />
+            </section>
+            <section aria-labelledby="titulo-despacho" className="mb-4">
+                <h2 id="titulo-despacho" className="h4">Despacho</h2>
+                <SeguimientoDespacho ordenId={orden.id} version={versionDespacho} />
+                {puedeCambiar && orden.metodoEntrega !== "RETIRO_TIENDA" && !["CANCELADA", "RECHAZADA"].includes(orden.estado) && (
+                    <div className="mt-3"><FormDespacho ordenId={orden.id} onGuardado={() => setVersionDespacho((v) => v + 1)} /></div>
+                )}
+            </section>
             <div className="d-flex flex-wrap gap-2">
                 {puedeCambiar && siguientesEstados(orden.estado).map((estado) => (
                     <button key={estado} type="button" className={`btn ${ACCION_ESTADO[estado].clase}`} onClick={() => cambiarEstado(estado)}>

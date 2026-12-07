@@ -103,3 +103,61 @@ export const ordenesApi = {
     obtener: (id) => datos(api.get(`/ordenes/${id}`)),
     cambiarEstado: (id, estado) => datos(api.put(`/ordenes/${id}/estado`, null, { params: { estado } })),
 };
+
+/* ---- Microservicios agregados (Blog, Reseñas, Favoritos, Cupones, Carrito, Pagos, Despachos, Reportes, Inventario) ---- */
+
+export const blogApi = {
+    listar: () => datos(api.get("/blog")),
+    obtener: (slug) => datos(api.get(`/blog/${slug}`)),
+};
+
+export const resenasApi = {
+    delProducto: (productoId) => datos(api.get(`/resenas/producto/${productoId}`)),
+    crear: (productoId, resena) => datos(api.post(`/resenas/producto/${productoId}`, resena)),
+    eliminar: (id) => datos(api.delete(`/resenas/${id}`)),
+};
+
+export const favoritosApi = {
+    listar: () => datos(api.get("/favoritos")),
+    agregar: (productoId) => datos(api.post(`/favoritos/${productoId}`)),
+    quitar: (productoId) => datos(api.delete(`/favoritos/${productoId}`)),
+};
+
+export const cuponesApi = {
+    validar: (codigo, subtotal) => datos(api.get("/cupones/validar", { params: { codigo, subtotal } })),
+    listar: () => datos(api.get("/cupones")),
+    crear: (c) => datos(api.post("/cupones", c)),
+    actualizar: (id, c) => datos(api.put(`/cupones/${id}`, c)),
+    eliminar: (id) => datos(api.delete(`/cupones/${id}`)),
+};
+
+export const carritoApi = {
+    ver: () => datos(api.get("/carrito")),
+    fijar: (productoId, cantidad) => datos(api.put(`/carrito/items/${productoId}`, { cantidad })),
+    quitar: (productoId) => datos(api.delete(`/carrito/items/${productoId}`)),
+    vaciar: () => datos(api.delete("/carrito")),
+};
+
+export const pagosApi = {
+    pagar: (pago) => datos(api.post("/pagos", pago)),
+    deOrden: (ordenId) => datos(api.get(`/pagos/orden/${ordenId}`)),
+    listar: () => datos(api.get("/pagos")),
+    reembolsar: (id) => datos(api.put(`/pagos/${id}/reembolso`)),
+};
+
+export const despachosApi = {
+    cotizar: (subtotal, metodo) => datos(api.get("/despachos/cotizar", { params: { subtotal, metodo } })),
+    seguimiento: (ordenId) => datos(api.get(`/despachos/orden/${ordenId}`)),
+    registrar: (ordenId, despacho) => datos(api.put(`/despachos/orden/${ordenId}`, despacho)),
+};
+
+export const reportesApi = {
+    resumen: () => datos(api.get("/reportes/resumen")),
+    topProductos: (limite = 5) => datos(api.get("/reportes/top-productos", { params: { limite } })),
+    ventasPorCategoria: () => datos(api.get("/reportes/ventas-por-categoria")),
+};
+
+export const inventarioApi = {
+    movimientos: (productoId) => datos(api.get("/inventario/movimientos", { params: productoId ? { productoId } : {} })),
+    registrar: (movimiento) => datos(api.post("/inventario/movimientos", movimiento)),
+};

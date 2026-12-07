@@ -120,3 +120,25 @@ export function recolectarErrores(reglas) {
         Object.entries(reglas).map(([campo, regla]) => [campo, regla()]).filter(([, mensaje]) => mensaje),
     );
 }
+
+/* Número de tarjeta: 13 a 19 dígitos (se aceptan espacios y guiones) y dígito verificador Luhn. */
+export function validarTarjeta(valor) {
+    const digitos = limpiar(valor).replace(/[\s-]/g, "");
+    if (digitos === "") return "El número de tarjeta es obligatorio.";
+    if (!/^\d+$/.test(digitos)) return "La tarjeta solo puede tener números.";
+    if (digitos.length < 13 || digitos.length > 19) return "La tarjeta debe tener entre 13 y 19 dígitos.";
+    let suma = 0;
+    [...digitos].reverse().forEach((d, i) => {
+        let n = Number(d);
+        if (i % 2 === 1) { n *= 2; if (n > 9) n -= 9; }
+        suma += n;
+    });
+    return suma % 10 === 0 ? "" : "El número de tarjeta no es válido. Revisa que esté bien escrito.";
+}
+
+/* Código de cupón: opcional, de 3 a 30 letras o números (misma regla que el microservicio de Cupones). */
+export function validarCupon(valor) {
+    const texto = limpiar(valor);
+    if (texto === "") return "";
+    return /^[A-Za-z0-9]{3,30}$/.test(texto) ? "" : "El cupón debe tener entre 3 y 30 letras o números, sin espacios.";
+}

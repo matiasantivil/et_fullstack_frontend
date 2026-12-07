@@ -20,6 +20,7 @@ import Blog from "./pages/Blog.jsx";
 import Contacto from "./pages/Contacto.jsx";
 import MisCompras from "./pages/MisCompras.jsx";
 import MiPerfil from "./pages/MiPerfil.jsx";
+import MisFavoritos from "./pages/MisFavoritos.jsx";
 import AccesoDenegado from "./pages/AccesoDenegado.jsx";
 import NoEncontrado from "./pages/NoEncontrado.jsx";
 import LayoutAdmin from "./pages/admin/LayoutAdmin.jsx";
@@ -31,6 +32,8 @@ import AdminOrdenes from "./pages/admin/AdminOrdenes.jsx";
 import DetalleOrden from "./pages/admin/DetalleOrden.jsx";
 import Reportes from "./pages/admin/Reportes.jsx";
 import Mensajes from "./pages/admin/Mensajes.jsx";
+import Inventario from "./pages/admin/Inventario.jsx";
+import Cupones from "./pages/admin/Cupones.jsx";
 import InicioPanel from "./pages/admin/InicioPanel.jsx";
 
 const STAFF = ["ADMINISTRADOR", "VENDEDOR"];
@@ -53,6 +56,7 @@ export default function App() {
                     <Route path="/compra-exitosa" element={<RutaProtegida><CompraExitosa /></RutaProtegida>} />
                     <Route path="/compra-fallida" element={<CompraFallida />} />
                     <Route path="/mis-compras" element={<RutaProtegida><MisCompras /></RutaProtegida>} />
+                    <Route path="/favoritos" element={<RutaProtegida><MisFavoritos /></RutaProtegida>} />
                     <Route path="/mi-perfil" element={<RutaProtegida><MiPerfil /></RutaProtegida>} />
                     <Route path="/login" element={<Login />} />
                     <Route path="/registro" element={<Registro />} />
@@ -69,6 +73,8 @@ export default function App() {
                         <Route path="ordenes" element={<AdminOrdenes />} />
                         <Route path="ordenes/:id" element={<DetalleOrden />} />
                         <Route path="reportes" element={<RutaProtegida roles={ADMIN}><Reportes /></RutaProtegida>} />
+                        <Route path="inventario" element={<RutaProtegida roles={ADMIN}><Inventario /></RutaProtegida>} />
+                        <Route path="cupones" element={<RutaProtegida roles={ADMIN}><Cupones /></RutaProtegida>} />
                         <Route path="mensajes" element={<RutaProtegida roles={ADMIN}><Mensajes /></RutaProtegida>} />
                         <Route path="usuarios" element={<RutaProtegida roles={ADMIN}><AdminUsuarios /></RutaProtegida>} />
                         <Route path="usuarios/nuevo" element={<RutaProtegida roles={ADMIN}><FormUsuario /></RutaProtegida>} />

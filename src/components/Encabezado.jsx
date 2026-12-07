@@ -56,6 +56,10 @@ export default function Encabezado() {
                                     {rol !== "CLIENTE"
                                         ? <Link className="btn btn-sm btn-outline-info" to="/admin">Panel</Link>
                                         : <Link className="btn btn-sm btn-outline-info" to="/mis-compras">Mis compras</Link>}
+                                    {/* En escritorio no cabe junto al resto: ahí se llega desde "Mis compras" o "Mi perfil". */}
+                                    <Link className="btn btn-sm btn-outline-danger d-lg-none" to="/favoritos">
+                                        <span aria-hidden="true">♥</span> Mis favoritos
+                                    </Link>
                                     <Link className="btn btn-sm btn-outline-secondary" to="/mi-perfil" aria-label="Mi perfil" title="Mi perfil">
                                         <span aria-hidden="true">👤</span><span className="d-lg-none d-xxl-inline"> Mi perfil</span>
                                     </Link>
