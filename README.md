@@ -57,7 +57,7 @@ npm test
 
 Karma ejecuta las pruebas `*.spec.js(x)` en Chrome headless (si no hay Chrome, usa el de Playwright o define `CHROME_BIN`). Se prueban renderizado, renderizado condicional, props, estado y eventos con `@testing-library/react`, y los servicios se simulan con `spyOn` de Jasmine.
 
-Resultado actual: **188 pruebas, 0 fallas**. Cobertura: 97,4 % sentencias, 91,96 % ramas, 95,09 % funciones, 97,77 % líneas. El reporte HTML queda en `coverage/html/index.html` y el resumen en [`docs/pruebas/`](docs/pruebas).
+Resultado actual: **188 pruebas, 0 fallas**. Cobertura: 97,4 % sentencias, 91,96 % ramas, 95,09 % funciones, 97,77 % líneas. El reporte HTML queda en `coverage/html/index.html` y el resumen en `coverage/resumen.txt` al ejecutar `npm test`.
 
 ## Flujo de trabajo en Git
 
@@ -68,8 +68,6 @@ Resultado actual: **188 pruebas, 0 fallas**. Cobertura: 97,4 % sentencias, 91,96
 - Proyecto individual: todos los commits son del autor. El archivo `.mailmap` agrupa las tres identidades de Git que se usaron (`git shortlog -sne`).
 
 ## Documentación
-
-El índice de la entrega está en [`docs/README.md`](docs/README.md): lista los entregables en orden y, para cada ítem de la pauta (1.1 a 3.3), el código y las capturas que lo evidencian.
 
 Los documentos de entrega de la EFT (ERS, Manual de usuario, Cobertura del testing, Documentación de APIs, APIs e Integración y Verificación de cumplimiento) se entregan aparte y no forman parte del repositorio.
 
