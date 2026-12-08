@@ -1,9 +1,0 @@
-npm test  (Karma + Jasmine, Chrome Headless)
-
-Chrome Headless 158.0.0.0 (Linux 0.0.0): Executed 188 of 188 SUCCESS (0.745 secs / 0.663 secs)
-=============================== Coverage summary ===============================
-Statements   : 97.4% ( 1238/1271 )
-Branches     : 91.96% ( 778/846 )
-Functions    : 95.09% ( 485/510 )
-Lines        : 97.77% ( 1011/1034 )
-================================================================================
