@@ -71,14 +71,7 @@ Resultado actual: **188 pruebas, 0 fallas**. Cobertura: 97,4 % sentencias, 91,96
 
 El índice de la entrega está en [`docs/README.md`](docs/README.md): lista los entregables en orden y, para cada ítem de la pauta (1.1 a 3.3), el código y las capturas que lo evidencian.
 
-| N° | Documento |
-| --- | --- |
-| 1 | [ERS](docs/eft/01-ERS-PixelZone.docx) |
-| 2 | [Manual de usuario](docs/eft/02-Manual-de-usuario-PixelZone.docx) |
-| 3 | [Documento de cobertura del testing](docs/eft/03-Cobertura-del-testing-PixelZone.docx) |
-| 4 | [Documentación de APIs](docs/eft/04-Documentacion-de-APIs-PixelZone.docx) |
-| 5 | [Documento APIs e Integración](docs/eft/05-APIs-e-Integracion-PixelZone.docx) |
-| 6 | [Verificación de cumplimiento](docs/eft/06-Verificacion-de-cumplimiento-PixelZone.docx) |
+Los documentos de entrega de la EFT (ERS, Manual de usuario, Cobertura del testing, Documentación de APIs, APIs e Integración y Verificación de cumplimiento) se entregan aparte y no forman parte del repositorio.
 
 Backend: https://github.com/matiasantivil/et_fullstack_backend
 
